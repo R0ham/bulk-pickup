@@ -19,8 +19,8 @@ var config = {
     authentication: {
         type: 'default',
         options: {
-            userName: 'hussar',
-            password: '89Banana!bag'
+            userName: '-----',
+            password: '-----'
         }
     }
 };
