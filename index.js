@@ -1,12 +1,14 @@
 const http = require('http');
-const express = require('express');
 const sql = require('mssql');
+const path = require('path');
+const bodyParser = require('body-parser');
+const express = require('express');
 
 const app = express();
 const port = 3000;
 
 app.get('/', (req, res) => {
-    res.sendFile('index.html', {root: './'});
+    res.sendFile(path.join(__dirname + '/index.html'));
 
     var config = {
         user: 'hussar',
