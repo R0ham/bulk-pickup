@@ -32,16 +32,16 @@ app.get('/', (req, res) => {
         var request = new sql.Request();
             
         // query to the database and get the records
-        request.query('select * from dbo.DPWBase', function (err, recordset) {
+        request.query('select * from dbo.DPWBase', function (err, data) {
             
             if (err) console.log(err)
-            console.log(recordset);
+            console.log(data);
 
-            // send records as a response
-            // res.send(recordset);
+            sql.close();
             
         });
     });
+    
 });
 
 app.listen(port, () => {
