@@ -11,8 +11,16 @@ app.get('/', (req, res) => {
     var config = {
         user: 'hussar',
         password: '89Banana!bag',
-        server: '172.16.5.23\SQLEXPRESS,1433',
-        database: 'bulkDPW'
+        // server: '172.16.5.23\SQLEXPRESS,1433',
+        server: '172.16.5.23',
+        database: 'bulkDPW',
+        options: {
+            trustServerCertificate: true
+        }
+        // ,
+        // dialectOptions: {
+        //     instanceName: 'SQLEXPRESS'
+        // }
     };
     
     // connect to your database
@@ -27,9 +35,10 @@ app.get('/', (req, res) => {
         request.query('select * from dbo.DPWBase', function (err, recordset) {
             
             if (err) console.log(err)
+            console.log(recordset);
 
             // send records as a response
-            res.send(recordset);
+            // res.send(recordset);
             
         });
     });
