@@ -7,27 +7,113 @@ const port = 3000;
 
 app.get('/', (req, res) => {
     res.sendFile('index.html', {root: './'});
+
+    var config = {
+        user: 'hussar',
+        password: '89Banana!bag',
+        server: '172.16.5.23\SQLEXPRESS,1433',
+        database: 'bulkDPW'
+    };
+    
+    // connect to your database
+    sql.connect(config, function (err) {
+    
+        if (err) console.log(err);
+
+        // create Request object
+        var request = new sql.Request();
+            
+        // query to the database and get the records
+        request.query('select * from dbo.DPWBase', function (err, recordset) {
+            
+            if (err) console.log(err)
+
+            // send records as a response
+            res.send(recordset);
+            
+        });
+    });
 });
 
 app.listen(port, () => {
     console.log('Now listening on port ' + port);
 });
 
-var Connection = require('tedious').Connection;
-var config = {
-    server: '172.16.5.23\SQLEXPRESS,1433',
-    authentication: {
-        type: 'default',
-        options: {
-            userName: '-----',
-            password: '-----'
-        }
-    }
-};
 
-var connection = new Connection(config);
-connection.on('connect', function(err) {
-    console.log('Connected to database!');
-});
+// async function test() {
+//     try {
+//         await sql.connect('Server=172.16.5.23\SQLEXPRESS,1433; Database=bulkDPW; User Id=hussar; Password=89Banana!bag');
+//         console.log('connected');
+//         const result = await sql.query`SELECT * FROM dbo.DPWBase LIMIT 100;`;
+//         console.log(result);
+//     } catch (err) {
+//         console.log('error!');
+//     }
 
-connection.connect();
+// }
+
+// test();
+
+
+
+// var Connection = require('tedious').Connection;
+// var config = {
+//     server: '172.16.5.23\SQLEXPRESS,1433',
+//     authentication: {
+//         type: 'default',
+//         options: {
+//             userName: 'hussar',
+//             password: '89Banana!bag'
+//         }
+//     }
+// };
+
+// var connection = new Connection(config);
+// connection.on('connect', function(err) {
+//     console.log('Connected to database!');
+// });
+
+// connection.connect();
+
+
+
+// var Request = require('tedious').Request;  
+// request = new Request("SELECT * FROM bulkDPW LIMIT 100;")
+// connection.execSql(request);
+
+
+
+// const result = connection.query `select * from bulkDPW limit 100`;
+// console.log(result);
+
+// var Request = require('tedious').Request;  
+//     var TYPES = require('tedious').TYPES;  
+  
+//     function executeStatement() {  
+//         request = new Request("SELECT * FROM bulkDPW LIMIT 100;", function(err) {  
+//         if (err) {  
+//             console.log(err);}  
+//         });  
+//         // var result = "";  
+//         // request.on('row', function(columns) {  
+//         //     columns.forEach(function(column) {  
+//         //       if (column.value === null) {  
+//         //         console.log('NULL');  
+//         //       } else {  
+//         //         result+= column.value + " ";  
+//         //       }  
+//         //     });  
+//         //     console.log(result);  
+//         //     result ="";  
+//         // });  
+  
+//         // request.on('done', function(rowCount, more) {  
+//         // console.log(rowCount + ' rows returned');  
+//         // });  
+        
+//         // // Close the connection after the final event emitted by the request, after the callback passes
+//         // request.on("requestCompleted", function (rowCount, more) {
+//         //     connection.close();
+//         // });
+//         connection.execSql(request);
+//     }  
