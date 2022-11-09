@@ -9,24 +9,27 @@ const port = 3000;
 
 app.use(bodyParser.urlencoded({ extended: false }));
 
-app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname + '/index.html'));
+var config = {
+    user: 'hussar',
+    password: '89Banana!bag',
+    // server: '172.16.5.23\SQLEXPRESS,1433',
+    server: '172.16.5.23',
+    database: 'bulkDPW',
+    options: {
+        trustServerCertificate: true
+    }
+    // ,
+    // dialectOptions: {
+    //     instanceName: 'SQLEXPRESS'
+    // }
+};
 
-    var config = {
-        user: 'hussar',
-        password: '89Banana!bag',
-        // server: '172.16.5.23\SQLEXPRESS,1433',
-        server: '172.16.5.23',
-        database: 'bulkDPW',
-        options: {
-            trustServerCertificate: true
-        }
-        // ,
-        // dialectOptions: {
-        //     instanceName: 'SQLEXPRESS'
-        // }
-    };
-    
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname + '/index.html'));    
+});
+
+app.post('/', (req, res) => {
+
     // connect to your database
     sql.connect(config, function (err) {
     
@@ -39,13 +42,14 @@ app.get('/', (req, res) => {
         request.query('select * from dbo.DPWBase', function (err, data) {
             
             if (err) console.log(err)
-            console.log(data);
+            // console.log(data);
+            res.send(data.recordsets[0][0]);
 
             sql.close();
             
         });
     });
-    
+
 });
 
 app.listen(port, () => {
