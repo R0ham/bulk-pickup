@@ -42,7 +42,7 @@ app.post('/view', (req, res) => {
             if (err) console.log(err)
             // console.log(data);
             // res.send(data.recordsets[0][0]);
-            res.json(data.recordsets[0][0]);
+            res.json(data.recordsets[0]);
 
             // console.log(JSON.stringify(data.recordsets[0]));
             // console.table(data.recordsets[0]);
