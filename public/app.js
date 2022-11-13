@@ -12,7 +12,7 @@ $(document).ready(function() {
                 console.log(data[i]);
 
                 let output_string =
-                    "<tr" +
+                    "<tr>" +
                         "<td>" + data[i].LNAME + "</td>" +
                         "<td>" + data[i].PHONE + "</td>" +
                         "<td>" + data[i].HOUSE + "</td>" +
