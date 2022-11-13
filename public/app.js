@@ -3,22 +3,36 @@ $(document).ready(function() {
     
 
     $("#display").click(function() {
+        // alert("clicked");
         $.post("/view", function(data, status) {
-            console.log(data);
+            // alert("post fired");
+            // console.log(data);
+
+            for (let i = 0; i < data.length; i++) {
+                console.log(data[i]);
+
+                let output_string =
+                    "<tr" +
+                        "<td>" + data[i].LNAME + "</td>" +
+                        "<td>" + data[i].PHONE + "</td>" +
+                        "<td>" + data[i].HOUSE + "</td>" +
+                        "<td>" + data[i].STREET + "</td>" +
+                        "<td>" + data[i].DRIVER + "</td>" +
+                    "</tr>"
+                ;
+
+                $(".output").append(output_string);
+
+                if (i == 100) break;
+            }
+
         });
     });
 
 
-    // $("button").click(function(){
-    //   $.get("demo_test.asp", function(data, status){
-    //     alert("Data: " + data + "\nStatus: " + status);
-    //   });
-    // });
-
-
-    // $("button").click(function(){
-    //     $.post("demo_test.asp", function(data, status){
-    //       alert("Data: " + data + "\nStatus: " + status);
-    //     });
-    //   });
+    // $.post('/jquery/submitData',   // url
+    //    { myData: 'This is my data.' }, // data to be submit
+    //    function(data, status, jqXHR) {// success callback
+    //             $('p').append('status: ' + status + ', data: ' + data);
+    //     })
 });
