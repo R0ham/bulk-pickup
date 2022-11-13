@@ -9,7 +9,19 @@ $(document).ready(function() {
             // console.log(data);
 
             for (let i = 0; i < data.length; i++) {
-                console.log(data[i]);
+                // console.log(data[i]);
+
+                if (data[i].LNAME == null) {
+                    data[i].LNAME = "";
+                } else if (data[i].PHONE == null) {
+                    data[i].PHONE = "";
+                } else if (data[i].HOUSE == null) {
+                    data[i].HOUSE = "";
+                } else if (data[i].STREET == null) {
+                    data[i].STREET = "";
+                } else if (data[i].DRIVER == null) {
+                    data[i].DRIVER = "";
+                }
 
                 let output_string =
                     "<tr>" +
