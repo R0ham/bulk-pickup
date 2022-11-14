@@ -27,12 +27,14 @@ app.get("/", (req, res) => {
 });
 
 app.post("/create", (req, res) => {
-    console.log(req.body);
+    console.log(req.body.LNAME);
 
     sql.connect(config, function (err) {
-        request.query("insert into dbo.DPWBase(LNAME) values()", function (err, data) {
+        var request = new sql.Request();
+        request.query(`insert into dbo.DPWBase (LNAME) values('${req.body.LNAME}')`, function (err, data) {
+        // request.query("insert into dbo.DPWBase (LNAME) values ('" + req.body.LNAME + "')", function (err, data) {
         
-            if (err) console.log(err)
+            if (err) console.log(err);
 
             sql.close();
         });
@@ -53,9 +55,9 @@ app.post("/view", (req, res) => {
         var request = new sql.Request();
             
         // query to the database and get the records
-        request.query("select * from dbo.DPWBase", function (err, data) {
+        request.query("select * from dbo.DPWBase where LNAME like '%test'", function (err, data) {
             
-            if (err) console.log(err)
+            if (err) console.log(err);
             // console.log(data);
             // res.send(data.recordsets[0][0]);
             res.json(data.recordsets[0]);
