@@ -11,6 +11,8 @@ app.use(express.static("public"));
 
 app.use(bodyParser.urlencoded({ extended: false }));
 
+const table_name = "dbo.blank_test";
+
 var config = {
     user: "hussar",
     password: "89Banana!bag",
@@ -31,8 +33,7 @@ app.post("/create", (req, res) => {
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
-        request.query(`insert into dbo.DPWBase (LNAME) values('${req.body.LNAME}')`, function (err, data) {
-        // request.query("insert into dbo.DPWBase (LNAME) values ('" + req.body.LNAME + "')", function (err, data) {
+        request.query(`insert into ${table_name} (LNAME) values('${req.body.LNAME}')`, function (err, data) {
         
             if (err) console.log(err);
 
@@ -55,7 +56,8 @@ app.post("/view", (req, res) => {
         var request = new sql.Request();
             
         // query to the database and get the records
-        request.query("select * from dbo.DPWBase where LNAME like '%test'", function (err, data) {
+        request.query(`select * from ${table_name}`, function (err, data) {
+        // request.query("select * from dbo.test where LNAME like '%test'", function (err, data) {
             
             if (err) console.log(err);
             // console.log(data);
