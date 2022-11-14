@@ -17,6 +17,7 @@ $(document).ready(function() {
             // alert("post fired");
             // console.log(data);
 
+            $(".output > tr").remove();
             for (let i = 0; i < data.length; i++) {
                 // console.log(data[i]);
 
