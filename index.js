@@ -1,36 +1,36 @@
-const http = require('http');
-const sql = require('mssql');
-const path = require('path');
-const bodyParser = require('body-parser');
-const express = require('express');
+const http = require("http");
+const sql = require("mssql");
+const path = require("path");
+const bodyParser = require("body-parser");
+const express = require("express");
 
 const app = express();
 const port = 3000;
 
-app.use(express.static('public'));
+app.use(express.static("public"));
 
 app.use(bodyParser.urlencoded({ extended: false }));
 
 var config = {
-    user: 'hussar',
-    password: '89Banana!bag',
-    // server: '172.16.5.23\SQLEXPRESS,1433',
-    server: '172.16.5.23',
-    database: 'bulkDPW',
+    user: "hussar",
+    password: "89Banana!bag",
+    // server: "172.16.5.23\SQLEXPRESS,1433",
+    server: "172.16.5.23",
+    database: "bulkDPW",
     options: {
         trustServerCertificate: true
     }
 };
 
-app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname + '/index.html'));    
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname + "/index.html"));    
 });
 
-app.post('/create', (req, res) => {
+app.post("/create", (req, res) => {
     console.log(req.body);
 
     sql.connect(config, function (err) {
-        request.query('insert into dbo.DPWBase(LNAME) values()', function (err, data) {
+        request.query("insert into dbo.DPWBase(LNAME) values()", function (err, data) {
         
             if (err) console.log(err)
 
@@ -42,7 +42,7 @@ app.post('/create', (req, res) => {
     
 });
 
-app.post('/view', (req, res) => {
+app.post("/view", (req, res) => {
 
     // connect to your database
     sql.connect(config, function (err) {
@@ -53,7 +53,7 @@ app.post('/view', (req, res) => {
         var request = new sql.Request();
             
         // query to the database and get the records
-        request.query('select * from dbo.DPWBase', function (err, data) {
+        request.query("select * from dbo.DPWBase", function (err, data) {
             
             if (err) console.log(err)
             // console.log(data);
@@ -71,6 +71,6 @@ app.post('/view', (req, res) => {
 });
 
 app.listen(port, () => {
-    console.log('Now listening on port ' + port);
+    console.log("Now listening on port " + port);
 });
 
