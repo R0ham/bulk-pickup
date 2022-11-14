@@ -26,6 +26,22 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname + '/index.html'));    
 });
 
+app.post('/create', (req, res) => {
+    console.log(req.body);
+
+    sql.connect(config, function (err) {
+        request.query('insert into dbo.DPWBase(LNAME) values()', function (err, data) {
+        
+            if (err) console.log(err)
+
+            sql.close();
+        });
+
+
+    });
+    
+});
+
 app.post('/view', (req, res) => {
 
     // connect to your database
