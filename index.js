@@ -56,7 +56,7 @@ app.post("/view", (req, res) => {
         var request = new sql.Request();
             
         // query to the database and get the records
-        request.query(`select * from ${table_name}`, function (err, data) {
+        request.query(`select * from ${table_name} order by ID desc`, function (err, data) {
         // request.query("select * from dbo.test where LNAME like '%test'", function (err, data) {
             
             if (err) console.log(err);
