@@ -3,7 +3,7 @@ $(document).ready(function() {
     
     $("#create").click(function() {
         request = {
-            LNAME: $(".lname").val()
+            LNAME: $("#lname").val()
         }
 
         $.post("/create", request, function(data, status) {
