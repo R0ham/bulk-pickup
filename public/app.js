@@ -23,13 +23,13 @@ $(document).ready(function() {
 
                 if (data[i].LNAME == null) {
                     data[i].LNAME = "";
-                } else if (data[i].PHONE == null) {
+                } if (data[i].PHONE == null) {
                     data[i].PHONE = "";
-                } else if (data[i].HOUSE == null) {
+                } if (data[i].HOUSE == null) {
                     data[i].HOUSE = "";
-                } else if (data[i].STREET == null) {
+                } if (data[i].STREET == null) {
                     data[i].STREET = "";
-                } else if (data[i].DRIVER == null) {
+                } if (data[i].DRIVER == null) {
                     data[i].DRIVER = "";
                 }
 
