@@ -3,7 +3,11 @@ $(document).ready(function() {
     
     $("#create").click(function() {
         request = {
-            LNAME: $("#lname").val()
+            STREET: $("#street").val(),
+            HOUSE: $("#house").val(),
+            LNAME: $("#lname").val(),
+            DATECALL: $("#datecall").val(),
+            PHONE: $("#phone").val()
         }
 
         $.post("/create", request, function(data, status) {

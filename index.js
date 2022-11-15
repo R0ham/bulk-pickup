@@ -33,7 +33,7 @@ app.post("/create", (req, res) => {
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
-        request.query(`insert into ${table_name} (LNAME) values('${req.body.LNAME}')`, function (err, data) {
+        request.query(`insert into ${table_name} (STREET, HOUSE, LNAME, DATECALL, PHONE) values('${req.body.STREET}', '${req.body.HOUSE}', '${req.body.LNAME}', '${req.body.DATECALL}', '${req.body.PHONE}')`, function (err, data) {
         
             if (err) console.log(err);
 

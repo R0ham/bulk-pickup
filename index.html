@@ -70,27 +70,28 @@
 </div>
 
 <div class="contact">
+    <label for="request">Request Received From</label>
+    <select id="request" name="request">
+        <option value="phone">Phone</option>
+        <option value="form">Website Form</option>
+        <option value="email">Email</option>
+    </select>
+
+    <label>Date of Request</label>
+    <input type="date" id="datecall" name="date">
+
     <h4>Contact Information</h4>
     <form>
         <!-- <label for="fname">First Name</label>
         <input type="text" id="fname" name="firstname" placeholder="First Name"> -->
+        
         <label for="lname">Last Name</label>
         <input type="text" id="lname" name="lastname" placeholder="Last Name">
-        <label for="request">Request Received By</label>
-        <select id="request" name="request">
-            <option value="phone">Phone</option>
-            <option value="form">Website Form</option>
-            <option value="email">Email</option>
-        </select>
-        
-        <label>Date of Request</label>
-        <input type="date" name="date" >
         
         <label>Phone Number</label>
-        <input type="tel" placeholder="Enter phone number" >
+        <input type="tel" id="phone" placeholder="Enter phone number">
     
-        <h4>Request Information</h4>
-
+        <!-- <h4>Request Information</h4> -->
 
         <h4>Pickup Location</h4>
         <label for="house">House</label>
@@ -98,16 +99,21 @@
 
         <label for="street">Street Address</label>
         <input type="text" id="street" name="street">
-        <!-- <label for="apt">Apt, suite, etc (optional) </label> -->
-        <!-- <input type="text" id="apt" name="apt" placeholder="apt"> -->
-        <!-- <Label>Zip Code</Label><input type="text" pattern="[0-9]{5}" title="Five digit zip code" > -->
 
-        <label for="zone">Zone</label>
+        <!-- <label for="zone">Zone</label>
         <select id="zone" name="zone">
+          <option value="North">North</option>
+          <option value="South">South</option>
+        </select>
+
+        <label for="zone">#</label>
+        <select id="zone_num" name="zone_num">
           <option value="1">1</option>
           <option value="2">2</option>
           <option value="3">3</option>
-        </select>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select> -->
 
         <label>Scheduled Date of Pickup:</label>
         <input type="date" name="date">
