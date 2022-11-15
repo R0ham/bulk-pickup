@@ -15,8 +15,9 @@ $(document).ready(function() {
         });
     });
 
-    $("#display").click(function() {
-        // alert("clicked");
+    // $("#display").click(function() {
+    $("#create").click(function() {
+            // alert("clicked");
         $.post("/view", function(data, status) {
             // alert("post fired");
             // console.log(data);
