@@ -1,5 +1,5 @@
 body {
-    margin: 0;
+    margin: 25px;
     padding: 0;
     font-family: sans-serif;
     background: #fffaf1;
@@ -83,8 +83,18 @@ ul li a .icon .fa {
 }
 
 
-.wrapper {
-	display: inline-flex;
+.toggle {
+	display: block;
+	/* align-items: center;
+	justify-content: space-evenly; */
+	/* margin-left: auto; */
+	width: fit-content;
+	margin: auto;
+	background: #fff;
+	padding: 25px;
+
+
+	/* display: inline-flex;
 	background: #fff;
 	height: 50px;
 	width: 400px;
@@ -93,10 +103,10 @@ ul li a .icon .fa {
 	border-radius: 5px;
 	padding: 20px 15px;
 	box-shadow: 5px 5px 30px rgba(0,0,0,0.2);
-	margin-left: 750px;
+	margin-left: 750px; */
 }
 
-.wrapper .option {
+/* .wrapper .option {
 	background: #fff;
 	height: 100%;
 	width: 100%;
@@ -162,14 +172,14 @@ input[type="radio"] {
 #option-1:checked:checked ~ .option-1 span,
 #option-2:checked:checked ~ .option-2 span {
   color: #fff;
-}
+} */
 
-input[type=text], select, textarea {
+/* input[type=text], select, textarea {
   width: 100%;
   padding: 12px;
   border: 1px solid #ccc;
   margin-top: 6px;
   margin-bottom: 16px;
   resize: vertical;
-}
+} */
 
