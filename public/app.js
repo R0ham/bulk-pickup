@@ -6,7 +6,7 @@ $(document).ready(function() {
             STREET: $("#street").val(),
             HOUSE: $("#house").val(),
             LNAME: $("#lname").val(),
-            DATECALL: $("#datecall").val(),
+            DATECALL: $("#date_call").val(),
             PHONE: $("#phone").val()
         }
 

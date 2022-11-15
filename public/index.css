@@ -2,7 +2,8 @@ body {
     margin: 25px;
     padding: 0;
     font-family: sans-serif;
-    background: #fffaf1;
+    /* background: #fffaf1; */
+	background-color: rgb(231, 242, 253);
 }
 
 ul {
