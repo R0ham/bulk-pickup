@@ -19,50 +19,52 @@
 
 <body>
     
-    <div class="row1">
+    <div class="nav_title">
         <h1>Department of Public Works</h1>
         <h2>Bulk Pickup Request Application</h2>
     </div>
 
-    <div class="row2">
-    <ul class="col1">
-        <li>
-            <a href="#">
-                <div class="icon">
-                    <i class="fa fa-plus" aria-hidden="true"></i>
-                </div>
-                <div class="name" data-text="Create">Create</div>
-            </a>
-        </li>
-        <li>
-            <a href="#">
-                <div class="icon">
-                    <i class="fa fa-eye" aria-hidden="true"></i>
-                </div>
-                <div class="name" data-text="search">Search</div>
-            </a>
-        </li>
-    </ul>
+    <div class="toggle">
+        <input type="radio" class="btn-check" name="options" id="trash" autocomplete="off" checked>
+        <label class="btn btn-outline-secondary" for="trash">Trash</label>
+        
+        <input type="radio" class="btn-check" name="options" id="brush" autocomplete="off">
+        <label class="btn btn-outline-secondary" for="brush">Brush</label>
+    </div>
 
-    <ul class="col2">
-        <li>
-            <a href="#">
-                <div class="icon">
-                    <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
-                </div>
-                <div class="name" data-text="Export">Export</div>
-            </a>
-        </li>
-    </ul>
+    <div class="nav_buttons">
+        <ul class="left_col">
+            <li>
+                <a href="#">
+                    <div class="icon">
+                        <i class="fa fa-plus" aria-hidden="true"></i>
+                    </div>
+                    <div class="name" data-text="Create">Create</div>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <div class="icon">
+                        <i class="fa fa-eye" aria-hidden="true"></i>
+                    </div>
+                    <div class="name" data-text="search">Search</div>
+                </a>
+            </li>
+        <!-- </ul> -->
+
+        <!-- <ul class="right_col"> -->
+            <li>
+                <a href="#">
+                    <div class="icon">
+                        <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
+                    </div>
+                    <div class="name" data-text="Export">Export</div>
+                </a>
+            </li>
+        </ul>
 </div>
 
-<div class="toggle">
-    <input type="radio" class="btn-check" name="options" id="trash" autocomplete="off" checked>
-    <label class="btn btn-outline-secondary" for="trash">Trash</label>
-    
-    <input type="radio" class="btn-check" name="options" id="brush" autocomplete="off">
-    <label class="btn btn-outline-secondary" for="brush">Brush</label>
-</div>
+
 
 
 
@@ -89,7 +91,7 @@
     </div>
 </div> -->
 
-<div class="row g-5">
+<div class="request_form row g-5">
     <div class="col-auto">
         <h4>Request Details</h4>
         <label for="request">Received From</label>
