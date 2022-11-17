@@ -64,10 +64,11 @@
         </ul>
     </div>
 
-    
+
 
     <form class="request_form">
 
+            
         <!-- Request Origin -->
         <div class="row">
             <div class="col-auto">
@@ -101,22 +102,60 @@
         <!-- Location -->
         <div class="row">
             <div class="col-auto">
-                <label for="house">House Number</label>
+                <label for="house">House #</label>
                 <input type="text" id="house" class="form-control" name="house">
-                
             </div>
 
             <div class="col-auto">
                 <label for="street">Street Name</label>
                 <input type="text" id="street" class="form-control" name="street">
             </div>
+
+            <div class="col-auto">
+                <input class="form-check-input" type="checkbox" value="" id="owner">
+                <label class="form-check-label" for="flexCheckDefault">
+                    Owner
+                </label>
+            </div>
+
         </div>
 
         <!-- Scheduling -->
         <div class="row">
             <div class="col-auto">
-                <label>Date of Pickup</label>
-                <input type="date" id="date_to_pickup" class="form-control" name="date_to_pickup">
+                <label for="zone">Zone</label>
+                <select id="zone" class="form-select" name="zone">
+                  <option value="N">North</option>
+                  <option value="S">South</option>
+                </select>
+            </div>
+
+            <div class="col-auto">
+                <label for="zone_num">Zone #</label>
+                <select id="zone_num" class="form-select" name="zone_num">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select>
+            </div>
+
+            <div class="col-auto">
+                <label for="house">Driver</label>
+                <input type="text" id="driver" class="form-control" name="driver">
+            </div>
+
+            <div class="col-auto">
+                <label for="department">Department</label>
+                <input type="text" id="driver" disabled readonly class="form-control" name="department" value="sanitation">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-auto">
+                <label for="date_scheduled">Scheduled Date</label>
+                <input type="date" id="date_scheduled" class="form-control" name="date_scheduled">
             </div>
         </div>
 
@@ -125,6 +164,14 @@
                 <input id="create" class="btn btn-primary mt-3 mb-5" type="reset" value="create">
             </div>
         </div>
+
+<!--         <div class="col-auto">
+            <div class="row">
+                <label for="additional_details">Additional Details</label>
+                <textarea class="form-control" id=""></textarea>
+            </div>
+        </div> -->
+
     </form>
 
  
