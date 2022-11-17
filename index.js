@@ -1,3 +1,5 @@
+//- SERVER-SIDE JAVASCRIPT -//
+
 const http = require("http");
 const sql = require("mssql");
 const path = require("path");
