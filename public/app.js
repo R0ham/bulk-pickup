@@ -57,6 +57,7 @@ $(document).ready(function() {
         $(":root").css("--text-color", "var(--trash-text-color)");
         $(":root").css("--active-bg-color", "var(--trash-active-bg-color)");
         $("#trash").attr("checked", true);
+        $(".toggle").attr("value", "trash");
         $("#department").attr("value", "sanitation");
         localStorage.setItem("mode", "trash");
         // console.log(localStorage.getItem("mode"));
@@ -68,6 +69,7 @@ $(document).ready(function() {
         $(":root").css("--text-color", "var(--brush-text-color)");
         $(":root").css("--active-bg-color", "var(--brush-active-bg-color)");
         $("#brush").attr("checked", true);
+        $(".toggle").attr("value", "brush");
         $("#department").attr("value", "streets");
         localStorage.setItem("mode", "brush");
         // console.log(localStorage.getItem("mode"));
@@ -152,11 +154,14 @@ $(document).ready(function() {
     
     $("#create").click(function() {
         request = {
-            STREET: $("#street").val(),
-            HOUSE: $("#house").val(),
-            LNAME: $("#lname").val(),
+            MATERIAL: $(".toggle").val(),
             DATECALL: $("#date_call").val(),
+            DATESCHED: $("#date_scheduled").val(),
+            // ZONE: $("#zone").val(),
+            LNAME: $("#lname").val(),
             PHONE: $("#phone").val()
+            HOUSE: $("#house").val(),
+            STREET: $("#street").val(),
         }
 
         $.post("/create", request, function(data, status) {
