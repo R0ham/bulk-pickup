@@ -44,18 +44,42 @@ $(document).ready(function() {
 
 
     // Navbar Toggle //
-    $("#trash").click(function() {
+
+    function activate_trash() {
         $(":root").css("--bg-color", "var(--trash-bg-color)");
         $(":root").css("--text-color", "var(--trash-text-color)");
         $(":root").css("--active-bg-color", "var(--trash-active-bg-color)");
-    });
-    $("#brush").click(function() {
+        $("#trash").attr("checked", true);
+        localStorage.setItem("mode", "trash");
+        console.log(localStorage.getItem("mode"));
+    }
+
+    function activate_brush() {
+        // $("#brush").addClass("active");
         $(":root").css("--bg-color", "var(--brush-bg-color)");
         $(":root").css("--text-color", "var(--brush-text-color)");
         $(":root").css("--active-bg-color", "var(--brush-active-bg-color)");
+        $("#brush").attr("checked", true);
+        localStorage.setItem("mode", "brush");
+        console.log(localStorage.getItem("mode"));
+    }
+
+    $("#trash").click(function() {
+        activate_trash();
+    });
+    $("#brush").click(function() {
+        activate_brush();
         // $("#brush").css("background-color", "var(--brush-active-bg-color)");
     });
 
+    let current_mode = localStorage.getItem("mode");
+    if (current_mode == "trash") {
+        activate_trash();
+    } else if (current_mode == "brush") {
+        activate_brush();
+    } else {
+        // activate_trash();
+    }
 
     // Navbar Tabs //
     function reset_tabs() {
@@ -65,22 +89,54 @@ $(document).ready(function() {
         $(".nav_buttons ul li").css("background-color", "#fff");
     }
 
-    reset_tabs();
-    $("#nav_create").click(function(){
+    function activate_create() {
         reset_tabs();
         $(".create").show();
         $("#nav_create").css("background-color", "var(--active-bg-color)");
-    });
-    $("#nav_search").click(function(){
+        localStorage.setItem("tab", "create");
+        // console.log(localStorage.getItem("tab"));
+    }
+
+    function activate_search() {
         reset_tabs();
         $(".search").show();
         $("#nav_search").css("background-color", "var(--active-bg-color)");
-    });
-    $("#nav_export").click(function(){
+        localStorage.setItem("tab", "search");
+        // console.log(localStorage.getItem("tab"));
+    }
+
+    function activate_export() {
         reset_tabs();
         $(".export").show();
         $("#nav_export").css("background-color", "var(--active-bg-color)");
+        localStorage.setItem("tab", "export");
+        // console.log(localStorage.getItem("tab"));
+    }
+
+    // activate_create();
+
+    $("#nav_create").click(function(){
+        activate_create();
     });
+    $("#nav_search").click(function(){
+        activate_search();
+    });
+    $("#nav_export").click(function(){
+        activate_export();
+    });
+    // console.log(localStorage.getItem("tab"));
+
+
+    let current_tab = localStorage.getItem("tab");
+    if (current_tab == "create") {
+        activate_create();
+    } else if (current_tab == "search") {
+        activate_search();
+    } else if (current_tab == "export") {
+        activate_export();
+    } else {
+        activate_create();
+    }
 
     // Requests //
     view();
