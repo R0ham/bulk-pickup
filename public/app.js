@@ -57,8 +57,9 @@ $(document).ready(function() {
         $(":root").css("--text-color", "var(--trash-text-color)");
         $(":root").css("--active-bg-color", "var(--trash-active-bg-color)");
         $("#trash").attr("checked", true);
+        $("#department").attr("value", "sanitation");
         localStorage.setItem("mode", "trash");
-        console.log(localStorage.getItem("mode"));
+        // console.log(localStorage.getItem("mode"));
     }
 
     function activate_brush() {
@@ -67,8 +68,9 @@ $(document).ready(function() {
         $(":root").css("--text-color", "var(--brush-text-color)");
         $(":root").css("--active-bg-color", "var(--brush-active-bg-color)");
         $("#brush").attr("checked", true);
+        $("#department").attr("value", "streets");
         localStorage.setItem("mode", "brush");
-        console.log(localStorage.getItem("mode"));
+        // console.log(localStorage.getItem("mode"));
     }
 
     $("#trash").click(function() {
