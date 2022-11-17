@@ -65,25 +65,54 @@ $(document).ready(function() {
         $(".nav_buttons ul li").css("background-color", "#fff");
     }
 
-    reset_tabs();
-    $(".create").show();
-    $("#nav_create").css("background-color", "var(--active-bg-color)");
-    
-    $("#nav_create").click(function(){
+    function activate_create() {
         reset_tabs();
         $(".create").show();
         $("#nav_create").css("background-color", "var(--active-bg-color)");
-    });
-    $("#nav_search").click(function(){
+        localStorage.setItem("tab", "create");
+        // console.log(localStorage.getItem("tab"));
+    }
+
+    function activate_search() {
         reset_tabs();
         $(".search").show();
         $("#nav_search").css("background-color", "var(--active-bg-color)");
-    });
-    $("#nav_export").click(function(){
+        localStorage.setItem("tab", "search");
+        // console.log(localStorage.getItem("tab"));
+    }
+
+    function activate_export() {
         reset_tabs();
         $(".export").show();
         $("#nav_export").css("background-color", "var(--active-bg-color)");
+        localStorage.setItem("tab", "export");
+        // console.log(localStorage.getItem("tab"));
+    }
+
+    // activate_create();
+
+    $("#nav_create").click(function(){
+        activate_create();
     });
+    $("#nav_search").click(function(){
+        activate_search();
+    });
+    $("#nav_export").click(function(){
+        activate_export();
+    });
+    // console.log(localStorage.getItem("tab"));
+
+
+    let current_tab = localStorage.getItem("tab");
+    if (current_tab == "create") {
+        activate_create();
+    } else if (current_tab == "search") {
+        activate_search();
+    } else if (current_tab == "export") {
+        activate_export();
+    } else {
+        activate_create();
+    }
 
     // Requests //
     view();
