@@ -43,6 +43,21 @@ $(document).ready(function() {
     }
 
 
+    // Navbar //
+    $("#trash").click(function() {
+        $(":root").css("--bg-color", "var(--trash-bg-color)");
+        $(":root").css("--text-color", "var(--trash-text-color)");
+    });
+
+    $("#brush").click(function() {
+        $(":root").css("--bg-color", "var(--brush-bg-color)");
+        $(":root").css("--text-color", "var(--brush-text-color)");
+        // $("#brush").css("background-color", "var(--brush-active-bg-color)");
+    });
+
+
+
+
     // Requests //
     view();
     

@@ -1,9 +1,26 @@
+:root {
+    --trash-bg-color: #778da9;
+    --trash-text-color: #e5e5e5;
+    --trash-active-bg-color: ;
+
+    --brush-bg-color: #83c5be;
+    --brush-text-color: #132a13;
+    --brush-active-bg-color: #02c39a;
+
+    --bg-color: var(--trash-bg-color);
+    --text-color: var(--trash-text-color);
+}
+
+
+
+
 body {
     /* margin: 25px; */
     padding: 25px;
     font-family: sans-serif;
     /* background: #fffaf1; */
-	background-color: rgb(231, 242, 253);
+	background-color: var(--bg-color);
+    color: var(--text-color);
 }
 
 .nav_title {
