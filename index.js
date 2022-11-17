@@ -60,12 +60,7 @@ app.post("/view", (req, res) => {
         // request.query("select * from dbo.test where LNAME like '%test'", function (err, data) {
             
             if (err) console.log(err);
-            // console.log(data);
-            // res.send(data.recordsets[0][0]);
-            res.json(data.recordsets[0]);
-
-            // console.log(JSON.stringify(data.recordsets[0]));
-            // console.table(data.recordsets[0]);
+            else res.json(data.recordsets[0]);
 
             sql.close();
             
