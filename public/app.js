@@ -159,9 +159,9 @@ $(document).ready(function() {
             DATESCHED: $("#date_scheduled").val(),
             ZONE: $("#zone").val() + "-" + $("#zone_num").val(),
             LNAME: $("#lname").val(),
-            PHONE: $("#phone").val()
+            PHONE: $("#phone").val(),
             HOUSE: $("#house").val(),
-            STREET: $("#street").val(),
+            STREET: $("#street").val()
         }
 
         $.post("/create", request, function(data, status) {
