@@ -43,20 +43,32 @@ $(document).ready(function() {
     }
 
 
-    // Navbar //
+    // Navbar Toggle //
     $("#trash").click(function() {
         $(":root").css("--bg-color", "var(--trash-bg-color)");
         $(":root").css("--text-color", "var(--trash-text-color)");
     });
-
     $("#brush").click(function() {
         $(":root").css("--bg-color", "var(--brush-bg-color)");
         $(":root").css("--text-color", "var(--brush-text-color)");
         // $("#brush").css("background-color", "var(--brush-active-bg-color)");
     });
 
+    $(".search").hide();
+    // $(".export").hide();
 
+    // Navbar Tabs //
+    $("#nav_create").click(function(){
+        $(".create").show();
+        $(".search").hide();
+    });
+    $("#nav_search").click(function(){
+        $(".create").hide();
+        $(".search").show();
+    });
+    $("#nav_export").click(function(){
 
+    });
 
     // Requests //
     view();
