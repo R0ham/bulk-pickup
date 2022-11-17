@@ -44,18 +44,42 @@ $(document).ready(function() {
 
 
     // Navbar Toggle //
-    $("#trash").click(function() {
+
+    function activate_trash() {
         $(":root").css("--bg-color", "var(--trash-bg-color)");
         $(":root").css("--text-color", "var(--trash-text-color)");
         $(":root").css("--active-bg-color", "var(--trash-active-bg-color)");
-    });
-    $("#brush").click(function() {
+        $("#trash").attr("checked", true);
+        localStorage.setItem("mode", "trash");
+        console.log(localStorage.getItem("mode"));
+    }
+
+    function activate_brush() {
+        // $("#brush").addClass("active");
         $(":root").css("--bg-color", "var(--brush-bg-color)");
         $(":root").css("--text-color", "var(--brush-text-color)");
         $(":root").css("--active-bg-color", "var(--brush-active-bg-color)");
+        $("#brush").attr("checked", true);
+        localStorage.setItem("mode", "brush");
+        console.log(localStorage.getItem("mode"));
+    }
+
+    $("#trash").click(function() {
+        activate_trash();
+    });
+    $("#brush").click(function() {
+        activate_brush();
         // $("#brush").css("background-color", "var(--brush-active-bg-color)");
     });
 
+    let current_mode = localStorage.getItem("mode");
+    if (current_mode == "trash") {
+        activate_trash();
+    } else if (current_mode == "brush") {
+        activate_brush();
+    } else {
+        // activate_trash();
+    }
 
     // Navbar Tabs //
     function reset_tabs() {
