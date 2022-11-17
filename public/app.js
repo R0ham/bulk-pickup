@@ -66,6 +66,9 @@ $(document).ready(function() {
     }
 
     reset_tabs();
+    $(".create").show();
+    $("#nav_create").css("background-color", "var(--active-bg-color)");
+    
     $("#nav_create").click(function(){
         reset_tabs();
         $(".create").show();
