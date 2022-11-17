@@ -157,7 +157,7 @@ $(document).ready(function() {
             MATERIAL: $(".toggle").val(),
             DATECALL: $("#date_call").val(),
             DATESCHED: $("#date_scheduled").val(),
-            // ZONE: $("#zone").val(),
+            ZONE: $("#zone").val() + "-" + $("#zone_num").val(),
             LNAME: $("#lname").val(),
             PHONE: $("#phone").val()
             HOUSE: $("#house").val(),
