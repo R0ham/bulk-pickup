@@ -65,7 +65,7 @@ $(document).ready(function() {
         $(".nav_buttons ul li").css("background-color", "#fff");
     }
 
-
+    reset_tabs();
     $("#nav_create").click(function(){
         reset_tabs();
         $(".create").show();
