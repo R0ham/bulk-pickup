@@ -47,31 +47,39 @@ $(document).ready(function() {
     $("#trash").click(function() {
         $(":root").css("--bg-color", "var(--trash-bg-color)");
         $(":root").css("--text-color", "var(--trash-text-color)");
+        $(":root").css("--active-bg-color", "var(--trash-active-bg-color)");
     });
     $("#brush").click(function() {
         $(":root").css("--bg-color", "var(--brush-bg-color)");
         $(":root").css("--text-color", "var(--brush-text-color)");
+        $(":root").css("--active-bg-color", "var(--brush-active-bg-color)");
         // $("#brush").css("background-color", "var(--brush-active-bg-color)");
     });
 
-    $(".search").hide();
-    $(".export").hide();
 
     // Navbar Tabs //
-    $("#nav_create").click(function(){
-        $(".create").show();
+    function reset_tabs() {
+        $(".create").hide();
         $(".search").hide();
         $(".export").hide();
+        $(".nav_buttons ul li").css("background-color", "#fff");
+    }
+
+
+    $("#nav_create").click(function(){
+        reset_tabs();
+        $(".create").show();
+        $("#nav_create").css("background-color", "var(--active-bg-color)");
     });
     $("#nav_search").click(function(){
-        $(".create").hide();
+        reset_tabs();
         $(".search").show();
-        $(".export").hide();
+        $("#nav_search").css("background-color", "var(--active-bg-color)");
     });
     $("#nav_export").click(function(){
-        $(".create").hide();
-        $(".search").hide();
+        reset_tabs();
         $(".export").show();
+        $("#nav_export").css("background-color", "var(--active-bg-color)");
     });
 
     // Requests //

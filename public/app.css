@@ -1,14 +1,16 @@
 :root {
     --trash-bg-color: #f5f5f5;
     --trash-text-color: #000;
-    --trash-active-bg-color: ;
+    --trash-active-bg-color: #ffbd00;
 
     --brush-bg-color: #83c5be;
     --brush-text-color: #132a13;
-    --brush-active-bg-color: #02c39a;
+/*    --brush-active-bg-color: #00afb9;*/
+    --brush-active-bg-color: #d8f3dc;
 
     --bg-color: var(--trash-bg-color);
     --text-color: var(--trash-text-color);
+    --active-bg-color: var(--trash-active-bg-color);
 }
 
 
@@ -64,7 +66,8 @@ body {
     
     /* transform: translate(-50%, -50%); */
     margin: 0;
-    padding: 20px 0;
+    padding: 0;
+/*    padding: 20px 0;*/
     /* float: left; */
     /* top: 100px; */
     /* left: 225px; */
@@ -73,48 +76,66 @@ body {
     display: flex;
 
     border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3)
+    box-shadow: 0 5px 30px rgba(0,0,0,0.3)
 
 }
 
 
-ul li {
+.nav_buttons ul li {
     list-style: none;
     text-align: center;
+    padding: 20px 50px;
     display: block;
     border-right: 1px solid rgba(0,0,0,0.2);
 }
 
-ul li:last-child {
-    border-right: 1px solid rgba(0,0,0,0.2);
+.nav_buttons ul li:last-child {
+    border-right: 0;
 }
 
-ul li a {
-    text-decoration: none;
-    padding: 0 50px;
-    display:block;
+.nav_buttons ul li:hover {
+    background-color: var(--active-bg-color);
 }
 
-ul li a .icon {
+.nav_buttons ul li .icon {
     width: 40px;
     height: 40px;
     text-align: center;
-    /* background: #ccc; */
     overflow: hidden;
     margin: 0 auto 10px;
 }
 
-ul li a .icon .fa {
+.nav_buttons ul li .icon .fa {
+    width: 100%; 
+    height: 100%; 
+    line-height: 40px;
+    font-size: 30px;
+    transition: 0.5s; 
+}
+
+/*ul li a {
+    text-decoration: none;
+    padding: 20px 50px;
+    display: block;
+}*/
+
+/*ul li a .icon {
+    width: 40px;
+    height: 40px;
+    text-align: center;
+    overflow: hidden;
+    margin: 0 auto 10px;
+}
+*/
+/*ul li a .icon .fa {
     width: 100%; 
     height: 100%; 
     line-height: 40px;
     font-size: 34px;
     transition: 0.5s; 
-    /* color: #000; */
-}
+}*/
 
 #nav_create:hover {
-    background-color: red;
 }
 
 
