@@ -12,7 +12,12 @@ $(document).ready(function() {
             for (let i = 0; i < data.length; i++) {
                 // console.log(data[i]);
 
-                if (data[i].LNAME == null) {
+
+                if (data[i].ZONE == null) {
+                    data[i].ZONE = "";
+                } if (data[i].DATESCHED == null) {
+                    data[i].DATESCHED = "";
+                } if (data[i].LNAME == null) {
                     data[i].LNAME = "";
                 } if (data[i].PHONE == null) {
                     data[i].PHONE = "";
@@ -25,7 +30,9 @@ $(document).ready(function() {
                 }
 
                 let output_string =
-                    "<tr>" +
+                    "<tr class='" + data[i].ID + "''>" +
+                        "<td>" + data[i].ZONE + "</td>" +
+                        "<td>" + data[i].DATESCHED + "</td>" +
                         "<td>" + data[i].LNAME + "</td>" +
                         "<td>" + data[i].PHONE + "</td>" +
                         "<td>" + data[i].HOUSE + "</td>" +
