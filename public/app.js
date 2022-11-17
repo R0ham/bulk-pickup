@@ -55,19 +55,23 @@ $(document).ready(function() {
     });
 
     $(".search").hide();
-    // $(".export").hide();
+    $(".export").hide();
 
     // Navbar Tabs //
     $("#nav_create").click(function(){
         $(".create").show();
         $(".search").hide();
+        $(".export").hide();
     });
     $("#nav_search").click(function(){
         $(".create").hide();
         $(".search").show();
+        $(".export").hide();
     });
     $("#nav_export").click(function(){
-
+        $(".create").hide();
+        $(".search").hide();
+        $(".export").show();
     });
 
     // Requests //
