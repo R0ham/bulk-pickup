@@ -1,10 +1,14 @@
 //- CLIENT-SIDE JAVASCRIPT -//
 
 $(document).ready(function() {
-
-    // Function Definitions //
+    // Request Function Definitions
     function view() {
-        $.post("/view", function(data, status) {
+
+        request = {
+            MAT: localStorage.getItem("mode")
+        }
+
+        $.post("/view", request, function(data, status) {
             // alert("post fired");
             // console.log(data);
 
@@ -13,8 +17,8 @@ $(document).ready(function() {
                 // console.log(data[i]);
 
 
-                if (data[i].ZONE == null) {
-                    data[i].ZONE = "";
+                if (data[i].ZON == null) {
+                    data[i].ZON = "";
                 } if (data[i].DATESCHED == null) {
                     data[i].DATESCHED = "";
                 } if (data[i].LNAME == null) {
@@ -30,9 +34,9 @@ $(document).ready(function() {
                 }
 
                 let output_string =
-                    "<tr class='" + data[i].ID + "''>" +
-                        "<td>" + data[i].ZONE + "</td>" +
+                    "<tr class='" + data[i].ID + "'>" +
                         "<td>" + data[i].DATESCHED + "</td>" +
+                        "<td>" + data[i].ZON + "</td>" +
                         "<td>" + data[i].LNAME + "</td>" +
                         "<td>" + data[i].PHONE + "</td>" +
                         "<td>" + data[i].HOUSE + "</td>" +
@@ -60,6 +64,7 @@ $(document).ready(function() {
         $(".toggle").attr("value", "trash");
         $("#department").attr("value", "sanitation");
         localStorage.setItem("mode", "trash");
+        view();
         // console.log(localStorage.getItem("mode"));
     }
 
@@ -72,6 +77,7 @@ $(document).ready(function() {
         $(".toggle").attr("value", "brush");
         $("#department").attr("value", "streets");
         localStorage.setItem("mode", "brush");
+        view();
         // console.log(localStorage.getItem("mode"));
     }
 
@@ -150,18 +156,21 @@ $(document).ready(function() {
     }
 
     // Requests //
+
     view();
     
     $("#create").click(function() {
         request = {
-            MATERIAL: $(".toggle").val(),
+            MAT: localStorage.getItem("mode"),
             DATECALL: $("#date_call").val(),
             DATESCHED: $("#date_scheduled").val(),
-            ZONE: $("#zone").val() + "-" + $("#zone_num").val(),
+            ZON: $("#zone").val() + "-" + $("#zone_num").val(),
             LNAME: $("#lname").val(),
             PHONE: $("#phone").val(),
             HOUSE: $("#house").val(),
-            STREET: $("#street").val()
+            STREET: $("#street").val(),
+            DRIVER: $("#driver").val(),
+            DEPARTMENT: $("#department").val()
         }
 
         $.post("/create", request, function(data, status) {
