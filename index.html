@@ -171,10 +171,23 @@
         <div class="row align-items-center g-3">
             <div class="col-auto">
                 <div class="input-group">
-                  <input type="text" class="form-control" placeholder="add an item">
-                  <button class="btn btn-outline-secondary" type="button">add</button>
+                  <input type="text" class="form-control" placeholder="item description">
+                  <button class="btn btn-outline-secondary" type="button" id="add_item">add</button>
+                </div>
+
+                <ul id="item_list">
+                    
+                </ul>
+
+            </div>
+
+            <div class="col-auto">
+                <div class="form-floating">
+                    <textarea class="form-control" id=""></textarea>
+                    <label for="additional_details">additional details</label>
                 </div>
             </div>
+
         </div>
 
         <div class="row align-items-center g-3">
@@ -253,7 +266,6 @@
                 <input id="create" class="btn btn-primary" type="reset" value="create">
             </div>
         </div>
-
 
     </form>
 
