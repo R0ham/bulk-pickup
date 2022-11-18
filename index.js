@@ -37,9 +37,12 @@ app.post("/create", (req, res) => {
         var request = new sql.Request();
         request.query(`insert into ${table_name} (MAT, TRUCK, DRIVER, DATESCHED, ZON, LOCA, SIDEST, STREET, HOUSE, LNAME, DATECALL, PHONE) values('${req.body.MAT}', '${req.body.DEPARTMENT}', '${req.body.DRIVER}', '${req.body.DATESCHED}', '${req.body.ZON}', '${req.body.LOCA}', '${req.body.SIDEST}', '${req.body.STREET}', '${req.body.HOUSE}', '${req.body.LNAME}', '${req.body.DATECALL}', '${req.body.PHONE}')`, function (err, data) {
         
-            if (err) console.log(err);
+            if (err) {
+                console.log(err);
+            } else {
+                sql.close;
+            }
 
-            sql.close();
         });
 
 
@@ -61,11 +64,12 @@ app.post("/view", (req, res) => {
         request.query(`select * from ${table_name} where MAT = '${req.body.MAT}' order by ID desc`, function (err, data) {
         // request.query("select * from dbo.test where LNAME like '%test'", function (err, data) {
             
-            if (err) console.log(err);
-            else res.json(data.recordsets[0]);
-
-            sql.close();
-            
+            if (err) {
+                console.log(err);
+            } else {
+                res.json(data.recordsets[0]);
+                sql.close();
+            }
         });
     });
 
