@@ -112,6 +112,12 @@
                     <label for="date_call">date received</label>
                 </div>
             </div>
+            <div class="col-auto">
+                <div class="form-floating">
+                    <input type="text" id="department" disabled readonly class="form-control" name="department" value="sanitation">
+                    <label for="department">department</label>
+                </div>
+            </div>
         </div>
 
         <div class="row align-items-center g-3">
@@ -163,56 +169,6 @@
         </div>
 
         <div class="row align-items-center g-3">
-
-<!--             <div class="col-auto">
-                <label for="zone">Zone</label>
-                <div class="input-group">
-                    <select id="zone" class="form-select" name="zone">
-                      <option value="N">North</option>
-                      <option value="S">South</option>
-                    </select>
-                    <select id="zone_num" class="form-select" name="zone_num">
-                      <option value="1">1</option>
-                      <option value="2">2</option>
-                      <option value="3">3</option>
-                      <option value="4">4</option>
-                      <option value="5">5</option>
-                    </select>
-                </div>
-            </div> -->
-
-
-            <div class="col-auto">
-                <label for="zone">Zone</label>
-                <select id="zone" class="form-select">
-                  <option value="N">North</option>
-                  <option value="S">South</option>
-                </select>
-            </div>
-
-            <div class="col-auto">
-                <label for="zone_num">Zone #</label>
-                <select id="zone_num" class="form-select">
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="3">3</option>
-                  <option value="4">4</option>
-                  <option value="5">5</option>
-                </select>
-            </div>
-
-            <div class="col-auto">
-                <label for="driver">Driver</label>
-                <input type="text" id="driver" class="form-control">
-            </div>
-
-            <div class="col-auto">
-                <label for="department">Department</label>
-                <input type="text" id="department" disabled readonly class="form-control" name="department" value="sanitation">
-            </div>
-        </div>
-
-        <div class="row align-items-center g-3">
             <div class="col-auto">
                 <div class="input-group">
                   <input type="text" class="form-control" placeholder="add an item">
@@ -222,11 +178,63 @@
         </div>
 
         <div class="row align-items-center g-3">
+
+<!--             <div class="col-auto">
+                <div class="input-group">
+                    <div class="form-floating">
+                        <select id="zone" class="form-select">
+                          <option value="N">North</option>
+                          <option value="S">South</option>
+                        </select>
+                        <label for="zone">zone</label>
+                    </div>
+                    <div class="form-floating">
+                        <select id="zone_num" class="form-select">
+                          <option value="1">1</option>
+                          <option value="2">2</option>
+                          <option value="3">3</option>
+                          <option value="4">4</option>
+                          <option value="5">5</option>
+                        </select>
+                        <label for="zone_num">#</label>
+                    </div>
+                </div>
+            </div> -->
+
+
+            <div class="col-auto">
+                <div class="form-floating">
+                    <select id="zone" class="form-select">
+                      <option value="N">North</option>
+                      <option value="S">South</option>
+                    </select>
+                    <label for="zone">zone</label>
+                </div>
+            </div>
+
+            <div class="col-auto">
+                <div class="form-floating">
+                    <select id="zone_num" class="form-select">
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                    </select>
+                    <label for="zone_num">#</label>
+                </div>
+            </div>
+
             <div class="col-auto">
                 <div class="form-floating">
                     <input type="date" id="date_scheduled" class="form-control" name="date_scheduled">
                     <label for="date_scheduled">date scheduled</label>
                 </div>
+            </div>
+
+            <div class="col-auto">
+                <label class="visually-hidden" for="driver">driver</label>
+                <input type="text" id="driver" class="form-control" placeholder="driver">
             </div>
 
             <div class="col-auto">

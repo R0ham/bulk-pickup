@@ -171,6 +171,10 @@ body {
 /*    max-width: 300px;*/
 }
 
+#zone {
+    width: 100px;
+}
+
 .search {
     width: 45%;
     margin-left: auto;
