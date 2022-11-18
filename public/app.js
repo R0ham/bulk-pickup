@@ -164,10 +164,32 @@ $(document).ready(function() {
 
     // Add items
 
-    $("")
+    $("#add_item").click(function() {
+        if ($("#item_desc").val() != "") {
+            let output_string =
+                "<li>" +
+                    "<div class='input-group'>" +
+                        // "<button class='btn close_item' type='button'><span class='fa fa-times'></span></button>" +
+                        "<input type='text' class='form-control' value='" + $("#item_desc").val() + "'>" +
+                        "<input type='number' class='form-control' min='1' value='1'>" +
+                    "</div>" +
+                "</li>"
+            ;
+
+            $("#item_list").append(output_string);
+            $("#item_desc").val("");
+        }
+        
+    });
+
+    $(".close_item").click(function() {
+        // $(this).css("background-color", "red");
+        // alert("hi");
+
+    });
 
 
-
+    // $(".output > tr").remove();
 
 
 

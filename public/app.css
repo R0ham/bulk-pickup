@@ -171,8 +171,21 @@ body {
 /*    max-width: 300px;*/
 }
 
+#item_list {
+    list-style-type: none;
+    padding: 0;
+}
+
+#item_list input[type=text] {
+/*    width: 125px;*/
+}
+
+#item_list input[type=number] {
+/*    width: 15px;*/
+}
+
 #zone {
-    width: 100px;
+    width: 150px;
 }
 
 .search {
