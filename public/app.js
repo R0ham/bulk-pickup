@@ -221,6 +221,7 @@ $(document).ready(function() {
     // $("#display").click(function() {
     $("#create").click(function() {
         view();
+        $(".item_list > li").remove();
             // alert("clicked");
 
     });
