@@ -31,11 +31,11 @@ app.get("/", (req, res) => {
 });
 
 app.post("/create", (req, res) => {
-    console.log(req.body.LNAME);
+    // console.log(req.body.LNAME);
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
-        request.query(`insert into ${table_name} (STREET, HOUSE, LNAME, DATECALL, PHONE) values('${req.body.STREET}', '${req.body.HOUSE}', '${req.body.LNAME}', '${req.body.DATECALL}', '${req.body.PHONE}')`, function (err, data) {
+        request.query(`insert into ${table_name} (MAT, TRUCK, DRIVER, DATESCHED, ZON, STREET, HOUSE, LNAME, DATECALL, PHONE) values('${req.body.MAT}', '${req.body.DEPARTMENT}', '${req.body.DRIVER}', '${req.body.DATESCHED}', '${req.body.ZON}', '${req.body.STREET}', '${req.body.HOUSE}', '${req.body.LNAME}', '${req.body.DATECALL}', '${req.body.PHONE}')`, function (err, data) {
         
             if (err) console.log(err);
 
@@ -58,7 +58,7 @@ app.post("/view", (req, res) => {
         var request = new sql.Request();
             
         // query to the database and get the records
-        request.query(`select * from ${table_name} order by ID desc`, function (err, data) {
+        request.query(`select * from ${table_name} where MAT = '${req.body.MAT}' order by ID desc`, function (err, data) {
         // request.query("select * from dbo.test where LNAME like '%test'", function (err, data) {
             
             if (err) console.log(err);
