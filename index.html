@@ -25,11 +25,15 @@
     </div>
 
     <div class="toggle">
-        <input type="radio" class="btn-check" name="options" id="trash" autocomplete="off" checked>
+<!--         <button type="button" id="trash" class="btn btn-primary">Trash</button>
+        <button type="button" id="brush" class="btn btn-primary">Brush</button> -->
+        <input type="radio" class="btn-check" name="options" id="trash" autocomplete="off">
         <label class="btn btn-outline-secondary" for="trash">Trash</label>
         
         <input type="radio" class="btn-check" name="options" id="brush" autocomplete="off">
         <label class="btn btn-outline-secondary" for="brush">Brush</label>
+
+
     </div>
 
  <!--    <div class="nav_buttons">
@@ -186,7 +190,7 @@
 
             <div class="col-auto">
                 <label for="department">Department</label>
-                <input type="text" id="driver" disabled readonly class="form-control" name="department" value="sanitation">
+                <input type="text" id="department" disabled readonly class="form-control" name="department" value="sanitation">
             </div>
         </div>
 
@@ -247,10 +251,12 @@
     <table class="table">
         <thead>
             <tr>
+                <th>Scheduled Date</th>
+                <th>Zone</th>
                 <th>Last Name</th>
                 <th>Phone</th>
-                <th>House</th>
-                <th>Street</th>
+                <th>House #</th>
+                <th>Street Name</th>
                 <th>Driver</th>
             </tr>
         </thead>
