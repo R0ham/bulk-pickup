@@ -95,78 +95,96 @@
 
     <!-- CREATE -->
     <form class="create">
-
-            
-        <!-- Request Origin -->
-        <div class="row">
+        <div class="row align-items-center g-3">
             <div class="col-auto">
-                <label for="request">Received From</label>
-                <select id="request" class="form-select" name="request">
-                    <option value="phone">Phone</option>
-                    <option value="voicemail">Voicemail</option>
-                    <option value="email">Email</option>
-                </select>
+                <div class="form-floating">
+                    <select id="request" class="form-select">
+                        <option value="voicemail">Voicemail</option>
+                        <option value="phone">Phone</option>
+                        <option value="email">Email</option>
+                    </select>
+                    <label for="request">from</label>
+                </div>
             </div>
-
             <div class="col-auto">
-                <label>Date of Request</label>
-                <input type="date" id="date_call" class="form-control" name="date">
-            </div>
-        </div>
-
-        <!-- Contact -->
-        <div class="row">
-            <div class="col-auto">
-                <label for="lname">Last Name</label>
-                <input type="text" id="lname" class="form-control" name="lastname">
-            </div>
-
-            <div class="col-auto">
-                <label>Phone Number</label>
-                <input type="tel" id="phone" class="form-control">
+                <div class="form-floating">
+                    <input type="date" id="date_call" class="form-control">
+                    <label for="date_call">date received</label>
+                </div>
             </div>
         </div>
 
-        <!-- Location -->
-        <div class="row">
+        <div class="row align-items-center g-3">
             <div class="col-auto">
-                <label for="house">House #</label>
-                <input type="text" id="house" class="form-control" name="house">
+                <label class="visually-hidden" for="lname">Last Name</label>
+                <input type="text" id="lname" class="form-control" placeholder="last name">
             </div>
-
             <div class="col-auto">
-                <label for="street">Street Name</label>
-                <input type="text" id="street" class="form-control" name="street">
+                <label class="visually-hidden" for="phone">Phone Number</label>
+                <input type="tel" id="phone" class="form-control" placeholder="phone number">
             </div>
+        </div>
 
+        <div class="row align-items-center g-3">
             <div class="col-auto">
-                <label for="side_street">Side Street</label>
-                <input type="text" id="side_street" class="form-control" name="side_street">
-            </div>
-
-            <div class="col-auto">
-                <label for="front_rear">Front/Rear/Side</label>
-                <select id="front_rear" class="form-select" name="front_rear">
+                <label class="visually-hidden" for="front_rear">Front/Rear/Side</label>
+                <select id="front_rear" class="form-select">
                   <option value="front">Front</option>
                   <option value="rear">Rear</option>
                   <option value="side">Side</option>
                 </select>
             </div>
 
-            <!-- <div class="col-auto">
-                <input class="form-check-input" type="checkbox" value="" id="owner">
-                <label class="form-check-label" for="flexCheckDefault">
-                    Owner
-                </label>
-            </div> -->
+            <div class="col-auto">
+                <label class="visually-hidden" for="house">House #</label>
+                <input type="text" id="house" class="form-control" placeholder="house number">
+            </div>
+
+            <div class="col-auto">
+                <label class="visually-hidden" for="street">Street Name</label>
+                <input type="text" id="street" class="form-control" placeholder="street name">
+            </div>
+
+            <div class="col-auto">
+                <label class="visually-hidden" for="side_street">Side Street</label>
+                <input type="text" id="side_street" class="form-control" placeholder="side street">
+            </div>
+
+
+            <div class="col-auto">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="owner" disabled>
+                    <label class="form-check-label" for="flexCheckDefault">
+                        property owner?
+                    </label>
+                </div>
+            </div>
 
         </div>
 
-        <!-- Scheduling -->
-        <div class="row">
+        <div class="row align-items-center g-3">
+
+<!--             <div class="col-auto">
+                <label for="zone">Zone</label>
+                <div class="input-group">
+                    <select id="zone" class="form-select" name="zone">
+                      <option value="N">North</option>
+                      <option value="S">South</option>
+                    </select>
+                    <select id="zone_num" class="form-select" name="zone_num">
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                    </select>
+                </div>
+            </div> -->
+
+
             <div class="col-auto">
                 <label for="zone">Zone</label>
-                <select id="zone" class="form-select" name="zone">
+                <select id="zone" class="form-select">
                   <option value="N">North</option>
                   <option value="S">South</option>
                 </select>
@@ -174,7 +192,7 @@
 
             <div class="col-auto">
                 <label for="zone_num">Zone #</label>
-                <select id="zone_num" class="form-select" name="zone_num">
+                <select id="zone_num" class="form-select">
                   <option value="1">1</option>
                   <option value="2">2</option>
                   <option value="3">3</option>
@@ -184,8 +202,8 @@
             </div>
 
             <div class="col-auto">
-                <label for="house">Driver</label>
-                <input type="text" id="driver" class="form-control" name="driver">
+                <label for="driver">Driver</label>
+                <input type="text" id="driver" class="form-control">
             </div>
 
             <div class="col-auto">
@@ -194,25 +212,66 @@
             </div>
         </div>
 
-        <div class="row">
+        <div class="row align-items-center g-3">
             <div class="col-auto">
-                <label for="date_scheduled">Scheduled Date</label>
-                <input type="date" id="date_scheduled" class="form-control" name="date_scheduled">
+                <div class="input-group">
+                  <input type="text" class="form-control" placeholder="add an item">
+                  <button class="btn btn-outline-secondary" type="button">add</button>
+                </div>
             </div>
         </div>
 
-        <!-- <div class="col-auto">
-            <input class="form-check-input" type="checkbox" value="" id="completed">
-            <label class="form-check-label" for="flexCheckDefault">
-                Completed
-            </label>
-        </div> -->
+        <div class="row align-items-center g-3">
+            <div class="col-auto">
+                <div class="form-floating">
+                    <input type="date" id="date_scheduled" class="form-control" name="date_scheduled">
+                    <label for="date_scheduled">date scheduled</label>
+                </div>
+            </div>
 
-        <div class="row">
+            <div class="col-auto">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="completed" disabled>
+                    <label class="form-check-label" for="flexCheckDefault">
+                        request completed?
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="row align-items-center g-3">
+            <div class="col-auto">
+                <!-- <button type="submit" class="btn btn-primary">Sign in</button> -->
+                <input id="create" class="btn btn-primary" type="reset" value="create">
+            </div>
+        </div>
+
+
+    </form>
+
+
+    <!-- <div class="col-auto">
+        <input class="form-check-input" type="checkbox" value="" id="owner">
+        <label class="form-check-label" for="flexCheckDefault">
+            Owner
+        </label>
+    </div> -->
+
+
+    <!-- <div class="col-auto">
+    <input class="form-check-input" type="checkbox" value="" id="completed">
+    <label class="form-check-label" for="flexCheckDefault">
+        Completed
+    </label>
+    </div> -->
+
+
+
+<!--         <div class="row">
             <div class="col-auto">
                 <input id="create" class="btn btn-primary mt-3 mb-5" type="reset" value="create">
             </div>
-        </div>
+        </div> -->
 
 <!--         <div class="col-auto">
             <div class="row">
@@ -220,8 +279,6 @@
                 <textarea class="form-control" id=""></textarea>
             </div>
         </div> -->
-
-    </form>
 
     
     <!-- SEARCH -->

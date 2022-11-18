@@ -25,6 +25,10 @@ body {
     color: var(--text-color);
 }
 
+.row {
+    margin-bottom: 15px;
+}
+
 .nav_title {
 	/* background-color: darkslategrey; */
 	float: left;
@@ -161,6 +165,10 @@ body {
 
 .create {
 	clear: right;
+}
+
+.create input {
+/*    max-width: 300px;*/
 }
 
 .search {
