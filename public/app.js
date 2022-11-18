@@ -25,10 +25,14 @@ $(document).ready(function() {
                     data[i].LNAME = "";
                 } if (data[i].PHONE == null) {
                     data[i].PHONE = "";
+                } if (data[i].LOCA == null) {
+                    data[i].LOCA = "";
                 } if (data[i].HOUSE == null) {
                     data[i].HOUSE = "";
                 } if (data[i].STREET == null) {
                     data[i].STREET = "";
+                } if (data[i].SIDEST == null) {
+                    data[i].SIDEST = "";
                 } if (data[i].DRIVER == null) {
                     data[i].DRIVER = "";
                 }
@@ -39,8 +43,10 @@ $(document).ready(function() {
                         "<td>" + data[i].ZON + "</td>" +
                         "<td>" + data[i].LNAME + "</td>" +
                         "<td>" + data[i].PHONE + "</td>" +
+                        "<td>" + data[i].LOCA + "</td>" +
                         "<td>" + data[i].HOUSE + "</td>" +
                         "<td>" + data[i].STREET + "</td>" +
+                        "<td>" + data[i].SIDEST + "</td>" +
                         "<td>" + data[i].DRIVER + "</td>" +
                     "</tr>"
                 ;
@@ -155,6 +161,38 @@ $(document).ready(function() {
         activate_create();
     }
 
+
+    // Add items
+
+    $("#add_item").click(function() {
+        if ($("#item_desc").val() != "") {
+            let output_string =
+                "<li>" +
+                    "<div class='input-group'>" +
+                        // "<button class='btn close_item' type='button'><span class='fa fa-times'></span></button>" +
+                        "<input type='text' class='form-control' value='" + $("#item_desc").val() + "'>" +
+                        "<input type='number' class='form-control' min='1' value='1'>" +
+                    "</div>" +
+                "</li>"
+            ;
+
+            $("#item_list").append(output_string);
+            $("#item_desc").val("");
+        }
+        
+    });
+
+    $(".close_item").click(function() {
+        // $(this).css("background-color", "red");
+        // alert("hi");
+
+    });
+
+
+    // $(".output > tr").remove();
+
+
+
     // Requests //
 
     view();
@@ -167,8 +205,10 @@ $(document).ready(function() {
             ZON: $("#zone").val() + "-" + $("#zone_num").val(),
             LNAME: $("#lname").val(),
             PHONE: $("#phone").val(),
+            LOCA: $("#front_rear").val(),
             HOUSE: $("#house").val(),
             STREET: $("#street").val(),
+            SIDEST: $("#side_street").val(),
             DRIVER: $("#driver").val(),
             DEPARTMENT: $("#department").val()
         }
@@ -181,6 +221,7 @@ $(document).ready(function() {
     // $("#display").click(function() {
     $("#create").click(function() {
         view();
+        $("#item_list > li").remove();
             // alert("clicked");
 
     });

@@ -25,6 +25,10 @@ body {
     color: var(--text-color);
 }
 
+.row {
+    margin-bottom: 15px;
+}
+
 .nav_title {
 	/* background-color: darkslategrey; */
 	float: left;
@@ -161,6 +165,27 @@ body {
 
 .create {
 	clear: right;
+}
+
+.create input {
+/*    max-width: 300px;*/
+}
+
+#item_list {
+    list-style-type: none;
+    padding: 0;
+}
+
+#item_list input[type=text] {
+/*    width: 125px;*/
+}
+
+#item_list input[type=number] {
+/*    width: 15px;*/
+}
+
+#zone {
+    width: 150px;
 }
 
 .search {
