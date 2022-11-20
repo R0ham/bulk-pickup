@@ -226,6 +226,11 @@ $(document).ready(function() {
 
     });
 
+    $("#search").keypress(function() {
+        console.log($(this).val());
+
+    });
+
 
     // $.post('/jquery/submitData',   // url
     //    { myData: 'This is my data.' }, // data to be submit

@@ -5,6 +5,7 @@ const sql = require("mssql");
 const path = require("path");
 const bodyParser = require("body-parser");
 const express = require("express");
+const elasticlunr = require("elasticlunr");
 
 const app = express();
 const port = 3000;
@@ -62,12 +63,33 @@ app.post("/view", (req, res) => {
             
         // query to the database and get the records
         request.query(`select * from ${table_name} where MAT = '${req.body.MAT}' order by ID desc`, function (err, data) {
-        // request.query("select * from dbo.test where LNAME like '%test'", function (err, data) {
             
             if (err) {
                 console.log(err);
             } else {
                 res.json(data.recordsets[0]);
+
+                // console.log(data.recordsets[0]);
+                var index = elasticlunr(function() {
+                    // this.addField("ID");
+                    this.addField("LNAME");
+                    // this.addField("HOUSE");
+                    // this.addField("STREET");
+                    this.setRef("ID");
+                });
+
+                for (let i = 0; i < data.recordsets[0].length; i++) {
+                    let doc = {
+                        "ID": data.recordsets[0][i].ID,
+                        "LNAME": data.recordsets[0][i].LNAME
+                    }
+
+                    index.addDoc(doc);
+                }
+
+                // index.search("Ramsey", {});
+                // console.log(index.search("Ramsey", {}));
+
                 sql.close();
             }
         });
