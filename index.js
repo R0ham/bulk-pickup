@@ -27,6 +27,15 @@ var config = {
     }
 };
 
+// search index
+var index = elasticlunr(function() {
+    // this.addField("ID");
+    this.addField("LNAME");
+    // this.addField("HOUSE");
+    // this.addField("STREET");
+    this.setRef("ID");
+});
+
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname + "/index.html"));    
 });
@@ -70,13 +79,7 @@ app.post("/view", (req, res) => {
                 res.json(data.recordsets[0]);
 
                 // console.log(data.recordsets[0]);
-                var index = elasticlunr(function() {
-                    // this.addField("ID");
-                    this.addField("LNAME");
-                    // this.addField("HOUSE");
-                    // this.addField("STREET");
-                    this.setRef("ID");
-                });
+
 
                 for (let i = 0; i < data.recordsets[0].length; i++) {
                     let doc = {
@@ -97,7 +100,13 @@ app.post("/view", (req, res) => {
 
 });
 
-
+app.post("/search", (req, res) => {
+    // console.log(req.body.LNAME);
+    console.log(req.body.query);
+    res.json(index.search(req.body.query, {}));
+    // console.log(index.search("Ramsey", {}));
+    
+});
 
 
 

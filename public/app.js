@@ -198,7 +198,7 @@ $(document).ready(function() {
     view();
     
     $("#create").click(function() {
-        request = {
+        let request = {
             MAT: localStorage.getItem("mode"),
             DATECALL: $("#date_call").val(),
             DATESCHED: $("#date_scheduled").val(),
@@ -226,9 +226,24 @@ $(document).ready(function() {
 
     });
 
-    $("#search").keypress(function() {
-        console.log($(this).val());
+    $("#search").keyup(function() {
+        let request = {
+            query: $(this).val()
+        }
+        console.log(request);
 
+
+        $.post("/search", request, function(data, status) {
+            // console.log("SEARCH request fired");
+
+            if (data[0]) {
+                for (let i = 0; i < data.length; i++) {
+                    // console.log(data[i]);
+                    $("." + data[i].ref).css("background-color", "red");
+                }
+            }
+
+        });
     });
 
 
