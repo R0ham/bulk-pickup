@@ -108,6 +108,7 @@ $(document).ready(function() {
     function reset_tabs() {
         $(".create").hide();
         $(".search").hide();
+        // $("#search").val(""); //clears search bar
         $(".export").hide();
         $(".nav_buttons ul li").css("background-color", "#fff");
     }
@@ -116,6 +117,7 @@ $(document).ready(function() {
         reset_tabs();
         $(".create").show();
         $("#nav_create").css("background-color", "var(--active-bg-color)");
+        $(".output > tr").show();
         localStorage.setItem("tab", "create");
         // console.log(localStorage.getItem("tab"));
     }
@@ -132,6 +134,7 @@ $(document).ready(function() {
         reset_tabs();
         $(".export").show();
         $("#nav_export").css("background-color", "var(--active-bg-color)");
+        $(".output > tr").show();
         localStorage.setItem("tab", "export");
         // console.log(localStorage.getItem("tab"));
     }
@@ -198,7 +201,7 @@ $(document).ready(function() {
     view();
     
     $("#create").click(function() {
-        request = {
+        let request = {
             MAT: localStorage.getItem("mode"),
             DATECALL: $("#date_call").val(),
             DATESCHED: $("#date_scheduled").val(),
@@ -223,6 +226,37 @@ $(document).ready(function() {
         view();
         $("#item_list > li").remove();
             // alert("clicked");
+
+    });
+
+    let past_query = "";
+    $("#search").keyup(function() {
+
+        let query = $.trim($(this).val());
+        if (past_query != query && query != "") {
+            let request = {
+                query: query
+            }
+            console.log(request);
+            past_query = query;
+    
+            $.post("/search", request, function(data, status) {
+                // console.log("SEARCH request fired");
+    
+                $(".output > tr").hide();
+                if (data[0]) {
+                    for (let i = 0; i < data.length; i++) {
+                        console.log(data[i]);
+                        // $("." + data[i].ref).css("background-color", "red");
+                        $("." + data[i].ref).show();
+                    }
+                }
+    
+            });
+        } else if (query == "") {
+            $(".output > tr").show();
+        }
+
 
     });
 

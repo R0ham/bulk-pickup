@@ -19,6 +19,7 @@
   "homepage": "https://github.com/MITR-Troy-DPW/TrashBPU#readme",
   "dependencies": {
     "compass": "^0.1.1",
+    "elasticlunr": "^0.9.5",
     "express": "^4.18.2",
     "mssql": "^9.0.1"
   },

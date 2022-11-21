@@ -5,6 +5,7 @@ const sql = require("mssql");
 const path = require("path");
 const bodyParser = require("body-parser");
 const express = require("express");
+const elasticlunr = require("elasticlunr");
 
 const app = express();
 const port = 3000;
@@ -25,6 +26,22 @@ var config = {
         trustServerCertificate: true
     }
 };
+
+// search index
+var index = elasticlunr(function() {
+    this.setRef("ID");
+    this.addField("LNAME");
+    this.addField("HOUSE");
+    this.addField("STREET");
+    this.addField("PROPOWNER");
+    this.addField("LOCA");
+    this.addField("ZON");
+    this.addField("PHONE");
+    this.addField("DRIVER");
+    this.addField("DEPARTMENT");
+    this.addField("DATESCHED");
+    this.addField("DATEPICK");
+});
 
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname + "/index.html"));    
@@ -62,12 +79,37 @@ app.post("/view", (req, res) => {
             
         // query to the database and get the records
         request.query(`select * from ${table_name} where MAT = '${req.body.MAT}' order by ID desc`, function (err, data) {
-        // request.query("select * from dbo.test where LNAME like '%test'", function (err, data) {
             
             if (err) {
                 console.log(err);
             } else {
                 res.json(data.recordsets[0]);
+
+                // console.log(data.recordsets[0]);
+
+
+                for (let i = 0; i < data.recordsets[0].length; i++) {
+                    let doc = {
+                        "ID": data.recordsets[0][i].ID,
+                        "LNAME": data.recordsets[0][i].LNAME,
+                        "HOUSE": data.recordsets[0][i].HOUSE,
+                        "STREET": data.recordsets[0][i].STREET,
+                        "PROPOWNER": data.recordsets[0][i].PROPOWNER,
+                        "LOCA": data.recordsets[0][i].LOCA,
+                        "ZON": data.recordsets[0][i].ZON,
+                        "PHONE": data.recordsets[0][i].PHONE,
+                        "DRIVER": data.recordsets[0][i].DRIVER,
+                        "DEPARTMENT": data.recordsets[0][i].TRUCK,
+                        "DATESCHED": data.recordsets[0][i].DATESCHED,
+                        "DATEPICK": data.recordsets[0][i].DATEPICK
+                    }
+
+                    index.addDoc(doc);
+                }
+
+                // index.search("Ramsey", {});
+                // console.log(index.search("Ramsey", {}));
+
                 sql.close();
             }
         });
@@ -75,7 +117,18 @@ app.post("/view", (req, res) => {
 
 });
 
+app.post("/search", (req, res) => {
+    res.json(index.search(req.body.query, {
+        // fields: {
+        //     title: {boost: 2, bool: "AND"},
+        //     body: {boost: 1}
+        // },
+        expand: true
 
+    }));
+    // console.log(index.search("Ramsey", {}));
+    
+});
 
 
 
