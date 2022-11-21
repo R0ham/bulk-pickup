@@ -103,7 +103,14 @@ app.post("/view", (req, res) => {
 app.post("/search", (req, res) => {
     // console.log(req.body.LNAME);
     console.log(req.body.query);
-    res.json(index.search(req.body.query, {}));
+    res.json(index.search(req.body.query, {
+        // fields: {
+        //     title: {boost: 2, bool: "AND"},
+        //     body: {boost: 1}
+        // },
+        expand: true
+
+    }));
     // console.log(index.search("Ramsey", {}));
     
 });
