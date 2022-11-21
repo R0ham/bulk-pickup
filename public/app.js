@@ -39,8 +39,10 @@ $(document).ready(function() {
                     data[i].DRIVER = "";
                 } if(data[i].PROPOWNER == null){
                     data[i].PROPOWNER = "";
-                }if(data[i].TRUCK == null){
+                } if(data[i].TRUCK == null){
                     data[i].TRUCK = "";
+                } if(data[i].ADDINFO == null){
+                    data[i].ADDINFO = "";
                 }
 
                 let output_string =
@@ -57,6 +59,7 @@ $(document).ready(function() {
                         "<td>" + data[i].SIDEST + "</td>" +
                         "<td>" + data[i].DRIVER + "</td>" +
                         "<td>" + data[i].PROPOWNER + "<td>" +
+                        "<td>" + data[i].ADDINFO + "<td>" +
                     "</tr>"
                 ;
 
@@ -221,7 +224,8 @@ $(document).ready(function() {
             SIDEST: $("#side_street").val(),
             DRIVER: $("#driver").val(),
             DEPARTMENT: $("#department").val(),
-            PROPOWNER: $("#property_owner").val()
+            PROPOWNER: $("#property_owner").val(),
+            ADDINFO: $("additional_details").val()
         }
 
         $.post("/create", request, function(data, status) {
