@@ -226,24 +226,31 @@ $(document).ready(function() {
 
     });
 
+    let past_query = "";
     $("#search").keyup(function() {
-        let request = {
-            query: $(this).val()
-        }
-        console.log(request);
 
-
-        $.post("/search", request, function(data, status) {
-            // console.log("SEARCH request fired");
-
-            if (data[0]) {
-                for (let i = 0; i < data.length; i++) {
-                    // console.log(data[i]);
-                    $("." + data[i].ref).css("background-color", "red");
-                }
+        if (past_query != $(this).val() && $(this).val() != "") {
+            let request = {
+                query: $(this).val()
             }
+            console.log(request);
+            past_query = $(this).val();
+    
+    
+            $.post("/search", request, function(data, status) {
+                // console.log("SEARCH request fired");
+    
+                if (data[0]) {
+                    for (let i = 0; i < data.length; i++) {
+                        // console.log(data[i]);
+                        $("." + data[i].ref).css("background-color", "red");
+                    }
+                }
+    
+            });
+        }
 
-        });
+
     });
 
 
