@@ -253,6 +253,8 @@ $(document).ready(function() {
                 }
     
             });
+        } else if (query == "") {
+            $(".output > tr").show();
         }
 
 

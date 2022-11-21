@@ -34,6 +34,7 @@ var index = elasticlunr(function() {
     this.addField("HOUSE");
     this.addField("STREET");
     this.addField("PROPOWNER");
+    this.addField("LOCA");
     this.addField("ZON");
     this.addField("PHONE");
     this.addField("DRIVER");
@@ -94,6 +95,7 @@ app.post("/view", (req, res) => {
                         "HOUSE": data.recordsets[0][i].HOUSE,
                         "STREET": data.recordsets[0][i].STREET,
                         "PROPOWNER": data.recordsets[0][i].PROPOWNER,
+                        "LOCA": data.recordsets[0][i].LOCA,
                         "ZON": data.recordsets[0][i].ZON,
                         "PHONE": data.recordsets[0][i].PHONE,
                         "DRIVER": data.recordsets[0][i].DRIVER,
