@@ -29,11 +29,17 @@ var config = {
 
 // search index
 var index = elasticlunr(function() {
-    // this.addField("ID");
-    this.addField("LNAME");
-    // this.addField("HOUSE");
-    // this.addField("STREET");
     this.setRef("ID");
+    this.addField("LNAME");
+    this.addField("HOUSE");
+    this.addField("STREET");
+    this.addField("PROPOWNER");
+    this.addField("ZON");
+    this.addField("PHONE");
+    this.addField("DRIVER");
+    this.addField("DEPARTMENT");
+    this.addField("DATESCHED");
+    this.addField("DATEPICK");
 });
 
 app.get("/", (req, res) => {
@@ -84,7 +90,16 @@ app.post("/view", (req, res) => {
                 for (let i = 0; i < data.recordsets[0].length; i++) {
                     let doc = {
                         "ID": data.recordsets[0][i].ID,
-                        "LNAME": data.recordsets[0][i].LNAME
+                        "LNAME": data.recordsets[0][i].LNAME,
+                        "HOUSE": data.recordsets[0][i].HOUSE,
+                        "STREET": data.recordsets[0][i].STREET,
+                        "PROPOWNER": data.recordsets[0][i].PROPOWNER,
+                        "ZON": data.recordsets[0][i].ZON,
+                        "PHONE": data.recordsets[0][i].PHONE,
+                        "DRIVER": data.recordsets[0][i].DRIVER,
+                        "DEPARTMENT": data.recordsets[0][i].TRUCK,
+                        "DATESCHED": data.recordsets[0][i].DATESCHED,
+                        "DATEPICK": data.recordsets[0][i].DATEPICK
                     }
 
                     index.addDoc(doc);
@@ -101,8 +116,6 @@ app.post("/view", (req, res) => {
 });
 
 app.post("/search", (req, res) => {
-    // console.log(req.body.LNAME);
-    console.log(req.body.query);
     res.json(index.search(req.body.query, {
         // fields: {
         //     title: {boost: 2, bool: "AND"},
