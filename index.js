@@ -35,7 +35,7 @@ app.post("/create", (req, res) => {
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
-        request.query(`insert into ${table_name} (MAT, TRUCK, DRIVER, DATESCHED, ZON, LOCA, SIDEST, STREET, HOUSE, LNAME, DATECALL, PHONE) values('${req.body.MAT}', '${req.body.DEPARTMENT}', '${req.body.DRIVER}', '${req.body.DATESCHED}', '${req.body.ZON}', '${req.body.LOCA}', '${req.body.SIDEST}', '${req.body.STREET}', '${req.body.HOUSE}', '${req.body.LNAME}', '${req.body.DATECALL}', '${req.body.PHONE}')`, function (err, data) {
+        request.query(`insert into ${table_name} (MAT, TRUCK, DRIVER, DATESCHED,DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSE, LNAME, DATECALL, PHONE, PROPOWNER) values('${req.body.MAT}', '${req.body.DEPARTMENT}', '${req.body.DRIVER}', '${req.body.DATESCHED}', '${req.body.DATEPICK}', '${req.body.ZON}', '${req.body.LOCA}', '${req.body.SIDEST}', '${req.body.STREET}', '${req.body.HOUSE}', '${req.body.LNAME}', '${req.body.DATECALL}', '${req.body.PHONE}', '${req.body.PROPOWNER}')`, function (err, data) {
         
             if (err) {
                 console.log(err);

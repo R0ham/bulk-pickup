@@ -21,6 +21,8 @@ $(document).ready(function() {
                     data[i].ZON = "";
                 } if (data[i].DATESCHED == null) {
                     data[i].DATESCHED = "";
+                } if (data[i].DATEPICK == null) {
+                    data[i].DATEPICK = "";
                 } if (data[i].LNAME == null) {
                     data[i].LNAME = "";
                 } if (data[i].PHONE == null) {
@@ -35,11 +37,17 @@ $(document).ready(function() {
                     data[i].SIDEST = "";
                 } if (data[i].DRIVER == null) {
                     data[i].DRIVER = "";
+                } if(data[i].PROPOWNER == null){
+                    data[i].PROPOWNER = "";
+                }if(data[i].TRUCK == null){
+                    data[i].TRUCK = "";
                 }
 
                 let output_string =
                     "<tr class='" + data[i].ID + "'>" +
                         "<td>" + data[i].DATESCHED + "</td>" +
+                        "<td>" + data[i].DATEPICK + "</td>" +
+                        "<td>" + data[i].TRUCK + "</td>" +
                         "<td>" + data[i].ZON + "</td>" +
                         "<td>" + data[i].LNAME + "</td>" +
                         "<td>" + data[i].PHONE + "</td>" +
@@ -48,6 +56,7 @@ $(document).ready(function() {
                         "<td>" + data[i].STREET + "</td>" +
                         "<td>" + data[i].SIDEST + "</td>" +
                         "<td>" + data[i].DRIVER + "</td>" +
+                        "<td>" + data[i].PROPOWNER + "<td>" +
                     "</tr>"
                 ;
 
@@ -202,6 +211,7 @@ $(document).ready(function() {
             MAT: localStorage.getItem("mode"),
             DATECALL: $("#date_call").val(),
             DATESCHED: $("#date_scheduled").val(),
+            DATEPICK: $("#date_completed").val(),
             ZON: $("#zone").val() + "-" + $("#zone_num").val(),
             LNAME: $("#lname").val(),
             PHONE: $("#phone").val(),
@@ -210,7 +220,8 @@ $(document).ready(function() {
             STREET: $("#street").val(),
             SIDEST: $("#side_street").val(),
             DRIVER: $("#driver").val(),
-            DEPARTMENT: $("#department").val()
+            DEPARTMENT: $("#department").val(),
+            PROPOWNER: $("#property_owner").val()
         }
 
         $.post("/create", request, function(data, status) {
