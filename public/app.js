@@ -70,7 +70,12 @@ $(document).ready(function() {
         $(".toggle").attr("value", "trash");
         $("#department").attr("value", "sanitation");
         localStorage.setItem("mode", "trash");
-        view();
+        if(localStorage.getItem("tab") == "export"){
+            zoneChange();
+        }
+        else{
+            view();
+        }
         // console.log(localStorage.getItem("mode"));
     }
 
@@ -83,7 +88,13 @@ $(document).ready(function() {
         $(".toggle").attr("value", "brush");
         $("#department").attr("value", "streets");
         localStorage.setItem("mode", "brush");
-        view();
+        if(localStorage.getItem("tab") == "export"){
+            zoneChange();
+        }
+        else{
+            view();
+        }
+        
         // console.log(localStorage.getItem("mode"));
     }
 
@@ -119,6 +130,7 @@ $(document).ready(function() {
         $("#nav_create").css("background-color", "var(--active-bg-color)");
         $(".output > tr").show();
         localStorage.setItem("tab", "create");
+        view();
         // console.log(localStorage.getItem("tab"));
     }
 
@@ -127,6 +139,7 @@ $(document).ready(function() {
         $(".search").show();
         $("#nav_search").css("background-color", "var(--active-bg-color)");
         localStorage.setItem("tab", "search");
+        view();
         // console.log(localStorage.getItem("tab"));
     }
 
@@ -136,6 +149,7 @@ $(document).ready(function() {
         $("#nav_export").css("background-color", "var(--active-bg-color)");
         $(".output > tr").show();
         localStorage.setItem("tab", "export");
+        zoneChange();
         // console.log(localStorage.getItem("tab"));
     }
 
@@ -261,9 +275,77 @@ $(document).ready(function() {
     });
 
 
+    $("#exportPDF").click(function() {
+        //source: aspsnippets.com/Articles/Convert-Export-HTML-Table-to-PDF-file-using-JavaScript.aspx
+        html2canvas(document.getElementById('exportTable'), {
+            onrendered: function (canvas) {
+                var data = canvas.toDataURL();
+                var docDefinition = {
+                    content: [{
+                        image: data,
+                        width: 500,
+                        length: 500
+                    }]
+                };
+                pdfMake.createPdf(docDefinition).download($("#zoneExp").val() + 'Requests.pdf');
+            }
+        });
+    });
+
+    
+
+
+
     // $.post('/jquery/submitData',   // url
     //    { myData: 'This is my data.' }, // data to be submit
     //    function(data, status, jqXHR) {// success callback
     //             $('p').append('status: ' + status + ', data: ' + data);
     //     })
 });
+
+
+function zoneChange(){
+      
+    request = {
+        MAT: localStorage.getItem("mode"),
+        ZON: $("#zoneExp").val()
+    }
+
+    $.post("/export", request, function(data, status) {
+        // alert("post fired");
+        // console.log(data);
+
+        $(".output > tr").remove();
+        for (let i = 0; i < data.length; i++) {
+            // console.log(data[i]);
+
+            if (data[i].LNAME == null) {
+                data[i].LNAME = "";
+            } if (data[i].PHONE == null) {
+                data[i].PHONE = "";
+            } if (data[i].HOUSE == null) {
+                data[i].HOUSE = "";
+            } if (data[i].STREET == null) {
+                data[i].STREET = "";
+            } if (data[i].DRIVER == null) {
+                data[i].DRIVER = "";
+            }
+
+
+            let output_string =
+                "<tr>" +
+                    "<td>" + data[i].LNAME + "</td>" +
+                    "<td>" + data[i].PHONE + "</td>" +
+                    "<td>" + data[i].HOUSE + "</td>" +
+                    "<td>" + data[i].STREET + "</td>" +
+                    "<td>" + data[i].DRIVER + "</td>" +
+                "</tr>"
+            ;
+
+            $(".output").append(output_string);
+
+            if (i == 100) break;
+        }
+
+    }); 
+}
