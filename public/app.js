@@ -214,6 +214,11 @@ $(document).ready(function() {
         }
         
     });
+    $("#item_desc").keypress(function(e) {
+        if (e.which == 13) { // on enter key, trigger a click event
+            $("#add_item").click();
+        }
+    });
 
     
 
