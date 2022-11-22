@@ -49,7 +49,7 @@ $(document).ready(function() {
                     "<tr class='" + data[i].ID + "'>" +
                         "<td>" + data[i].DATESCHED + "</td>" +
                         "<td>" + data[i].DATEPICK + "</td>" +
-                        "<td>" + data[i].TRUCK + "</td>" +
+                        "<td>" + data[i].DEPARTMENT + "</td>" +
                         "<td>" + data[i].ZON + "</td>" +
                         "<td>" + data[i].LNAME + "</td>" +
                         "<td>" + data[i].PHONE + "</td>" +
