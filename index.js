@@ -131,54 +131,29 @@ app.post("/search", (req, res) => {
 });
 
 
-    app.post("/export", (req, res) => {
-        sql.connect(config, function (err) {
-        
-            if (err) console.log(err);
+app.post("/export", (req, res) => {
+    sql.connect(config, function (err) {
     
-            // create Request object
-            var request = new sql.Request();
-                
-            // query to the database and get the records
-            request.query(`select * from ${table_name} where MAT = '${req.body.MAT}' and DATEPICK is NULL and ZON = '${req.body.ZON}' order by ID desc`, function (err, data) {
-            // request.query("select * from dbo.test where LNAME like '%test'", function (err, data) {
-                //console.log(res);
-                
-                if (err) {
-                    console.log(err);
-                } else {
-                    res.json(data.recordsets[0]);
+        if (err) console.log(err);
+
+        // create Request object
+        var request = new sql.Request();
+            
+        // query to the database and get the records
+        request.query(`select * from ${table_name} where MAT = '${req.body.MAT}' and DATEPICK is NULL and ZON = '${req.body.ZON}' order by ID desc`, function (err, data) {
+        // request.query("select * from dbo.test where LNAME like '%test'", function (err, data) {
+            //console.log(res);
+            
+            if (err) {
+                console.log(err);
+            } else {
+                res.json(data.recordsets[0]);
     
-                    // console.log(data.recordsets[0]);
-    
-    
-                    for (let i = 0; i < data.recordsets[0].length; i++) {
-                        let doc = {
-                            "ID": data.recordsets[0][i].ID,
-                            "LNAME": data.recordsets[0][i].LNAME,
-                            "HOUSE": data.recordsets[0][i].HOUSE,
-                            "STREET": data.recordsets[0][i].STREET,
-                            "PROPOWNER": data.recordsets[0][i].PROPOWNER,
-                            "LOCA": data.recordsets[0][i].LOCA,
-                            "ZON": data.recordsets[0][i].ZON,
-                            "PHONE": data.recordsets[0][i].PHONE,
-                            "DRIVER": data.recordsets[0][i].DRIVER,
-                            "DEPARTMENT": data.recordsets[0][i].TRUCK,
-                            "DATESCHED": data.recordsets[0][i].DATESCHED,
-                            "DATEPICK": data.recordsets[0][i].DATEPICK
-                        }
-    
-                        index.addDoc(doc);
-                    }
-    
-                    // index.search("Ramsey", {});
-                    // console.log(index.search("Ramsey", {}));
-    
-                    sql.close();
-                }
-            });
+                sql.close();
+            }
         });
     });
+});
 
 app.listen(port, () => {
     console.log("Now listening on port " + port);

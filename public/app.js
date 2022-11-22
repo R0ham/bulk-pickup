@@ -1,77 +1,6 @@
 //- CLIENT-SIDE JAVASCRIPT -//
 
 $(document).ready(function() {
-    // Request Function Definitions
-    function view() {
-
-        request = {
-            MAT: localStorage.getItem("mode")
-        }
-
-        $.post("/view", request, function(data, status) {
-            // alert("post fired");
-            // console.log(data);
-
-            $(".output > tr").remove();
-            for (let i = 0; i < data.length; i++) {
-                // console.log(data[i]);
-
-
-                if (data[i].ZON == null) {
-                    data[i].ZON = "";
-                } if (data[i].DATESCHED == null) {
-                    data[i].DATESCHED = "";
-                } if (data[i].DATEPICK == null) {
-                    data[i].DATEPICK = "";
-                } if (data[i].LNAME == null) {
-                    data[i].LNAME = "";
-                } if (data[i].PHONE == null) {
-                    data[i].PHONE = "";
-                } if (data[i].LOCA == null) {
-                    data[i].LOCA = "";
-                } if (data[i].HOUSENUM == null) {
-                    data[i].HOUSENUM = "";
-                } if (data[i].STREET == null) {
-                    data[i].STREET = "";
-                } if (data[i].SIDEST == null) {
-                    data[i].SIDEST = "";
-                } if (data[i].DRIVER == null) {
-                    data[i].DRIVER = "";
-                } if(data[i].PROPOWNER == null){
-                    data[i].PROPOWNER = "";
-                } if(data[i].DEPARTMENT == null){
-                    data[i].DEPARTMENT = "";
-                } if(data[i].ADDINFO == null){
-                    data[i].ADDINFO = "";
-                }
-
-                let output_string =
-                    "<tr class='" + data[i].ID + "'>" +
-                        "<td>" + data[i].DATESCHED + "</td>" +
-                        "<td>" + data[i].DATEPICK + "</td>" +
-                        "<td>" + data[i].DEPARTMENT + "</td>" +
-                        "<td>" + data[i].ZON + "</td>" +
-                        "<td>" + data[i].LNAME + "</td>" +
-                        "<td>" + data[i].PHONE + "</td>" +
-                        "<td>" + data[i].LOCA + "</td>" +
-                        "<td>" + data[i].HOUSENUM + "</td>" +
-                        "<td>" + data[i].STREET + "</td>" +
-                        "<td>" + data[i].SIDEST + "</td>" +
-                        "<td>" + data[i].DRIVER + "</td>" +
-                        "<td>" + data[i].PROPOWNER + "<td>" +
-                        "<td>" + data[i].ADDINFO + "<td>" +
-                    "</tr>"
-                ;
-
-                $(".output").append(output_string);
-
-                if (i == 100) break;
-            }
-
-        });
-    }
-
-
     // Navbar Toggle //
 
     function activate_trash() {
@@ -319,8 +248,82 @@ $(document).ready(function() {
 });
 
 
-function zoneChange(){
-      
+// Request Function Definitions
+function output_to_html(data) {
+    $(".output > tr").remove();
+    for (let i = 0; i < data.length; i++) {
+        // console.log(data[i]);
+
+
+        if (data[i].ZON == null) {
+            data[i].ZON = "";
+        } if (data[i].DATESCHED == null) {
+            data[i].DATESCHED = "";
+        } if (data[i].DATEPICK == null) {
+            data[i].DATEPICK = "";
+        } if (data[i].LNAME == null) {
+            data[i].LNAME = "";
+        } if (data[i].PHONE == null) {
+            data[i].PHONE = "";
+        } if (data[i].LOCA == null) {
+            data[i].LOCA = "";
+        } if (data[i].HOUSENUM == null) {
+            data[i].HOUSENUM = "";
+        } if (data[i].STREET == null) {
+            data[i].STREET = "";
+        } if (data[i].SIDEST == null) {
+            data[i].SIDEST = "";
+        } if (data[i].DRIVER == null) {
+            data[i].DRIVER = "";
+        } if(data[i].PROPOWNER == null){
+            data[i].PROPOWNER = "";
+        } if(data[i].DEPARTMENT == null){
+            data[i].DEPARTMENT = "";
+        } if(data[i].ADDINFO == null){
+            data[i].ADDINFO = "";
+        }
+
+        let output_string =
+            "<tr class='" + data[i].ID + "'>" +
+                "<td>" + data[i].DATESCHED + "</td>" +
+                "<td>" + data[i].DATEPICK + "</td>" +
+                "<td>" + data[i].DEPARTMENT + "</td>" +
+                "<td>" + data[i].ZON + "</td>" +
+                "<td>" + data[i].LNAME + "</td>" +
+                "<td>" + data[i].PHONE + "</td>" +
+                "<td>" + data[i].LOCA + "</td>" +
+                "<td>" + data[i].HOUSENUM + "</td>" +
+                "<td>" + data[i].STREET + "</td>" +
+                "<td>" + data[i].SIDEST + "</td>" +
+                "<td>" + data[i].DRIVER + "</td>" +
+                "<td>" + data[i].PROPOWNER + "<td>" +
+                "<td>" + data[i].ADDINFO + "<td>" +
+            "</tr>"
+        ;
+
+        $(".output").append(output_string);
+
+        if (i == 100) break;
+    }
+}
+
+
+function view() {
+
+    request = {
+        MAT: localStorage.getItem("mode")
+    }
+
+    $.post("/view", request, function(data, status) {
+        // alert("post fired");
+        // console.log(data);
+
+        output_to_html(data);
+    });
+}
+
+function zoneChange() {
+    
     request = {
         MAT: localStorage.getItem("mode"),
         ZON: $("#zoneExp").val()
@@ -330,37 +333,6 @@ function zoneChange(){
         // alert("post fired");
         // console.log(data);
 
-        $(".output > tr").remove();
-        for (let i = 0; i < data.length; i++) {
-            // console.log(data[i]);
-
-            if (data[i].LNAME == null) {
-                data[i].LNAME = "";
-            } if (data[i].PHONE == null) {
-                data[i].PHONE = "";
-            } if (data[i].HOUSE == null) {
-                data[i].HOUSE = "";
-            } if (data[i].STREET == null) {
-                data[i].STREET = "";
-            } if (data[i].DRIVER == null) {
-                data[i].DRIVER = "";
-            }
-
-
-            let output_string =
-                "<tr>" +
-                    "<td>" + data[i].LNAME + "</td>" +
-                    "<td>" + data[i].PHONE + "</td>" +
-                    "<td>" + data[i].HOUSE + "</td>" +
-                    "<td>" + data[i].STREET + "</td>" +
-                    "<td>" + data[i].DRIVER + "</td>" +
-                "</tr>"
-            ;
-
-            $(".output").append(output_string);
-
-            if (i == 100) break;
-        }
-
+        output_to_html(data);
     }); 
 }
