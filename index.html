@@ -118,9 +118,8 @@
                 <div class="form-floating">
                     <label class="visually-hidden" for="department">Department</label>
                     <select id="department" class="form-select">
-                      <option value="street">Street</option>
-                      <option value="sanitation">Sanitation</option>
-                      
+                        <option id="dept_sanit" value="sanitation">Sanitation</option>
+                        <option id="dept_street" value="streets">Street</option>                      
                     </select>
                     <label for="zone">Department</label>
                 </div>
@@ -166,9 +165,9 @@
             <div class="col-auto">
                 <label class="visually-hidden" for="property_owner">Owner/Tenant/Unknown</label>
                 <select id="property_owner" class="form-select">
+                    <option value="">Unknown</option>
                     <option value="owner">Owner</option>
                     <option value="tenant">Tenant</option>
-                    <option value="unknown">Unknown</option>
                 </select>
             </div>
 

@@ -8,13 +8,13 @@ $(document).ready(function() {
         $(":root").css("--text-color", "var(--trash-text-color)");
         $(":root").css("--active-bg-color", "var(--trash-active-bg-color)");
         $("#trash").attr("checked", true);
-        $(".toggle").attr("value", "trash");
-        $("#department").attr("value", "sanitation");
+        $("#dept_sanit").attr("selected", true);
+        $("#dept_street").attr("selected", false);
         localStorage.setItem("mode", "trash");
-        if(localStorage.getItem("tab") == "export"){
+        if (localStorage.getItem("tab") == "export") {
             zoneChange();
         }
-        else{
+        else {
             view();
         }
         // console.log(localStorage.getItem("mode"));
@@ -26,8 +26,8 @@ $(document).ready(function() {
         $(":root").css("--text-color", "var(--brush-text-color)");
         $(":root").css("--active-bg-color", "var(--brush-active-bg-color)");
         $("#brush").attr("checked", true);
-        $(".toggle").attr("value", "brush");
-        $("#department").attr("value", "streets");
+        $("#dept_sanit").attr("selected", false);
+        $("#dept_street").attr("selected", true);
         localStorage.setItem("mode", "brush");
         if(localStorage.getItem("tab") == "export"){
             zoneChange();
