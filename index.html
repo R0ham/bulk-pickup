@@ -335,25 +335,34 @@
 
     <!-- EXPORT -->
     <div class="export">
-        <form class = "exportPDF">
-            <label for="zoneExp"></label>
-                <select id="zoneExp" class="form-select" name="zoneExp" onchange="zoneChange()">
-                    <option value="N-1">N-1</option>
-                    <option value="N-2">N-2</option>
-                    <option value="N-3">N-3</option>
-                    <option value="N-4">N-4</option>
-                    <option value="N-5">N-5</option>
-                    <option value="S-1">S-1</option>
-                    <option value="S-2">S-2</option>
-                    <option value="S-3">S-3</option>
-                    <option value="S-4">S-4</option>
-                    <option value="S-5">S-5</option>
-                </select>
-
-            <input id="exportPDF" class="btn btn-primary mt-3 mb-5" type="button" value="Export to PDF">
+        <form class="exportPDF">
+            <div class="row align-items-center g-3">            
+                <div class="col-auto">
+                    <div class="form-floating">
+                        <select id="zoneExp" class="form-select" name="zoneExp" onchange="zoneChange()">
+                            <option value="N-1">North-1</option>
+                            <option value="N-2">North-2</option>
+                            <option value="N-3">North-3</option>
+                            <option value="N-4">North-4</option>
+                            <option value="N-5">North-5</option>
+                            <option value="S-1">South-1</option>
+                            <option value="S-2">South-2</option>
+                            <option value="S-3">South-3</option>
+                            <option value="S-4">South-4</option>
+                            <option value="S-5">South-5</option>
+                        </select>
+                        <label for="zone">zone</label>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="row align-items-center g-3">
+                <div class="col-auto">
+                    <!-- <input id="create" class="btn btn-primary" type="reset" value="create"> -->
+                    <input id="exportPDF" class="btn btn-primary" type="button" value="Export to PDF">
+                </div>
+            </div>
         </form>
-   
-
     </div>
 
     <table class="table" id="exportTable">
