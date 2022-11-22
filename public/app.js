@@ -7,6 +7,7 @@ $(document).ready(function() {
         $(":root").css("--bg-color", "var(--trash-bg-color)");
         $(":root").css("--text-color", "var(--trash-text-color)");
         $(":root").css("--active-bg-color", "var(--trash-active-bg-color)");
+        $(":root").css("--active-text-color", "var(--trash-active-text-color)");
         $("#trash").attr("checked", true);
         $("#dept_sanit").attr("selected", true);
         $("#dept_street").attr("selected", false);
@@ -25,6 +26,7 @@ $(document).ready(function() {
         $(":root").css("--bg-color", "var(--brush-bg-color)");
         $(":root").css("--text-color", "var(--brush-text-color)");
         $(":root").css("--active-bg-color", "var(--brush-active-bg-color)");
+        $(":root").css("--active-text-color", "var(--brush-active-text-color)");
         $("#brush").attr("checked", true);
         $("#dept_sanit").attr("selected", false);
         $("#dept_street").attr("selected", true);
@@ -63,6 +65,7 @@ $(document).ready(function() {
         // $("#search").val(""); //clears search bar
         $(".export").hide();
         $(".nav_buttons li").css("background-color", "#fff");
+        $(".nav_buttons li").css("color", "var(--text-color)");
     }
 
     function activate_create() {

@@ -2,7 +2,7 @@
     --trash-bg-color: #edf2fb;
     --trash-text-color: #000;
     --trash-active-bg-color: #ff9f1c;
-    --trash-active-text-color: #f7f7ff;
+    --trash-active-text-color: #000;
 
     --brush-bg-color: #d5f2e3;
     --brush-text-color: #132a13;
@@ -17,6 +17,10 @@
 }
 
 
+* {
+    font-family: 'Figtree', sans-serif;
+/*    font-family: 'Asap', sans-serif;*/
+}
 
 
 body {
@@ -91,6 +95,8 @@ body {
     /* transform: translate(-50%, -50%); */
     margin: 0;
     padding: 0;
+    font-size: 1.0em;
+    font-weight: 600;
 /*    padding: 20px 0;*/
     /* float: left; */
     /* top: 100px; */
