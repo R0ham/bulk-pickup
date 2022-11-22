@@ -62,13 +62,14 @@ $(document).ready(function() {
         $(".search").hide();
         // $("#search").val(""); //clears search bar
         $(".export").hide();
-        $(".nav_buttons ul li").css("background-color", "#fff");
+        $(".nav_buttons li").css("background-color", "#fff");
     }
 
     function activate_create() {
         reset_tabs();
         $(".create").show();
         $("#nav_create").css("background-color", "var(--active-bg-color)");
+        $("#nav_create").css("color", "var(--active-text-color)");
         $(".output > tr").show();
         localStorage.setItem("tab", "create");
         view();
@@ -79,6 +80,7 @@ $(document).ready(function() {
         reset_tabs();
         $(".search").show();
         $("#nav_search").css("background-color", "var(--active-bg-color)");
+        $("#nav_search").css("color", "var(--active-text-color)");
         localStorage.setItem("tab", "search");
         view();
         // console.log(localStorage.getItem("tab"));
@@ -88,6 +90,7 @@ $(document).ready(function() {
         reset_tabs();
         $(".export").show();
         $("#nav_export").css("background-color", "var(--active-bg-color)");
+        $("#nav_export").css("color", "var(--active-text-color)");
         $(".output > tr").show();
         localStorage.setItem("tab", "export");
         zoneChange();
