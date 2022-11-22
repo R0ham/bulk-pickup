@@ -317,11 +317,11 @@ function output_to_html(data) {
             data[i].DRIVER = "";
         } if (data[i].DESC == null) {
             data[i].DESC = "";
-        } if(data[i].PROPOWNER == null) {
+        } if (data[i].PROPOWNER == null) {
             data[i].PROPOWNER = "";
-        } if(data[i].DEPARTMENT == null) {
+        } if (data[i].DEPARTMENT == null) {
             data[i].DEPARTMENT = "";
-        } if(data[i].ADDINFO == null) {
+        } if (data[i].ADDINFO == null) {
             data[i].ADDINFO = "";
         }
 
@@ -339,8 +339,8 @@ function output_to_html(data) {
                 "<td>" + data[i].SIDEST + "</td>" +
                 "<td>" + data[i].DRIVER + "</td>" +
                 "<td>" + data[i].DESC + "</td>" +
-                "<td>" + data[i].PROPOWNER + "<td>" +
-                "<td>" + data[i].ADDINFO + "<td>" +
+                "<td>" + data[i].PROPOWNER + "</td>" +
+                "<td>" + data[i].ADDINFO + "</td>" +
             "</tr>"
         ;
 
