@@ -161,18 +161,13 @@
                 <input type="text" id="side_street" class="form-control" placeholder="side street">
             </div>
 
-
             <div class="col-auto">
-              
-                
-                    
-                    <label class = "visually-hidden" for = "property_owner">Owner/Tenant/Unknown</label>
-                    <select id="property_owner" class="form-select">
-                        <option value="owner">Owner</option>
-                        <option value="tenant">Tenant</option>
-                        <option value="unknown">Unknown</option>
-                      </select>
-                
+                <label class="visually-hidden" for="property_owner">Owner/Tenant/Unknown</label>
+                <select id="property_owner" class="form-select">
+                    <option value="owner">Owner</option>
+                    <option value="tenant">Tenant</option>
+                    <option value="unknown">Unknown</option>
+                </select>
             </div>
 
         </div>
@@ -280,9 +275,11 @@
            
         </div>
 
-        <div class = "row align-items-center g-3">
-            <label for="additional_details">Additional Details</label>
-            <textarea class="form-control" id="additional_details"></textarea>
+        <div class="row align-items-center g-3">
+            <div class="col-auto">
+                <label class="visually-hidden" for="additional_details">additional details</label>
+                <textarea class="form-control" id="additional_details" placeholder="additional details"></textarea>
+            </div>
         </div>
 
         <div class="row align-items-center g-3">
