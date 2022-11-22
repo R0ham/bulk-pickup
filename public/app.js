@@ -21,36 +21,48 @@ $(document).ready(function() {
                     data[i].ZON = "";
                 } if (data[i].DATESCHED == null) {
                     data[i].DATESCHED = "";
+                } if (data[i].DATEPICK == null) {
+                    data[i].DATEPICK = "";
                 } if (data[i].LNAME == null) {
                     data[i].LNAME = "";
                 } if (data[i].PHONE == null) {
                     data[i].PHONE = "";
                 } if (data[i].LOCA == null) {
                     data[i].LOCA = "";
-                } if (data[i].HOUSE == null) {
-                    data[i].HOUSE = "";
+                } if (data[i].HOUSENUM == null) {
+                    data[i].HOUSENUM = "";
                 } if (data[i].STREET == null) {
                     data[i].STREET = "";
                 } if (data[i].SIDEST == null) {
                     data[i].SIDEST = "";
                 } if (data[i].DRIVER == null) {
                     data[i].DRIVER = "";
-                }if (data[i].DESC == null) {
+                } if (data[i].DESC == null) {
                     data[i].DESC = "";
+                } if(data[i].PROPOWNER == null) {
+                    data[i].PROPOWNER = "";
+                } if(data[i].DEPARTMENT == null) {
+                    data[i].DEPARTMENT = "";
+                } if(data[i].ADDINFO == null) {
+                    data[i].ADDINFO = "";
                 }
 
                 let output_string =
                     "<tr class='" + data[i].ID + "'>" +
                         "<td>" + data[i].DATESCHED + "</td>" +
+                        "<td>" + data[i].DATEPICK + "</td>" +
+                        "<td>" + data[i].TRUCK + "</td>" +
                         "<td>" + data[i].ZON + "</td>" +
                         "<td>" + data[i].LNAME + "</td>" +
                         "<td>" + data[i].PHONE + "</td>" +
                         "<td>" + data[i].LOCA + "</td>" +
-                        "<td>" + data[i].HOUSE + "</td>" +
+                        "<td>" + data[i].HOUSENUM + "</td>" +
                         "<td>" + data[i].STREET + "</td>" +
                         "<td>" + data[i].SIDEST + "</td>" +
                         "<td>" + data[i].DRIVER + "</td>" +
                         "<td>" + data[i].DESC + "</td>" +
+                        "<td>" + data[i].PROPOWNER + "<td>" +
+                        "<td>" + data[i].ADDINFO + "<td>" +
                     "</tr>"
                 ;
 
@@ -73,7 +85,12 @@ $(document).ready(function() {
         $(".toggle").attr("value", "trash");
         $("#department").attr("value", "sanitation");
         localStorage.setItem("mode", "trash");
-        view();
+        if(localStorage.getItem("tab") == "export"){
+            zoneChange();
+        }
+        else{
+            view();
+        }
         // console.log(localStorage.getItem("mode"));
     }
 
@@ -86,7 +103,13 @@ $(document).ready(function() {
         $(".toggle").attr("value", "brush");
         $("#department").attr("value", "streets");
         localStorage.setItem("mode", "brush");
-        view();
+        if(localStorage.getItem("tab") == "export"){
+            zoneChange();
+        }
+        else{
+            view();
+        }
+        
         // console.log(localStorage.getItem("mode"));
     }
 
@@ -122,6 +145,7 @@ $(document).ready(function() {
         $("#nav_create").css("background-color", "var(--active-bg-color)");
         $(".output > tr").show();
         localStorage.setItem("tab", "create");
+        view();
         // console.log(localStorage.getItem("tab"));
     }
 
@@ -130,6 +154,7 @@ $(document).ready(function() {
         $(".search").show();
         $("#nav_search").css("background-color", "var(--active-bg-color)");
         localStorage.setItem("tab", "search");
+        view();
         // console.log(localStorage.getItem("tab"));
     }
 
@@ -139,6 +164,7 @@ $(document).ready(function() {
         $("#nav_export").css("background-color", "var(--active-bg-color)");
         $(".output > tr").show();
         localStorage.setItem("tab", "export");
+        zoneChange();
         // console.log(localStorage.getItem("tab"));
     }
 
@@ -218,9 +244,9 @@ $(document).ready(function() {
             items += "; " + item_list[i-1].value + " " + item_list[i].value;
         }
 
-        if(items == ""){
-            items = "None";
-        }
+        // if(items == ""){
+        //     items = "None";
+        // }
 
         return items;
     }
@@ -231,16 +257,19 @@ $(document).ready(function() {
             MAT: localStorage.getItem("mode"),
             DATECALL: $("#date_call").val(),
             DATESCHED: $("#date_scheduled").val(),
+            DATEPICK: $("#date_completed").val(),
             ZON: $("#zone").val() + "-" + $("#zone_num").val(),
             LNAME: $("#lname").val(),
             PHONE: $("#phone").val(),
             LOCA: $("#front_rear").val(),
-            HOUSE: $("#house").val(),
+            HOUSENUM: $("#house").val(),
             STREET: $("#street").val(),
             SIDEST: $("#side_street").val(),
             DRIVER: $("#driver").val(),
             DEPARTMENT: $("#department").val(),
-            DESC: item_desc
+            DESC: item_desc,
+            PROPOWNER: $("#property_owner").val(),
+            ADDINFO: $("#additional_details").val()
         }
 
         $.post("/create", request, function(data, status) {
@@ -288,6 +317,27 @@ $(document).ready(function() {
     });
 
 
+    $("#exportPDF").click(function() {
+        //source: aspsnippets.com/Articles/Convert-Export-HTML-Table-to-PDF-file-using-JavaScript.aspx
+        html2canvas(document.getElementById('exportTable'), {
+            onrendered: function (canvas) {
+                var data = canvas.toDataURL();
+                var docDefinition = {
+                    content: [{
+                        image: data,
+                        width: 500,
+                        length: 500
+                    }]
+                };
+                pdfMake.createPdf(docDefinition).download($("#zoneExp").val() + 'Requests.pdf');
+            }
+        });
+    });
+
+    
+
+
+
     // $.post('/jquery/submitData',   // url
     //    { myData: 'This is my data.' }, // data to be submit
     //    function(data, status, jqXHR) {// success callback
@@ -298,5 +348,51 @@ $(document).ready(function() {
 //delete item
 function del_item(num){
     document.getElementById("item"+num).remove();
-    alert("Item Removed");
+    // alert("Item Removed");
+}
+
+function zoneChange(){
+      
+    request = {
+        MAT: localStorage.getItem("mode"),
+        ZON: $("#zoneExp").val()
+    }
+
+    $.post("/export", request, function(data, status) {
+        // alert("post fired");
+        // console.log(data);
+
+        $(".output > tr").remove();
+        for (let i = 0; i < data.length; i++) {
+            // console.log(data[i]);
+
+            if (data[i].LNAME == null) {
+                data[i].LNAME = "";
+            } if (data[i].PHONE == null) {
+                data[i].PHONE = "";
+            } if (data[i].HOUSE == null) {
+                data[i].HOUSE = "";
+            } if (data[i].STREET == null) {
+                data[i].STREET = "";
+            } if (data[i].DRIVER == null) {
+                data[i].DRIVER = "";
+            }
+
+
+            let output_string =
+                "<tr>" +
+                    "<td>" + data[i].LNAME + "</td>" +
+                    "<td>" + data[i].PHONE + "</td>" +
+                    "<td>" + data[i].HOUSE + "</td>" +
+                    "<td>" + data[i].STREET + "</td>" +
+                    "<td>" + data[i].DRIVER + "</td>" +
+                "</tr>"
+            ;
+
+            $(".output").append(output_string);
+
+            if (i == 100) break;
+        }
+
+    }); 
 }
