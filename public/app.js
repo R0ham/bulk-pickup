@@ -21,33 +21,45 @@ $(document).ready(function() {
                     data[i].ZON = "";
                 } if (data[i].DATESCHED == null) {
                     data[i].DATESCHED = "";
+                } if (data[i].DATEPICK == null) {
+                    data[i].DATEPICK = "";
                 } if (data[i].LNAME == null) {
                     data[i].LNAME = "";
                 } if (data[i].PHONE == null) {
                     data[i].PHONE = "";
                 } if (data[i].LOCA == null) {
                     data[i].LOCA = "";
-                } if (data[i].HOUSE == null) {
-                    data[i].HOUSE = "";
+                } if (data[i].HOUSENUM == null) {
+                    data[i].HOUSENUM = "";
                 } if (data[i].STREET == null) {
                     data[i].STREET = "";
                 } if (data[i].SIDEST == null) {
                     data[i].SIDEST = "";
                 } if (data[i].DRIVER == null) {
                     data[i].DRIVER = "";
+                } if(data[i].PROPOWNER == null){
+                    data[i].PROPOWNER = "";
+                } if(data[i].DEPARTMENT == null){
+                    data[i].DEPARTMENT = "";
+                } if(data[i].ADDINFO == null){
+                    data[i].ADDINFO = "";
                 }
 
                 let output_string =
                     "<tr class='" + data[i].ID + "'>" +
                         "<td>" + data[i].DATESCHED + "</td>" +
+                        "<td>" + data[i].DATEPICK + "</td>" +
+                        "<td>" + data[i].TRUCK + "</td>" +
                         "<td>" + data[i].ZON + "</td>" +
                         "<td>" + data[i].LNAME + "</td>" +
                         "<td>" + data[i].PHONE + "</td>" +
                         "<td>" + data[i].LOCA + "</td>" +
-                        "<td>" + data[i].HOUSE + "</td>" +
+                        "<td>" + data[i].HOUSENUM + "</td>" +
                         "<td>" + data[i].STREET + "</td>" +
                         "<td>" + data[i].SIDEST + "</td>" +
                         "<td>" + data[i].DRIVER + "</td>" +
+                        "<td>" + data[i].PROPOWNER + "<td>" +
+                        "<td>" + data[i].ADDINFO + "<td>" +
                     "</tr>"
                 ;
 
@@ -219,15 +231,18 @@ $(document).ready(function() {
             MAT: localStorage.getItem("mode"),
             DATECALL: $("#date_call").val(),
             DATESCHED: $("#date_scheduled").val(),
+            DATEPICK: $("#date_completed").val(),
             ZON: $("#zone").val() + "-" + $("#zone_num").val(),
             LNAME: $("#lname").val(),
             PHONE: $("#phone").val(),
             LOCA: $("#front_rear").val(),
-            HOUSE: $("#house").val(),
+            HOUSENUM: $("#house").val(),
             STREET: $("#street").val(),
             SIDEST: $("#side_street").val(),
             DRIVER: $("#driver").val(),
-            DEPARTMENT: $("#department").val()
+            DEPARTMENT: $("#department").val(),
+            PROPOWNER: $("#property_owner").val(),
+            ADDINFO: $("#additional_details").val()
         }
 
         $.post("/create", request, function(data, status) {
