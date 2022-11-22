@@ -29,8 +29,8 @@ $(document).ready(function() {
                     data[i].PHONE = "";
                 } if (data[i].LOCA == null) {
                     data[i].LOCA = "";
-                } if (data[i].HOUSE == null) {
-                    data[i].HOUSE = "";
+                } if (data[i].HOUSENUM == null) {
+                    data[i].HOUSENUM = "";
                 } if (data[i].STREET == null) {
                     data[i].STREET = "";
                 } if (data[i].SIDEST == null) {
@@ -39,8 +39,8 @@ $(document).ready(function() {
                     data[i].DRIVER = "";
                 } if(data[i].PROPOWNER == null){
                     data[i].PROPOWNER = "";
-                } if(data[i].TRUCK == null){
-                    data[i].TRUCK = "";
+                } if(data[i].DEPARTMENT == null){
+                    data[i].DEPARTMENT = "";
                 } if(data[i].ADDINFO == null){
                     data[i].ADDINFO = "";
                 }
@@ -54,7 +54,7 @@ $(document).ready(function() {
                         "<td>" + data[i].LNAME + "</td>" +
                         "<td>" + data[i].PHONE + "</td>" +
                         "<td>" + data[i].LOCA + "</td>" +
-                        "<td>" + data[i].HOUSE + "</td>" +
+                        "<td>" + data[i].HOUSENUM + "</td>" +
                         "<td>" + data[i].STREET + "</td>" +
                         "<td>" + data[i].SIDEST + "</td>" +
                         "<td>" + data[i].DRIVER + "</td>" +
@@ -219,13 +219,13 @@ $(document).ready(function() {
             LNAME: $("#lname").val(),
             PHONE: $("#phone").val(),
             LOCA: $("#front_rear").val(),
-            HOUSE: $("#house").val(),
+            HOUSENUM: $("#house").val(),
             STREET: $("#street").val(),
             SIDEST: $("#side_street").val(),
             DRIVER: $("#driver").val(),
             DEPARTMENT: $("#department").val(),
             PROPOWNER: $("#property_owner").val(),
-            ADDINFO: $("additional_details").val()
+            ADDINFO: $("#additional_details").val()
         }
 
         $.post("/create", request, function(data, status) {
