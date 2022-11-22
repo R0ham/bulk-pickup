@@ -121,24 +121,32 @@ $(document).ready(function() {
 
 
     // Add items
-
+    var item_num = 0;
     $("#add_item").click(function() {
         if ($("#item_desc").val() != "") {
             let output_string =
-                "<li>" +
+                "<li id='item" + item_num + "'>" +
                     "<div class='input-group'>" +
-                        // "<button class='btn close_item' type='button'><span class='fa fa-times'></span></button>" +
-                        "<input type='text' class='form-control' value='" + $("#item_desc").val() + "'>" +
-                        "<input type='number' class='form-control' min='1' value='1'>" +
+                        "<button class='btn close_item' type='button'><span class='fa fa-times' id='" + item_num + "' onclick='del_item(" + item_num + ")'></span></button>" +
+                        "<input type='text' class='form-control item' value='" + $("#item_desc").val() + "'>" +
+                        "<input type='number' class='form-control item' min='1' value='1'>" +
                     "</div>" +
                 "</li>"
             ;
 
             $("#item_list").append(output_string);
             $("#item_desc").val("");
+            item_num++;
         }
         
     });
+    $("#item_desc").keypress(function(e) {
+        if (e.which == 13) { // on enter key, trigger a click event
+            $("#add_item").click();
+        }
+    });
+
+    
 
     $(".close_item").click(function() {
         // $(this).css("background-color", "red");
@@ -154,8 +162,28 @@ $(document).ready(function() {
     // Requests //
 
     view();
+
+    //function to convert item list to string for table
+    function stringifyItems(){
+        item_list = document.getElementsByClassName("item");
+        let items = "";
+        if(item_list.length > 0){
+            items += item_list[0].value + " " + item_list[1].value;
+        }
+
+        for(var i = 3; i < item_list.length; i+=2){
+            items += "; " + item_list[i-1].value + " " + item_list[i].value;
+        }
+
+        // if(items == ""){
+        //     items = "None";
+        // }
+
+        return items;
+    }
     
     $("#create").click(function() {
+        item_desc = stringifyItems();
         let request = {
             MAT: localStorage.getItem("mode"),
             DATECALL: $("#date_call").val(),
@@ -170,6 +198,7 @@ $(document).ready(function() {
             SIDEST: $("#side_street").val(),
             DRIVER: $("#driver").val(),
             DEPARTMENT: $("#department").val(),
+            DESC: item_desc,
             PROPOWNER: $("#property_owner").val(),
             ADDINFO: $("#additional_details").val()
         }
@@ -247,6 +276,11 @@ $(document).ready(function() {
     //     })
 });
 
+//delete item
+function del_item(num){
+    document.getElementById("item"+num).remove();
+    // alert("Item Removed");
+}
 
 // Request Function Definitions
 function output_to_html(data) {
@@ -275,11 +309,13 @@ function output_to_html(data) {
             data[i].SIDEST = "";
         } if (data[i].DRIVER == null) {
             data[i].DRIVER = "";
-        } if(data[i].PROPOWNER == null){
+        } if (data[i].DESC == null) {
+            data[i].DESC = "";
+        } if(data[i].PROPOWNER == null) {
             data[i].PROPOWNER = "";
-        } if(data[i].DEPARTMENT == null){
+        } if(data[i].DEPARTMENT == null) {
             data[i].DEPARTMENT = "";
-        } if(data[i].ADDINFO == null){
+        } if(data[i].ADDINFO == null) {
             data[i].ADDINFO = "";
         }
 
@@ -296,6 +332,7 @@ function output_to_html(data) {
                 "<td>" + data[i].STREET + "</td>" +
                 "<td>" + data[i].SIDEST + "</td>" +
                 "<td>" + data[i].DRIVER + "</td>" +
+                "<td>" + data[i].DESC + "</td>" +
                 "<td>" + data[i].PROPOWNER + "<td>" +
                 "<td>" + data[i].ADDINFO + "<td>" +
             "</tr>"
