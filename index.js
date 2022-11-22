@@ -52,7 +52,7 @@ app.post("/create", (req, res) => {
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
-        request.query(`insert into ${table_name} (MAT, TRUCK, DRIVER, DATESCHED, ZON, LOCA, SIDEST, STREET, HOUSE, LNAME, DATECALL, PHONE) values('${req.body.MAT}', '${req.body.DEPARTMENT}', '${req.body.DRIVER}', '${req.body.DATESCHED}', '${req.body.ZON}', '${req.body.LOCA}', '${req.body.SIDEST}', '${req.body.STREET}', '${req.body.HOUSE}', '${req.body.LNAME}', '${req.body.DATECALL}', '${req.body.PHONE}')`, function (err, data) {
+        request.query(`insert into ${table_name} (MAT, DEPARTMENT, DRIVER, DATESCHED, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, [DESC]) values('${req.body.MAT}', '${req.body.DEPARTMENT}', '${req.body.DRIVER}', '${req.body.DATESCHED}', '${req.body.ZON}', '${req.body.LOCA}', '${req.body.SIDEST}', '${req.body.STREET}', '${req.body.HOUSE}', '${req.body.LNAME}', '${req.body.DATECALL}', '${req.body.PHONE}', '${req.body.DESC}')`, function (err, data) {
         
             if (err) {
                 console.log(err);
@@ -92,16 +92,17 @@ app.post("/view", (req, res) => {
                     let doc = {
                         "ID": data.recordsets[0][i].ID,
                         "LNAME": data.recordsets[0][i].LNAME,
-                        "HOUSE": data.recordsets[0][i].HOUSE,
+                        "HOUSE": data.recordsets[0][i].HOUSENUM,
                         "STREET": data.recordsets[0][i].STREET,
                         "PROPOWNER": data.recordsets[0][i].PROPOWNER,
                         "LOCA": data.recordsets[0][i].LOCA,
                         "ZON": data.recordsets[0][i].ZON,
                         "PHONE": data.recordsets[0][i].PHONE,
                         "DRIVER": data.recordsets[0][i].DRIVER,
-                        "DEPARTMENT": data.recordsets[0][i].TRUCK,
+                        "DEPARTMENT": data.recordsets[0][i].DEPARTMENT,
                         "DATESCHED": data.recordsets[0][i].DATESCHED,
-                        "DATEPICK": data.recordsets[0][i].DATEPICK
+                        "DATEPICK": data.recordsets[0][i].DATEPICK,
+                        "DESC": data.recordsets[0][i].DESC
                     }
 
                     index.addDoc(doc);

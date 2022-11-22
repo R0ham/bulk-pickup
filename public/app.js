@@ -35,6 +35,8 @@ $(document).ready(function() {
                     data[i].SIDEST = "";
                 } if (data[i].DRIVER == null) {
                     data[i].DRIVER = "";
+                }if (data[i].DESC == null) {
+                    data[i].DESC = "";
                 }
 
                 let output_string =
@@ -48,6 +50,7 @@ $(document).ready(function() {
                         "<td>" + data[i].STREET + "</td>" +
                         "<td>" + data[i].SIDEST + "</td>" +
                         "<td>" + data[i].DRIVER + "</td>" +
+                        "<td>" + data[i].DESC + "</td>" +
                     "</tr>"
                 ;
 
@@ -173,8 +176,8 @@ $(document).ready(function() {
                 "<li>" +
                     "<div class='input-group'>" +
                         // "<button class='btn close_item' type='button'><span class='fa fa-times'></span></button>" +
-                        "<input type='text' class='form-control' value='" + $("#item_desc").val() + "'>" +
-                        "<input type='number' class='form-control' min='1' value='1'>" +
+                        "<input type='text' class='form-control item' value='" + $("#item_desc").val() + "'>" +
+                        "<input type='number' class='form-control item' min='1' value='1'>" +
                     "</div>" +
                 "</li>"
             ;
@@ -199,8 +202,28 @@ $(document).ready(function() {
     // Requests //
 
     view();
+
+    //function to convert item list to string for table
+    function stringifyItems(){
+        item_list = document.getElementsByClassName("item");
+        let items = "";
+        if(item_list.length > 0){
+            items += item_list[0].value + " " + item_list[1].value;
+        }
+
+        for(var i = 3; i < item_list.length; i+=2){
+            items += "; " + item_list[i-1].value + " " + item_list[i].value;
+        }
+
+        if(items == ""){
+            items = "None";
+        }
+
+        return items;
+    }
     
     $("#create").click(function() {
+        item_desc = stringifyItems();
         let request = {
             MAT: localStorage.getItem("mode"),
             DATECALL: $("#date_call").val(),
@@ -213,7 +236,8 @@ $(document).ready(function() {
             STREET: $("#street").val(),
             SIDEST: $("#side_street").val(),
             DRIVER: $("#driver").val(),
-            DEPARTMENT: $("#department").val()
+            DEPARTMENT: $("#department").val(),
+            DESC: item_desc
         }
 
         $.post("/create", request, function(data, status) {
