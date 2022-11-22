@@ -160,7 +160,7 @@ $(document).ready(function() {
             MAT: localStorage.getItem("mode"),
             DATECALL: $("#date_call").val(),
             DATESCHED: $("#date_scheduled").val(),
-            DATEPICK: $("#date_completed").val(),
+            DATEPICK: $("#date_picked").val(),
             ZON: $("#zone").val() + "-" + $("#zone_num").val(),
             LNAME: $("#lname").val(),
             PHONE: $("#phone").val(),
