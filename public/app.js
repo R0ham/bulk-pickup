@@ -169,13 +169,13 @@ $(document).ready(function() {
 
 
     // Add items
-
+    var item_num = 0;
     $("#add_item").click(function() {
         if ($("#item_desc").val() != "") {
             let output_string =
-                "<li>" +
+                "<li id='item" + item_num + "'>" +
                     "<div class='input-group'>" +
-                        // "<button class='btn close_item' type='button'><span class='fa fa-times'></span></button>" +
+                        "<button class='btn close_item' type='button'><span class='fa fa-times' id='" + item_num + "' onclick='del_item(" + item_num + ")'></span></button>" +
                         "<input type='text' class='form-control item' value='" + $("#item_desc").val() + "'>" +
                         "<input type='number' class='form-control item' min='1' value='1'>" +
                     "</div>" +
@@ -184,9 +184,12 @@ $(document).ready(function() {
 
             $("#item_list").append(output_string);
             $("#item_desc").val("");
+            item_num++;
         }
         
     });
+
+    
 
     $(".close_item").click(function() {
         // $(this).css("background-color", "red");
@@ -291,3 +294,9 @@ $(document).ready(function() {
     //             $('p').append('status: ' + status + ', data: ' + data);
     //     })
 });
+
+//delete item
+function del_item(num){
+    document.getElementById("item"+num).remove();
+    alert("Item Removed");
+}
