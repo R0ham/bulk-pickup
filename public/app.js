@@ -197,6 +197,7 @@ $(document).ready(function() {
             DATEPICK: $("#date_picked").val(),
             ZON: $("#zone").val() + "-" + $("#zone_num").val(),
             LNAME: $("#lname").val(),
+            DATECALL: $("#date_call").val(),
             PHONE: $("#phone").val(),
             LOCA: $("#front_rear").val(),
             HOUSENUM: $("#house").val(),
@@ -204,9 +205,11 @@ $(document).ready(function() {
             SIDEST: $("#side_street").val(),
             DRIVER: $("#driver").val(),
             DEPARTMENT: $("#department").val(),
-            DESC: item_desc,
+            EXPECTEDITEMS: item_desc,
             PROPOWNER: $("#property_owner").val(),
-            ADDINFO: $("#additional_details").val()
+            ADDINFO: $("#additional_details").val(),
+            ORIGIN: $("#request").val()
+            
         }
 
         $.post("/create", request, function(data, status) {
@@ -315,8 +318,8 @@ function output_to_html(data) {
             data[i].SIDEST = "";
         } if (data[i].DRIVER == null) {
             data[i].DRIVER = "";
-        } if (data[i].DESC == null) {
-            data[i].DESC = "";
+        } if (data[i].EXPECTEDITEMS == null) {
+            data[i].EXPECTEDITEMS = "";
         } if (data[i].PROPOWNER == null) {
             data[i].PROPOWNER = "";
         } if (data[i].DEPARTMENT == null) {
@@ -338,7 +341,7 @@ function output_to_html(data) {
                 "<td>" + data[i].STREET + "</td>" +
                 "<td>" + data[i].SIDEST + "</td>" +
                 "<td>" + data[i].DRIVER + "</td>" +
-                "<td>" + data[i].DESC + "</td>" +
+                "<td>" + data[i].EXPECTEDITEMS + "</td>" +
                 "<td>" + data[i].PROPOWNER + "</td>" +
                 "<td>" + data[i].ADDINFO + "</td>" +
             "</tr>"
