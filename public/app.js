@@ -210,6 +210,9 @@ $(document).ready(function() {
         }
 
         $.post("/create", request, function(data, status) {
+            if(data["error"]){
+                alert("Request not created.");
+            }
             console.log("create request fired");
         });
     });

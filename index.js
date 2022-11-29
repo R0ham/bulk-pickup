@@ -52,9 +52,26 @@ app.post("/create", (req, res) => {
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
-        request.query(`insert into ${table_name} (MAT, DEPARTMENT, DRIVER, DATESCHED, DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, PROPOWNER, ADDINFO, [DESC]) values('${req.body.MAT}', '${req.body.DEPARTMENT}', '${req.body.DRIVER}', '${req.body.DATESCHED}', '${req.body.DATEPICK}', '${req.body.ZON}', '${req.body.LOCA}', '${req.body.SIDEST}', '${req.body.STREET}', '${req.body.HOUSENUM}', '${req.body.LNAME}', '${req.body.DATECALL}', '${req.body.PHONE}', '${req.body.PROPOWNER}', '${req.body.ADDINFO}', '${req.body.DESC}')`, function (err, data) {
+        request.input('MAT', sql.VarChar, req.body.MAT);
+        request.input('DEPARTMENT', sql.VarChar, req.body.DEPARTMENT);
+        request.input('DRIVER', sql.VarChar, req.body.DRIVER);
+        request.input('DATESCHED', sql.VarChar, req.body.DATESCHED);
+        request.input('DATEPICK', sql.VarChar, req.body.DATEPICK);
+        request.input('ZON', sql.VarChar, req.body.ZON);
+        request.input('LOCA', sql.VarChar, req.body.LOCA);
+        request.input('SIDEST', sql.VarChar, req.body.SIDEST);
+        request.input('STREET', sql.VarChar, req.body.STREET);
+        request.input('HOUSENUM', sql.VarChar, req.body.HOUSENUM);
+        request.input('LNAME', sql.VarChar, req.body.LNAME);
+        request.input('DATECALL', sql.VarChar, req.body.DATECALL);
+        request.input('PHONE', sql.VarChar, req.body.PHONE);
+        request.input('PROPOWNER', sql.VarChar, req.body.PROPOWNER);
+        request.input('ADDINFO', sql.VarChar, req.body.ADDINFO);
+        request.input('EXPECTEDITEMS', sql.VarChar, req.body.DESC);
+        request.query(`insert into ${table_name} (MAT, DEPARTMENT, DRIVER, DATESCHED, DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, PROPOWNER, ADDINFO, EXPECTEDITEMS) values(@MAT, @DEPARTMENT, @DRIVER, @DATESCHED, @DATEPICK, @ZON, @LOCA, @SIDEST, @STREET, @HOUSENUM, @LNAME, @DATECALL, @PHONE, @PROPOWNER, @ADDINFO, @EXPECTEDITEMS)`, (err, result) => {
         
             if (err) {
+                res.json({"error" : "Invalid Create"});
                 console.log(err);
             } else {
                 sql.close;
