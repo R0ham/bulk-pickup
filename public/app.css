@@ -189,6 +189,20 @@ body {
   resize: vertical;
 } */
 
+.exit {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #ddd;
+}
+
+.exit:hover {
+    background-color: var(--bg-color);
+    color: var(--active-bg-color);
+    cursor: pointer;
+}
+
+
 .create {
 /*	clear: right;*/
 }

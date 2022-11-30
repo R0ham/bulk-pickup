@@ -70,6 +70,7 @@ $(document).ready(function() {
         $(".export").hide();
         $(".nav_buttons li").css("background-color", "#fff");
         $(".nav_buttons li").css("color", "var(--text-color)");
+        $(".exit").hide();
         $("#delete").hide();
     }
 
@@ -192,6 +193,11 @@ $(document).ready(function() {
         return items;
     }
     
+
+    $(".exit").click(function() {
+        location.reload();
+    });
+
     $("#create_edit").click(function() {
         item_desc = stringifyItems();
         let request = {
@@ -397,8 +403,9 @@ function output_to_html(data) {
         $("#additional_details").val(row_data.ADDINFO);
         $("#request").val(row_data.ORIGIN);
 
+        $(".exit").show();
         $("#create_edit").val("edit");
-        // $("#create_edit").attr("type", "submit");
+        $("#create_edit").attr("type", "submit");
         $("#delete").show();
 
         // $("body").css("background-color", "#ddd");
