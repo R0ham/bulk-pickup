@@ -318,15 +318,37 @@ function output_to_html(data) {
         // groupBy: ["DATEPICK", "ZON"],
 
         columns: [
+            // {title:"Date Received", field:"DATECALL", width:150},
+            // {title:"Last Name", field:"LNAME"},
+            // {title:"Phone Number", field:"PHONE"},
+            // // {title:"Zone", field:"ZON", width:100},
+            // {title:"House #", field:"HOUSENUM", width:100},
+            // {title:"Street", field:"STREET"},
+            // // {title:"Age", field:"age", hozAlign:"left", formatter:"progress"},
+            // // {title:"Favourite Color", field:"col"},
+            // // {title:"Date Of Birth", field:"dob", sorter:"date", hozAlign:"center"},
+
+
+
             {title:"Date Received", field:"DATECALL", width:150},
-            {title:"Last Name", field:"LNAME"},
-            {title:"Phone Number", field:"PHONE"},
-            // {title:"Zone", field:"ZON", width:100},
-            {title:"House #", field:"HOUSENUM", width:100},
-            {title:"Street", field:"STREET"},
-            // {title:"Age", field:"age", hozAlign:"left", formatter:"progress"},
-            // {title:"Favourite Color", field:"col"},
-            // {title:"Date Of Birth", field:"dob", sorter:"date", hozAlign:"center"},
+            {
+                title:"Request Details",
+                columns:[
+                    {title:"Last Name", field:"LNAME", width:200},
+                    {title:"Phone Number", field:"PHONE", width:200},
+                    {title:"House #", field:"HOUSENUM", width:100},
+                    {title:"Street", field:"STREET"},
+                ],
+            },
+            {
+                title:"Scheduling",
+                columns:[
+                    {title:"Date Scheduled", field:"DATESCHED", width:150},
+                    {title:"Zone", field:"ZON", width:100},
+                    {title:"Driver", field:"DRIVER", width:150},
+                ],
+            },
+            {title:"Date Picked Up", field:"DATEPICK", width:150},
         ],
 
         rowFormatter: function(row) {
@@ -483,10 +505,10 @@ function view() {
         output_to_html(data);
     });
 
-    // // test code
-    // $.getJSON("testdata_large.json", function(data) {
-    //     output_to_html(data);
-    // });
+    // test code
+    $.getJSON("testdata_large.json", function(data) {
+        output_to_html(data);
+    });
 }
 
 function zoneChange() {
