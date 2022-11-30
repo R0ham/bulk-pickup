@@ -201,7 +201,6 @@ $(document).ready(function() {
             DATEPICK: $("#date_picked").val(),
             ZON: $("#zone").val() + "-" + $("#zone_num").val(),
             LNAME: $("#lname").val(),
-            DATECALL: $("#date_call").val(),
             PHONE: $("#phone").val(),
             LOCA: $("#front_rear").val(),
             HOUSENUM: $("#house").val(),
@@ -213,7 +212,6 @@ $(document).ready(function() {
             PROPOWNER: $("#property_owner").val(),
             ADDINFO: $("#additional_details").val(),
             ORIGIN: $("#request").val()
-            
         }
 
         $.post("/create", request, function(data, status) {
@@ -282,9 +280,6 @@ $(document).ready(function() {
         });
     });
 
-    
-
-
 
     // $.post('/jquery/submitData',   // url
     //    { myData: 'This is my data.' }, // data to be submit
@@ -351,86 +346,78 @@ function output_to_html(data) {
             {title:"Date Picked Up", field:"DATEPICK", width:150},
         ],
 
-        rowFormatter: function(row) {
-            var sub_data = row.getData();
-            var sub_section = document.createElement("div");
+        // rowFormatter: function(row) {
+        //     var sub_data = row.getData();
+        //     var sub_section = document.createElement("div");
 
-            sub_section.style.boxSizing = "border-box";
-            sub_section.style.padding = "10px 0 10px 0";
-            // sub_section.style.margin = "0";
-            sub_section.style.borderTop = "1px solid #999";
-            // sub_section.style.borderBotom = "1px solid #333";
+        //     sub_section.style.boxSizing = "border-box";
+        //     sub_section.style.padding = "10px 0 10px 0";
+        //     // sub_section.style.margin = "0";
+        //     sub_section.style.borderTop = "1px solid #999";
+        //     // sub_section.style.borderBotom = "1px solid #333";
 
-            sub_section.innerHTML = 
-                "<table class='table table-borderless'>" +
-                    "<tr>" +
-                        "<th>Date Scheduled</th>" +
-                        "<th>Zone</th>" +
-                        "<th>Driver</th>" +
-                    "</tr>" +
-                    "<tr>" +
-                        "<td>" + sub_data.DATESCHED + "</td>" +
-                        "<td>" + sub_data.ZON + "</td>" +
-                        "<td>" + sub_data.DRIVER + "</td>" +
-                    "</tr>" +
-                    "<tr>" + 
-                        "<th>Date Picked Up</th>" +
-                        "<th>Expected Items</th>" +
-                        "<th>Actual Items</th>" +
-                    "</tr>" +
-                    "<tr>" +
-                        "<td>" + sub_data.DATEPICK + "</td>" +
-                        "<td>" + sub_data.EXPECTEDITEMS + "</td>" +
-                        "<td>" + sub_data.ACTUALITEMS + "</td>" +
-                    "</tr>" +
-                "</table>"
-            ;
+        //     sub_section.innerHTML = 
+        //         "<table class='table table-borderless'>" +
+        //             "<tr>" +
+        //                 "<th>Date Scheduled</th>" +
+        //                 "<th>Zone</th>" +
+        //                 "<th>Driver</th>" +
+        //             "</tr>" +
+        //             "<tr>" +
+        //                 "<td>" + sub_data.DATESCHED + "</td>" +
+        //                 "<td>" + sub_data.ZON + "</td>" +
+        //                 "<td>" + sub_data.DRIVER + "</td>" +
+        //             "</tr>" +
+        //             "<tr>" + 
+        //                 "<th>Date Picked Up</th>" +
+        //                 "<th>Expected Items</th>" +
+        //                 "<th>Actual Items</th>" +
+        //             "</tr>" +
+        //             "<tr>" +
+        //                 "<td>" + sub_data.DATEPICK + "</td>" +
+        //                 "<td>" + sub_data.EXPECTEDITEMS + "</td>" +
+        //                 "<td>" + sub_data.ACTUALITEMS + "</td>" +
+        //             "</tr>" +
+        //         "</table>"
+        //     ;
 
-            // row.getElement().appendChild(sub_section);
-
-
-
-
-
-
-
-           // var holderEl = document.createElement("div");
-           // var tableEl = document.createElement("div");
-
-           // holderEl.style.boxSizing = "border-box";
-           // holderEl.style.padding = "50px 50px 50px 50px";
-           // holderEl.style.borderTop = "1px solid #333";
-           // holderEl.style.borderBotom = "1px solid #333";
-           // tableEl.style.backgroundColor = "white";
-           
-
-           // tableEl.style.border = "1px solid #333";
-
-           // holderEl.appendChild(tableEl);
-
-           // row.getElement().appendChild(holderEl);
-
-           // console.log(row.getData());
-
-           // console.log(row.getData());
-           // var subTable = new Tabulator(tableEl, {
-           //     layout:"fitColumns",
-           //     data:row.getData(),
-           //     // headerVisible:false,
-           //     columns:[
-           //         {title:"Zone", field:"ZON"},
-           //         // {title:"Engineer", field:"engineer"},
-           //         // {title:"Action", field:"actions"},
-           //     ]
-           // })
-
-
-        },
+        //     row.getElement().appendChild(sub_section);
+        // },
 
     });
 
 
+    table.on("rowClick", function(e, row){
+        //e - the click event object
+        //row - row component
+        // console.log(row.getData());
+        var row_data = row.getData();
 
+        $("#date_call").val(row_data.DATECALL);
+        $("#date_scheduled").val(row_data.DATESCHED);
+        $("#date_picked").val(row_data.DATEPICK);
+        // $("#zone").val(row_data.ZON);
+
+
+        $("#lname").val(row_data.LNAME);
+        $("#phone").val(row_data.PHONE);
+        $("#front_rear").val(row_data.LOCA);
+        $("#house").val(row_data.HOUSENUM);
+        $("#street").val(row_data.STREET);
+        $("#side_street").val(row_data.SIDEST);
+        $("#driver").val(row_data.DRIVER);
+        $("#department").val(row_data.DEPARTMENT);
+        // $("#department").val(row_data.EXPECTEDITEMS);
+        // $("#department").val(row_data.ACTUALITEMS);
+        $("#property_owner").val(row_data.PROPOWNER);
+        $("#additional_details").val(row_data.ADDINFO);
+        $("#request").val(row_data.ORIGIN);
+
+
+        $("body").css("background-color", "var(--active-bg-color)");
+
+
+    });
 
 
 
