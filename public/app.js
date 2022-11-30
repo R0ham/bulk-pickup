@@ -51,7 +51,6 @@ $(document).ready(function() {
     });
     $("#brush").click(function() {
         activate_brush();
-        // $("#brush").css("background-color", "var(--brush-active-bg-color)");
     });
 
     let current_mode = localStorage.getItem("mode");
@@ -280,12 +279,6 @@ $(document).ready(function() {
         });
     });
 
-
-    // $.post('/jquery/submitData',   // url
-    //    { myData: 'This is my data.' }, // data to be submit
-    //    function(data, status, jqXHR) {// success callback
-    //             $('p').append('status: ' + status + ', data: ' + data);
-    //     })
 });
 
 //delete item
@@ -303,8 +296,6 @@ function output_to_html(data) {
         layout: "fitColumns",
         // rowHeight: 50,
         // autoColumns: true,
-        // progressiveLoad: "load", //enable progressive loading
-        // progressiveLoadDelay: 200,
         pagination: true,
         paginationSize: 25,
         paginationSizeSelector: [10, 25, 50, 100],
@@ -313,18 +304,6 @@ function output_to_html(data) {
         // groupBy: ["DATEPICK", "ZON"],
 
         columns: [
-            // {title:"Date Received", field:"DATECALL", width:150},
-            // {title:"Last Name", field:"LNAME"},
-            // {title:"Phone Number", field:"PHONE"},
-            // // {title:"Zone", field:"ZON", width:100},
-            // {title:"House #", field:"HOUSENUM", width:100},
-            // {title:"Street", field:"STREET"},
-            // // {title:"Age", field:"age", hozAlign:"left", formatter:"progress"},
-            // // {title:"Favourite Color", field:"col"},
-            // // {title:"Date Of Birth", field:"dob", sorter:"date", hozAlign:"center"},
-
-
-
             {title:"Date Received", field:"DATECALL", width:150},
             {
                 title:"Request Details",
