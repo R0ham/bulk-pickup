@@ -55,7 +55,7 @@ $(document).ready(function() {
     } else if (current_mode == "brush") {
         activate_brush();
     } else {
-        // activate_trash();
+        activate_trash();
     }
 
     // Navbar Tabs //
@@ -75,7 +75,7 @@ $(document).ready(function() {
         $("#nav_create").css("color", "var(--active-text-color)");
         $(".output > tr").show();
         localStorage.setItem("tab", "create");
-        view();
+        // view();
         // console.log(localStorage.getItem("tab"));
     }
 
@@ -85,7 +85,7 @@ $(document).ready(function() {
         $("#nav_search").css("background-color", "var(--active-bg-color)");
         $("#nav_search").css("color", "var(--active-text-color)");
         localStorage.setItem("tab", "search");
-        view();
+        // view();
         // console.log(localStorage.getItem("tab"));
     }
 
@@ -96,7 +96,7 @@ $(document).ready(function() {
         $("#nav_export").css("color", "var(--active-text-color)");
         $(".output > tr").show();
         localStorage.setItem("tab", "export");
-        zoneChange();
+        // zoneChange();
         // console.log(localStorage.getItem("tab"));
     }
 
@@ -167,7 +167,6 @@ $(document).ready(function() {
 
     // Requests //
 
-    view();
 
     //function to convert item list to string for table
     function stringifyItems(){
