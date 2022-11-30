@@ -76,12 +76,28 @@ app.post("/edit", (req, res) => {
         var request = new sql.Request();
         request.query(`update ${table_name} set
                         MAT = '${req.body.MAT}',
-                        LNAME = '${req.body.LNAME}'
+                        DEPARTMENT = '${req.body.DEPARTMENT}',
+                        DRIVER = '${req.body.DRIVER}',
+                        DATESCHED = '${req.body.DATESCHED}',
+                        DATEPICK = '${req.body.DATEPICK}',
+                        ZON = '${req.body.ZON}',
+                        LOCA = '${req.body.LOCA}',
+                        SIDEST = '${req.body.SIDEST}',
+                        STREET = '${req.body.STREET}',
+                        HOUSENUM = '${req.body.HOUSENUM}',
+                        LNAME = '${req.body.LNAME}',
+                        DATECALL = '${req.body.DATECALL}',
+                        PHONE = '${req.body.PHONE}',
+                        PROPOWNER = '${req.body.PROPOWNER}',
+                        ORIGIN = '${req.body.ORIGIN}',
+                        
+                        ADDINFO = '${req.body.ADDINFO}'
 
                         where ID = ${req.body.ID}
                         `, function (err, data) {
         
-                        // (MAT, DEPARTMENT, DRIVER, DATESCHED, DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, PROPOWNER, ADDINFO, [EXPECTEDITEMS], ORIGIN) values('${req.body.MAT}', '${req.body.DEPARTMENT}', '${req.body.DRIVER}', '${req.body.DATESCHED}', '${req.body.DATEPICK}', '${req.body.ZON}', '${req.body.LOCA}', '${req.body.SIDEST}', '${req.body.STREET}', '${req.body.HOUSENUM}', '${req.body.LNAME}', '${req.body.DATECALL}', '${req.body.PHONE}', '${req.body.PROPOWNER}', '${req.body.ADDINFO}', '${req.body.EXPECTEDITEMS}', '${req.body.ORIGIN}'
+                        // EXPECTEDITEMS = '${req.body.EXPECTEDITEMS}',
+                        // ACTUALITEMS = '${req.body.ACTUALITEMS}',
 
             if (err) {
                 console.log(err);
