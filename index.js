@@ -14,7 +14,7 @@ app.use(express.static("public"));
 
 app.use(bodyParser.urlencoded({ extended: false }));
 
-const table_name = "dbo.blank_test";
+const table_name = "dbo.test";
 
 var config = {
     user: "hussar",
