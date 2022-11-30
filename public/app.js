@@ -216,14 +216,9 @@ $(document).ready(function() {
         $.post("/create", request, function(data, status) {
             console.log("create request fired");
         });
-    });
 
-    // $("#display").click(function() {
-    $("#create").click(function() {
         view();
         $("#item_list > li").remove();
-            // alert("clicked");
-
     });
 
     let past_query = "";
