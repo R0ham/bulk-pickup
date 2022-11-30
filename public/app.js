@@ -306,6 +306,7 @@ function output_to_html(data) {
         // height: 1000, // set height of table (in CSS or here), this enables the Virtual DOM and improves render speed dramatically (can be any valid css height value)
         data: data,
         layout: "fitColumns",
+        // rowHeight: 50,
         // autoColumns: true,
         // progressiveLoad: "load", //enable progressive loading
         // progressiveLoadDelay: 200,
@@ -316,25 +317,95 @@ function output_to_html(data) {
         // groupBy:"ZON",
         // groupBy: ["DATEPICK", "ZON"],
 
-        // rowFormatter:function(row){
-        //     row.getElement().classList.add();
-        // },
-
         columns: [
             {title:"Date Received", field:"DATECALL", width:150},
-            {title:"Date Scheduled", field:"DATESCHED", width:150},
-            {title:"Date Picked", field:"DATEPICK", width:150},
             {title:"Last Name", field:"LNAME"},
             {title:"Phone Number", field:"PHONE"},
-            // {title:"Zone", field:"HOUSENUM", width:100},
+            // {title:"Zone", field:"ZON", width:100},
             {title:"House #", field:"HOUSENUM", width:100},
             {title:"Street", field:"STREET"},
             // {title:"Age", field:"age", hozAlign:"left", formatter:"progress"},
             // {title:"Favourite Color", field:"col"},
             // {title:"Date Of Birth", field:"dob", sorter:"date", hozAlign:"center"},
         ],
-    });
 
+        rowFormatter: function(row) {
+            var sub_data = row.getData();
+            var sub_section = document.createElement("div");
+
+            sub_section.style.boxSizing = "border-box";
+            sub_section.style.padding = "10px 0 10px 0";
+            // sub_section.style.margin = "0";
+            sub_section.style.borderTop = "1px solid #333";
+            sub_section.style.borderBotom = "1px solid #333";
+
+            sub_section.innerHTML = 
+                "<table class='table table-borderless'>" +
+                    "<tr>" +
+                        "<th>Date Scheduled</th>" +
+                        "<th>Zone</th>" +
+                        "<th>Driver</th>" +
+                    "</tr>" +
+                    "<tr>" +
+                        "<td>" + sub_data.DATESCHED + "</td>" +
+                        "<td>" + sub_data.ZON + "</td>" +
+                        "<td>" + sub_data.DRIVER + "</td>" +
+                    "</tr>" +
+                    "<tr>" + 
+                        "<th>Date Picked Up</th>" +
+                        "<th>Expected Items</th>" +
+                        "<th>Actual Items</th>" +
+                    "</tr>" +
+                    "<tr>" +
+                        "<td>" + sub_data.DATEPICK + "</td>" +
+                        "<td>" + sub_data.EXPECTEDITEMS + "</td>" +
+                        "<td>" + sub_data.ACTUALITEMS + "</td>" +
+                    "</tr>" +
+                "</table>"
+            ;
+
+            row.getElement().appendChild(sub_section);
+
+
+
+
+
+
+
+           // var holderEl = document.createElement("div");
+           // var tableEl = document.createElement("div");
+
+           // holderEl.style.boxSizing = "border-box";
+           // holderEl.style.padding = "50px 50px 50px 50px";
+           // holderEl.style.borderTop = "1px solid #333";
+           // holderEl.style.borderBotom = "1px solid #333";
+           // tableEl.style.backgroundColor = "white";
+           
+
+           // tableEl.style.border = "1px solid #333";
+
+           // holderEl.appendChild(tableEl);
+
+           // row.getElement().appendChild(holderEl);
+
+           // console.log(row.getData());
+
+           // console.log(row.getData());
+           // var subTable = new Tabulator(tableEl, {
+           //     layout:"fitColumns",
+           //     data:row.getData(),
+           //     // headerVisible:false,
+           //     columns:[
+           //         {title:"Zone", field:"ZON"},
+           //         // {title:"Engineer", field:"engineer"},
+           //         // {title:"Action", field:"actions"},
+           //     ]
+           // })
+
+
+        },
+
+    });
 
 
 
