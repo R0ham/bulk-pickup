@@ -293,6 +293,25 @@ function del_item(num){
 
 // Request Function Definitions
 function output_to_html(data) {
+
+    var table = new Tabulator(".view", {
+        height: 205, // set height of table (in CSS or here), this enables the Virtual DOM and improves render speed dramatically (can be any valid css height value)
+        data: data, //assign data to table
+        layout: "fitColumns", //fit columns to width of table (optional)
+        columns: [ //Define Table Columns
+            {title:"Name", field:"name", width:150},
+            {title:"Age", field:"age", hozAlign:"left", formatter:"progress"},
+            {title:"Favourite Color", field:"col"},
+            {title:"Date Of Birth", field:"dob", sorter:"date", hozAlign:"center"},
+        ],
+    });
+
+
+
+
+
+
+
     $(".output > tr").remove();
     for (let i = 0; i < data.length; i++) {
         // console.log(data[i]);
