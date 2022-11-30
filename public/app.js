@@ -202,7 +202,7 @@ $(document).ready(function() {
         item_desc = stringifyItems();
         let request = {
             MAT: localStorage.getItem("mode"),
-            ID: $("#id").val(), //for edit
+            ID: parseInt($("#id").val()), //for edit
             DATECALL: $("#date_call").val(),
             DATESCHED: $("#date_scheduled").val(),
             DATEPICK: $("#date_picked").val(),
@@ -225,16 +225,15 @@ $(document).ready(function() {
             $.post("/create", request, function(data, status) {
                 // console.log("create request fired");
             });
+
+            view();
+            $("#item_list > li").remove();
         } else if ($("#create_edit").val() == "edit") {
             $.post("/edit", request, function(data, status) {
                 // console.log("create request fired");
             });
         }
 
-
-
-        view();
-        $("#item_list > li").remove();
     });
 
     $("#delete").click(function() {
