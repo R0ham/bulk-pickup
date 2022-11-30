@@ -380,9 +380,11 @@ function view() {
     }
 
     $.post("/view", request, function(data, status) {
-        // alert("post fired");
-        // console.log(data);
+        output_to_html(data);
+    });
 
+    // test code
+    $.getJSON("testdata.json", function(data) {
         output_to_html(data);
     });
 }
