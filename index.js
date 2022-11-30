@@ -94,7 +94,7 @@ app.post("/delete", (req, res) => {
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
-        request.query(`delete from ${table_name} where ID = ${req.body.ID})`, function (err, data) {
+        request.query(`delete from ${table_name} where ID = ${req.body.ID}`, function (err, data) {
         
             if (err) {
                 console.log(err);

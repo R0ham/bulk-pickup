@@ -239,12 +239,14 @@ $(document).ready(function() {
 
     $("#delete").click(function() {
         let request = {
-            ID: $("#id").val()
+            ID: parseInt($("#id").val())
         }
-
+        // console.log(request);
         $.post("/delete", request, function(data, status) {
             // console.log("create request fired");
         });
+        // location.reload();
+
     });
 
 
@@ -512,10 +514,10 @@ function view() {
         output_to_html(data);
     });
 
-    // test code
-    $.getJSON("testdata_large.json", function(data) {
-        output_to_html(data);
-    });
+    // // test code
+    // $.getJSON("testdata_large.json", function(data) {
+    //     output_to_html(data);
+    // });
 }
 
 function zoneChange() {
