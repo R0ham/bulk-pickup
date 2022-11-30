@@ -69,6 +69,46 @@ app.post("/create", (req, res) => {
     
 });
 
+// app.post("/edit", (req, res) => {
+//     // console.log(req.body.LNAME);
+
+//     sql.connect(config, function (err) {
+//         var request = new sql.Request();
+//         request.query(`insert into ${table_name} (MAT, DEPARTMENT, DRIVER, DATESCHED, DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, PROPOWNER, ADDINFO, [EXPECTEDITEMS], ORIGIN) values('${req.body.MAT}', '${req.body.DEPARTMENT}', '${req.body.DRIVER}', '${req.body.DATESCHED}', '${req.body.DATEPICK}', '${req.body.ZON}', '${req.body.LOCA}', '${req.body.SIDEST}', '${req.body.STREET}', '${req.body.HOUSENUM}', '${req.body.LNAME}', '${req.body.DATECALL}', '${req.body.PHONE}', '${req.body.PROPOWNER}', '${req.body.ADDINFO}', '${req.body.EXPECTEDITEMS}', '${req.body.ORIGIN}')`, function (err, data) {
+        
+//             if (err) {
+//                 console.log(err);
+//             } else {
+//                 sql.close;
+//             }
+
+//         });
+
+
+//     });
+    
+// });
+
+app.post("/delete", (req, res) => {
+    // console.log(req.body.LNAME);
+
+    sql.connect(config, function (err) {
+        var request = new sql.Request();
+        request.query(`delete from ${table_name} where ID = ${req.body.ID})`, function (err, data) {
+        
+            if (err) {
+                console.log(err);
+            } else {
+                sql.close;
+            }
+
+        });
+
+
+    });
+    
+});
+
 app.post("/view", (req, res) => {
 
     // connect to your database

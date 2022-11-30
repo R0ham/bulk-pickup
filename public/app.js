@@ -202,6 +202,7 @@ $(document).ready(function() {
         item_desc = stringifyItems();
         let request = {
             MAT: localStorage.getItem("mode"),
+            ID: $("#id").val(), //for edit
             DATECALL: $("#date_call").val(),
             DATESCHED: $("#date_scheduled").val(),
             DATEPICK: $("#date_picked").val(),
@@ -235,6 +236,17 @@ $(document).ready(function() {
         view();
         $("#item_list > li").remove();
     });
+
+    $("#delete").click(function() {
+        let request = {
+            ID: $("#id").val()
+        }
+
+        $.post("/delete", request, function(data, status) {
+            // console.log("create request fired");
+        });
+    });
+
 
     let past_query = "";
     $("#search").keyup(function() {
@@ -383,6 +395,8 @@ function output_to_html(data) {
         var row_data = row.getData();
         console.log(row_data);
 
+        $("#id").val(row_data.ID);
+
         $("#date_call").val(row_data.DATECALL);
         $("#date_scheduled").val(row_data.DATESCHED);
         $("#date_picked").val(row_data.DATEPICK);
@@ -408,8 +422,8 @@ function output_to_html(data) {
         $("#create_edit").attr("type", "submit");
         $("#delete").show();
 
-        // $("body").css("background-color", "#ddd");
-        $("body").css("background-color", "var(--active-bg-color)");
+        $("body").css("background-color", "#000");
+        // $("body").css("background-color", "var(--active-bg-color)");
         $(".navbar").hide();
         $(".view").hide();
         $("body").append(row.getElement());
