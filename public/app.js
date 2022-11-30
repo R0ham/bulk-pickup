@@ -269,21 +269,21 @@ $(document).ready(function() {
         if(valid_input == true){
             item_desc = stringifyItems();
             let request = {
-                MAT: localStorage.getItem("mode"),
+                MAT: localStorage.getItem("mode").toLowerCase(),
                 DATECALL: $("#date_call").val(),
                 DATESCHED: $("#date_scheduled").val(),
                 DATEPICK: $("#date_picked").val(),
                 ZON: $("#zone").val() + "-" + $("#zone_num").val(),
-                LNAME: $("#lname").val(),
+                LNAME: $("#lname").val().toLowerCase(),
                 PHONE: $("#phone").val(),
-                LOCA: $("#front_rear").val(),
+                LOCA: $("#front_rear").val().toLowerCase(),
                 HOUSENUM: $("#house").val(),
-                STREET: $("#street").val(),
-                SIDEST: $("#side_street").val(),
-                DRIVER: $("#driver").val(),
-                DEPARTMENT: $("#department").val(),
+                STREET: $("#street").val().toLowerCase(),
+                SIDEST: $("#side_street").val().toLowerCase(),
+                DRIVER: $("#driver").val().toLowerCase(),
+                DEPARTMENT: $("#department").val().toLowerCase(),
                 DESC: item_desc,
-                PROPOWNER: $("#property_owner").val(),
+                PROPOWNER: $("#property_owner").val().toLowerCase(),
                 ADDINFO: $("#additional_details").val()
             }
 
@@ -292,6 +292,7 @@ $(document).ready(function() {
                     alert("Request not created.");
                 }
                 console.log("create request fired");
+
             });
         }
     });
