@@ -243,9 +243,9 @@ $(document).ready(function() {
             $.post("/search", request, function(data, status) {
                 console.log(data);
     
-                // console.log(data);
-                var rows = table.searchRows("ID", "=", data[i].ref);
-                console.log(rows);
+                //     // console.log(data);
+                //     var rows = table.searchRows("ID", "=", data[i].ref);
+                //     console.log(rows);
 
                 // $(".output > tr").hide();
                 // if (data[0]) {
