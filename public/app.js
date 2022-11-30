@@ -336,8 +336,8 @@ function output_to_html(data) {
             sub_section.style.boxSizing = "border-box";
             sub_section.style.padding = "10px 0 10px 0";
             // sub_section.style.margin = "0";
-            sub_section.style.borderTop = "1px solid #333";
-            sub_section.style.borderBotom = "1px solid #333";
+            sub_section.style.borderTop = "1px solid #999";
+            // sub_section.style.borderBotom = "1px solid #333";
 
             sub_section.innerHTML = 
                 "<table class='table table-borderless'>" +
