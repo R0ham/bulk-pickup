@@ -135,11 +135,11 @@ body {
     margin: 0 auto 10px;
 }
 
-.nav_buttons li .icon .fa {
+.nav_buttons li .icon .fa-regular {
     width: 100%; 
     height: 100%; 
     line-height: 40px;
-    font-size: 30px;
+    font-size: 25px;
 /*    transition: 0.5s; */
 }
 
