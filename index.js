@@ -121,14 +121,52 @@ app.post("/view", (req, res) => {
 });
 
 app.post("/search", (req, res) => {
-    res.json(index.search(req.body.query, {
+
+    var search_matches = index.search(req.body.query, {
         // fields: {
         //     title: {boost: 2, bool: "AND"},
         //     body: {boost: 1}
         // },
         expand: true
+    });
 
-    }));
+    if (search_matches[1]) {
+        console.log(search_matches);
+
+        // // connect to your database
+        // sql.connect(config, function (err) {
+        
+        //     if (err) console.log(err);
+
+        //     // create Request object
+        //     var request = new sql.Request();
+
+        //     // query to the database and get the records
+        //     request.query(`select * from ${table_name} as t, OPENJSON(${search_matches}) as m where MAT = '${req.body.MAT}' and t.ID = m.ref`, function (err, data) {
+                
+        //         if (err) {
+        //             console.log(err);
+        //         } else {
+        //             res.json(data.recordsets[0]);
+        //             sql.close();
+        //         }
+        //     });
+
+        // });
+    }
+
+
+
+
+
+    // res.json(index.search(req.body.query, {
+    //     // fields: {
+    //     //     title: {boost: 2, bool: "AND"},
+    //     //     body: {boost: 1}
+    //     // },
+    //     expand: true
+
+    // }));
     // console.log(index.search("Ramsey", {}));
     
 });

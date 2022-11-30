@@ -232,20 +232,26 @@ $(document).ready(function() {
             let request = {
                 query: query
             }
-            console.log(request);
+            // console.log(request);
             past_query = query;
     
             $.post("/search", request, function(data, status) {
-                // console.log("SEARCH request fired");
+                console.log(data);
     
-                $(".output > tr").hide();
-                if (data[0]) {
-                    for (let i = 0; i < data.length; i++) {
-                        console.log(data[i]);
-                        // $("." + data[i].ref).css("background-color", "red");
-                        $("." + data[i].ref).show();
-                    }
-                }
+                // if (data[0]) {
+                //     // console.log(data);
+                //     var rows = table.searchRows("ID", "=", data[i].ref);
+                //     console.log(rows);
+                // }
+
+                // $(".output > tr").hide();
+                // if (data[0]) {
+                //     for (let i = 0; i < data.length; i++) {
+                //         console.log(data[i]);
+                //         // $("." + data[i].ref).css("background-color", "red");
+                //         $("." + data[i].ref).show();
+                //     }
+                // }
     
             });
         } else if (query == "") {
