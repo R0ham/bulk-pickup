@@ -295,14 +295,30 @@ function del_item(num){
 function output_to_html(data) {
 
     var table = new Tabulator(".view", {
-        height: 205, // set height of table (in CSS or here), this enables the Virtual DOM and improves render speed dramatically (can be any valid css height value)
-        data: data, //assign data to table
-        layout: "fitColumns", //fit columns to width of table (optional)
-        columns: [ //Define Table Columns
-            {title:"Name", field:"name", width:150},
-            {title:"Age", field:"age", hozAlign:"left", formatter:"progress"},
-            {title:"Favourite Color", field:"col"},
-            {title:"Date Of Birth", field:"dob", sorter:"date", hozAlign:"center"},
+        // height: 1000, // set height of table (in CSS or here), this enables the Virtual DOM and improves render speed dramatically (can be any valid css height value)
+        data: data,
+        layout: "fitColumns",
+        // autoColumns: true,
+        // progressiveLoad: "load", //enable progressive loading
+        // progressiveLoadDelay: 200,
+        pagination: true,
+        paginationSize: 25,
+        paginationSizeSelector: [10, 25, 50, 100],
+        paginationCounter: "rows",
+
+        // rowFormatter:function(row){
+        //     row.getElement().classList.add();
+        // },
+
+        columns: [
+            {title:"Date Received", field:"DATECALL", width:150},
+            {title:"Last Name", field:"LNAME"},
+            {title:"Phone Number", field:"PHONE"},
+            {title:"House #", field:"HOUSENUM", width:100},
+            {title:"Street", field:"STREET"},
+            // {title:"Age", field:"age", hozAlign:"left", formatter:"progress"},
+            // {title:"Favourite Color", field:"col"},
+            // {title:"Date Of Birth", field:"dob", sorter:"date", hozAlign:"center"},
         ],
     });
 
@@ -312,64 +328,64 @@ function output_to_html(data) {
 
 
 
-    $(".output > tr").remove();
-    for (let i = 0; i < data.length; i++) {
-        // console.log(data[i]);
+    // $(".output > tr").remove();
+    // for (let i = 0; i < data.length; i++) {
+    //     // console.log(data[i]);
 
 
-        if (data[i].ZON == null) {
-            data[i].ZON = "";
-        } if (data[i].DATESCHED == null) {
-            data[i].DATESCHED = "";
-        } if (data[i].DATEPICK == null) {
-            data[i].DATEPICK = "";
-        } if (data[i].LNAME == null) {
-            data[i].LNAME = "";
-        } if (data[i].PHONE == null) {
-            data[i].PHONE = "";
-        } if (data[i].LOCA == null) {
-            data[i].LOCA = "";
-        } if (data[i].HOUSENUM == null) {
-            data[i].HOUSENUM = "";
-        } if (data[i].STREET == null) {
-            data[i].STREET = "";
-        } if (data[i].SIDEST == null) {
-            data[i].SIDEST = "";
-        } if (data[i].DRIVER == null) {
-            data[i].DRIVER = "";
-        } if (data[i].EXPECTEDITEMS == null) {
-            data[i].EXPECTEDITEMS = "";
-        } if (data[i].PROPOWNER == null) {
-            data[i].PROPOWNER = "";
-        } if (data[i].DEPARTMENT == null) {
-            data[i].DEPARTMENT = "";
-        } if (data[i].ADDINFO == null) {
-            data[i].ADDINFO = "";
-        }
+    //     if (data[i].ZON == null) {
+    //         data[i].ZON = "";
+    //     } if (data[i].DATESCHED == null) {
+    //         data[i].DATESCHED = "";
+    //     } if (data[i].DATEPICK == null) {
+    //         data[i].DATEPICK = "";
+    //     } if (data[i].LNAME == null) {
+    //         data[i].LNAME = "";
+    //     } if (data[i].PHONE == null) {
+    //         data[i].PHONE = "";
+    //     } if (data[i].LOCA == null) {
+    //         data[i].LOCA = "";
+    //     } if (data[i].HOUSENUM == null) {
+    //         data[i].HOUSENUM = "";
+    //     } if (data[i].STREET == null) {
+    //         data[i].STREET = "";
+    //     } if (data[i].SIDEST == null) {
+    //         data[i].SIDEST = "";
+    //     } if (data[i].DRIVER == null) {
+    //         data[i].DRIVER = "";
+    //     } if (data[i].EXPECTEDITEMS == null) {
+    //         data[i].EXPECTEDITEMS = "";
+    //     } if (data[i].PROPOWNER == null) {
+    //         data[i].PROPOWNER = "";
+    //     } if (data[i].DEPARTMENT == null) {
+    //         data[i].DEPARTMENT = "";
+    //     } if (data[i].ADDINFO == null) {
+    //         data[i].ADDINFO = "";
+    //     }
 
-        let output_string =
-            "<tr class='" + data[i].ID + "'>" +
-                "<td>" + data[i].DATESCHED + "</td>" +
-                "<td>" + data[i].DATEPICK + "</td>" +
-                "<td>" + data[i].DEPARTMENT + "</td>" +
-                "<td>" + data[i].ZON + "</td>" +
-                "<td>" + data[i].LNAME + "</td>" +
-                "<td>" + data[i].PHONE + "</td>" +
-                "<td>" + data[i].LOCA + "</td>" +
-                "<td>" + data[i].HOUSENUM + "</td>" +
-                "<td>" + data[i].STREET + "</td>" +
-                "<td>" + data[i].SIDEST + "</td>" +
-                "<td>" + data[i].DRIVER + "</td>" +
-                "<td>" + data[i].EXPECTEDITEMS + "</td>" +
-                "<td>" + data[i].PROPOWNER + "</td>" +
-                "<td>" + data[i].ADDINFO + "</td>" +
-            "</tr>"
-        ;
+    //     let output_string =
+    //         "<tr class='" + data[i].ID + "'>" +
+    //             "<td>" + data[i].DATESCHED + "</td>" +
+    //             "<td>" + data[i].DATEPICK + "</td>" +
+    //             "<td>" + data[i].DEPARTMENT + "</td>" +
+    //             "<td>" + data[i].ZON + "</td>" +
+    //             "<td>" + data[i].LNAME + "</td>" +
+    //             "<td>" + data[i].PHONE + "</td>" +
+    //             "<td>" + data[i].LOCA + "</td>" +
+    //             "<td>" + data[i].HOUSENUM + "</td>" +
+    //             "<td>" + data[i].STREET + "</td>" +
+    //             "<td>" + data[i].SIDEST + "</td>" +
+    //             "<td>" + data[i].DRIVER + "</td>" +
+    //             "<td>" + data[i].EXPECTEDITEMS + "</td>" +
+    //             "<td>" + data[i].PROPOWNER + "</td>" +
+    //             "<td>" + data[i].ADDINFO + "</td>" +
+    //         "</tr>"
+    //     ;
 
-        $(".output").append(output_string);
+    //     $(".output").append(output_string);
 
-        if (i == 100) break;
-    }
+    //     if (i == 100) break;
+    // }
 }
 
 
@@ -383,10 +399,10 @@ function view() {
         output_to_html(data);
     });
 
-    // test code
-    $.getJSON("testdata.json", function(data) {
-        output_to_html(data);
-    });
+    // // test code
+    // $.getJSON("testdata_large.json", function(data) {
+    //     output_to_html(data);
+    // });
 }
 
 function zoneChange() {
