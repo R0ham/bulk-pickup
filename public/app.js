@@ -1,6 +1,11 @@
 //- CLIENT-SIDE JAVASCRIPT -//
 
 $(document).ready(function() {
+
+    var table;
+
+
+
     // Navbar Toggle //
 
     function activate_trash() {
@@ -238,11 +243,9 @@ $(document).ready(function() {
             $.post("/search", request, function(data, status) {
                 console.log(data);
     
-                // if (data[0]) {
-                //     // console.log(data);
-                //     var rows = table.searchRows("ID", "=", data[i].ref);
-                //     console.log(rows);
-                // }
+                // console.log(data);
+                var rows = table.searchRows("ID", "=", data[i].ref);
+                console.log(rows);
 
                 // $(".output > tr").hide();
                 // if (data[0]) {
@@ -299,7 +302,7 @@ function del_item(num){
 // Request Function Definitions
 function output_to_html(data) {
 
-    var table = new Tabulator(".view", {
+    table = new Tabulator(".view", {
         // height: 1000, // set height of table (in CSS or here), this enables the Virtual DOM and improves render speed dramatically (can be any valid css height value)
         data: data,
         layout: "fitColumns",
@@ -310,6 +313,8 @@ function output_to_html(data) {
         paginationSize: 25,
         paginationSizeSelector: [10, 25, 50, 100],
         paginationCounter: "rows",
+        // groupBy:"ZON",
+        // groupBy: ["DATEPICK", "ZON"],
 
         // rowFormatter:function(row){
         //     row.getElement().classList.add();
@@ -317,8 +322,11 @@ function output_to_html(data) {
 
         columns: [
             {title:"Date Received", field:"DATECALL", width:150},
+            {title:"Date Scheduled", field:"DATESCHED", width:150},
+            {title:"Date Picked", field:"DATEPICK", width:150},
             {title:"Last Name", field:"LNAME"},
             {title:"Phone Number", field:"PHONE"},
+            // {title:"Zone", field:"HOUSENUM", width:100},
             {title:"House #", field:"HOUSENUM", width:100},
             {title:"Street", field:"STREET"},
             // {title:"Age", field:"age", hozAlign:"left", formatter:"progress"},
@@ -404,10 +412,10 @@ function view() {
         output_to_html(data);
     });
 
-    // // test code
-    // $.getJSON("testdata_large.json", function(data) {
-    //     output_to_html(data);
-    // });
+    // test code
+    $.getJSON("testdata_large.json", function(data) {
+        output_to_html(data);
+    });
 }
 
 function zoneChange() {
