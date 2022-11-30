@@ -70,6 +70,7 @@ $(document).ready(function() {
         $(".export").hide();
         $(".nav_buttons li").css("background-color", "#fff");
         $(".nav_buttons li").css("color", "var(--text-color)");
+        $("#delete").hide();
     }
 
     function activate_create() {
@@ -191,7 +192,7 @@ $(document).ready(function() {
         return items;
     }
     
-    $("#create").click(function() {
+    $("#create_edit").click(function() {
         item_desc = stringifyItems();
         let request = {
             MAT: localStorage.getItem("mode"),
@@ -213,9 +214,17 @@ $(document).ready(function() {
             ORIGIN: $("#request").val()
         }
 
-        $.post("/create", request, function(data, status) {
-            console.log("create request fired");
-        });
+        if ($("#create_edit").val() == "create") {
+            $.post("/create", request, function(data, status) {
+                // console.log("create request fired");
+            });
+        } else if ($("#create_edit").val() == "edit") {
+            $.post("/edit", request, function(data, status) {
+                // console.log("create request fired");
+            });
+        }
+
+
 
         view();
         $("#item_list > li").remove();
@@ -388,7 +397,11 @@ function output_to_html(data) {
         $("#additional_details").val(row_data.ADDINFO);
         $("#request").val(row_data.ORIGIN);
 
+        $("#create_edit").val("edit");
+        // $("#create_edit").attr("type", "submit");
+        $("#delete").show();
 
+        // $("body").css("background-color", "#ddd");
         $("body").css("background-color", "var(--active-bg-color)");
         $(".navbar").hide();
         $(".view").hide();
