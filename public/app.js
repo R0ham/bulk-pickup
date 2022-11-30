@@ -392,6 +392,7 @@ function output_to_html(data) {
         //row - row component
         // console.log(row.getData());
         var row_data = row.getData();
+        console.log(row_data);
 
         $("#date_call").val(row_data.DATECALL);
         $("#date_scheduled").val(row_data.DATESCHED);
@@ -415,7 +416,18 @@ function output_to_html(data) {
 
 
         $("body").css("background-color", "var(--active-bg-color)");
+        $(".navbar").hide();
+        $(".view").hide();
+        $("body").append(row.getElement());
 
+        // $("body").css("background-color", "var(--active-bg-color)");
+        // $(".tabulator-row").remove();
+        // $(".tabulator-footer").hide();
+        // $(".tabulator-table").append(row.getElement());
+
+
+        // row.getElement().style.backgroundColor = "var(--active-bg-color)";
+        // console.log(row.getElement());
 
     });
 
