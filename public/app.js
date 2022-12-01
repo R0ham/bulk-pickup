@@ -131,8 +131,8 @@ $(document).ready(function() {
         activate_create();
     }
 
-
     // Add items
+    /*
     var item_num = 0;
     $("#add_item").click(function() {
         if ($("#item_desc").val() != "") {
@@ -159,7 +159,7 @@ $(document).ready(function() {
             $("#add_item").click();
         }
     });
-
+    */
     
 
     $(".close_item").click(function() {
@@ -178,7 +178,21 @@ $(document).ready(function() {
 
     //function to convert item list to string for table
     function stringifyItems(){
+        
+        
         item_list = document.getElementsByClassName("item");
+        mattress_expact = [$("#mattress_expect").val(), $("#mattress_actual").val()]
+        tire_expact = [$("#tire_expect").val(), $("#tire_actual").val()]
+        tirerim_expact = [$("#rim_expect").val(), $("#rim_actual").val()]
+        smallfurn_expact = [$("#smallfurn_expect").val(), $("#smallfurn_actual").val()]
+        largefurn_expact = [$("#largefurn_expect").val(), $("#largefurn_actual").val()]
+        items = [{'Mattress': mattress_expact,
+                 'Tire no rim': tire_expact,
+                 'Tire with rim': tirerim_expact,
+                 'Small furniture': smallfurn_expact,
+                 'Large furniture': largefurn_expact}]
+        console.log(items)
+        /*
         let items = "";
         if(item_list.length > 0){
             items += item_list[0].value + " " + item_list[1].value;
@@ -191,7 +205,7 @@ $(document).ready(function() {
         // if(items == ""){
         //     items = "None";
         // }
-
+*/
         return items;
     }
     
@@ -202,6 +216,7 @@ $(document).ready(function() {
 
     $("#create_edit").click(function() {
         item_desc = stringifyItems();
+        console.log(item_desc)
         let request = {
             MAT: localStorage.getItem("mode"),
             ID: parseInt($("#id").val()), //for edit
@@ -217,7 +232,7 @@ $(document).ready(function() {
             SIDEST: $("#side_street").val(),
             DRIVER: $("#driver").val(),
             DEPARTMENT: $("#department").val(),
-            EXPECTEDITEMS: item_desc,
+            EXPECTEDITEMS: [item_desc],
             PROPOWNER: $("#property_owner").val(),
             ADDINFO: $("#additional_details").val(),
             ORIGIN: $("#request").val()
