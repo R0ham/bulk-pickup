@@ -203,7 +203,7 @@ $(document).ready(function() {
             valid_input = false;
         }
 
-        var date_sched = $('#date_scheduled').val().split('-');
+        /*var date_sched = $('#date_scheduled').val().split('-');
         if($('#date_scheduled').val() == ''){
             alert("Please fill in 'Date Scheduled'");
             valid_input = false;
@@ -212,7 +212,7 @@ $(document).ready(function() {
             alert("Invalid 'Date Scheduled'");
             valid_input = false;
         }
-        var date_pick = $('#date_picked').val().split('-');
+        var date_pick = $('#date_picked').val().split('-');*/
         //name
         let name = $('#lname').val();
         if(name == ''){
