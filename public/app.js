@@ -139,9 +139,11 @@ $(document).ready(function() {
             let output_string =
                 "<li id='item" + item_num + "'>" +
                     "<div class='input-group'>" +
-                        "<button class='btn close_item' type='button'><span class='fa fa-times' id='" + item_num + "' onclick='del_item(" + item_num + ")'></span></button>" +
+                        "<button class='btn close_item' type='button'><span class='input-group-text'>Mattress/Box Spring</span></button>" +
                         "<input type='text' class='form-control item' value='" + $("#item_desc").val() + "'>" +
-                        "<input type='number' class='form-control item' min='1' value='1'>" +
+                        "<input type='number' class='form-control item' min='1' value='1' id='id_expected'>" +
+                        "<label for='id_expected' class='form-label'>Actual</label>" +
+                        "<input type='number' class='form-control item' min='1' value='Expected' id='id_actual'>" +
                     "</div>" +
                 "</li>"
             ;
