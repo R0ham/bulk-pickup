@@ -50,11 +50,12 @@ app.get("/", (req, res) => {
 });
 
 app.post("/create", (req, res) => {
-    console.log(req.body.EXPECTEDITEMS);
+    //console.log(req.body.EXPECTEDITEMS);
+    console.log(req.body)
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
-        console.log(req.body)
+        //console.log(req.body)
         request.query(`insert into ${table_name} (MAT, DEPARTMENT, DRIVER, DATESCHED, DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, PROPOWNER, ADDINFO, EXPECTEDITEMS, ORIGIN) values('${req.body.MAT}', '${req.body.DEPARTMENT}', '${req.body.DRIVER}', '${req.body.DATESCHED}', '${req.body.DATEPICK}', '${req.body.ZON}', '${req.body.LOCA}', '${req.body.SIDEST}', '${req.body.STREET}', '${req.body.HOUSENUM}', '${req.body.LNAME}', '${req.body.DATECALL}', '${req.body.PHONE}', '${req.body.PROPOWNER}', '${req.body.ADDINFO}', '${req.body.EXPECTEDITEMS}', '${req.body.ORIGIN}')`, function (err, data) {
         
             if (err) {

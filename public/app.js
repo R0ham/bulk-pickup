@@ -186,11 +186,11 @@ $(document).ready(function() {
         tirerim_expact = [$("#rim_expect").val(), $("#rim_actual").val()]
         smallfurn_expact = [$("#smallfurn_expect").val(), $("#smallfurn_actual").val()]
         largefurn_expact = [$("#largefurn_expect").val(), $("#largefurn_actual").val()]
-        items = [{'Mattress': mattress_expact,
-                 'Tire no rim': tire_expact,
-                 'Tire with rim': tirerim_expact,
-                 'Small furniture': smallfurn_expact,
-                 'Large furniture': largefurn_expact}]
+        items = "Mattress:" + mattress_expact +
+                 "Tire no rim" + tire_expact +
+                 "Tire with rim" + tirerim_expact +
+                 "Small furniture:" + smallfurn_expact +
+                 "Large furniture" + largefurn_expact
         console.log(items)
         /*
         let items = "";
@@ -232,7 +232,7 @@ $(document).ready(function() {
             SIDEST: $("#side_street").val(),
             DRIVER: $("#driver").val(),
             DEPARTMENT: $("#department").val(),
-            EXPECTEDITEMS: [item_desc],
+            EXPECTEDITEMS: item_desc,
             PROPOWNER: $("#property_owner").val(),
             ADDINFO: $("#additional_details").val(),
             ORIGIN: $("#request").val()
