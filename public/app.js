@@ -179,20 +179,32 @@ $(document).ready(function() {
     //function to convert item list to string for table
     function stringifyItems(){
         
-        
         item_list = document.getElementsByClassName("item");
+
         mattress_expact = [$("#mattress_expect").val(), $("#mattress_actual").val()]
         tire_expact = [$("#tire_expect").val(), $("#tire_actual").val()]
         tirerim_expact = [$("#rim_expect").val(), $("#rim_actual").val()]
         smallfurn_expact = [$("#smallfurn_expect").val(), $("#smallfurn_actual").val()]
         largefurn_expact = [$("#largefurn_expect").val(), $("#largefurn_actual").val()]
         haul_expact = [$("#haul_expect").val(), $("#haul_actual").val()]
-        items = "Mattress: Expected(" + mattress_expact[0] + ") Actual(" + mattress_expact[1] + ")\n" +
-                 "Tire no rim: Expected(" + tire_expact[0] + ") Actual(" + tire_expact[1] + ")\n" +
-                 "Tire with rim: Expected(" + tirerim_expact[0] + ") Actual(" + tirerim_expact[1] + ")\n" +
-                 "Small furniture: Expected(" + smallfurn_expact[0] + ") Actual(" + smallfurn_expact[1] + ")\n" +
-                 "Large furniture: Expected(" + largefurn_expact[0] + ") Actual(" + largefurn_expact[1] + ")\n" +
-                 "Hauls: Expected(" + haul_expact[0] + ") Actual(" + haul_expact[1] + ")"
+        
+        if ($("#property_owner").val() == "owner") {
+            items = "Hauls: Expected(" + haul_expact[0] + ") Actual(" + haul_expact[1] + ")"
+        } else if ($("#property_owner").val() == "tenant") {
+            items = "Mattress: Expected(" + mattress_expact[0] + ") Actual(" + mattress_expact[1] + ")\n" +
+            "Tire no rim: Expected(" + tire_expact[0] + ") Actual(" + tire_expact[1] + ")\n" +
+            "Tire with rim: Expected(" + tirerim_expact[0] + ") Actual(" + tirerim_expact[1] + ")\n" +
+            "Small furniture: Expected(" + smallfurn_expact[0] + ") Actual(" + smallfurn_expact[1] + ")\n" +
+            "Large furniture: Expected(" + largefurn_expact[0] + ") Actual(" + largefurn_expact[1] + ")\n"
+        } else if ($("#property_owner").val() == "") {
+            items = "Mattress: Expected(" + mattress_expact[0] + ") Actual(" + mattress_expact[1] + ")\n" +
+            "Tire no rim: Expected(" + tire_expact[0] + ") Actual(" + tire_expact[1] + ")\n" +
+            "Tire with rim: Expected(" + tirerim_expact[0] + ") Actual(" + tirerim_expact[1] + ")\n" +
+            "Small furniture: Expected(" + smallfurn_expact[0] + ") Actual(" + smallfurn_expact[1] + ")\n" +
+            "Large furniture: Expected(" + largefurn_expact[0] + ") Actual(" + largefurn_expact[1] + ")\n" +
+            "Hauls: Expected(" + haul_expact[0] + ") Actual(" + haul_expact[1] + ")"
+        }
+        
         /*
         let items = "";
         if(item_list.length > 0){
@@ -258,6 +270,9 @@ $(document).ready(function() {
             ADDINFO: $("#additional_details").val(),
             ORIGIN: $("#request").val()
         }
+
+        $(".tenant_items").show()
+        $(".owner_hauls").show()
 
         if ($("#create_edit").val() == "create") {
             $.post("/create", request, function(data, status) {
