@@ -14,7 +14,7 @@ app.use(express.static("public"));
 
 app.use(bodyParser.urlencoded({ extended: false }));
 
-const table_name = "dbo.blank_test";
+const table_name = "dbo.test";
 
 var config = {
     user: "hussar",
@@ -41,6 +41,8 @@ var index = elasticlunr(function() {
     this.addField("DEPARTMENT");
     this.addField("DATESCHED");
     this.addField("DATEPICK");
+    
+
 });
 
 app.get("/", (req, res) => {
@@ -68,7 +70,71 @@ app.post("/create", (req, res) => {
         request.input('PROPOWNER', sql.VarChar, req.body.PROPOWNER);
         request.input('ADDINFO', sql.VarChar, req.body.ADDINFO);
         request.input('EXPECTEDITEMS', sql.VarChar, req.body.DESC);
-        request.query(`insert into ${table_name} (MAT, DEPARTMENT, DRIVER, DATESCHED, DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, PROPOWNER, ADDINFO, EXPECTEDITEMS) values(@MAT, @DEPARTMENT, @DRIVER, @DATESCHED, @DATEPICK, @ZON, @LOCA, @SIDEST, @STREET, @HOUSENUM, @LNAME, @DATECALL, @PHONE, @PROPOWNER, @ADDINFO, @EXPECTEDITEMS)`, (err, result) => {
+        request.input('ORIGIN', sql.VarChar, req.body.ORIGIN);
+        request.query(`insert into ${table_name} (MAT, DEPARTMENT, DRIVER, DATESCHED, DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, PROPOWNER, ADDINFO, EXPECTEDITEMS) values(@MAT, @DEPARTMENT, @DRIVER, @DATESCHED, @DATEPICK, @ZON, @LOCA, @SIDEST, @STREET, @HOUSENUM, @LNAME, @DATECALL, @PHONE, @PROPOWNER, @ADDINFO, @EXPECTEDITEMS, @ORIGIN)`, (err, result) => {
+        
+            if (err) {
+                console.log(err);
+            } else {
+                sql.close;
+            }
+
+        });
+
+
+    });
+    
+});
+
+app.post("/edit", (req, res) => {
+    // console.log(req.body.LNAME);
+
+    sql.connect(config, function (err) {
+        var request = new sql.Request();
+        request.query(`update ${table_name} set
+                        MAT = '${req.body.MAT}',
+                        DEPARTMENT = '${req.body.DEPARTMENT}',
+                        DRIVER = '${req.body.DRIVER}',
+                        DATESCHED = '${req.body.DATESCHED}',
+                        DATEPICK = '${req.body.DATEPICK}',
+                        ZON = '${req.body.ZON}',
+                        LOCA = '${req.body.LOCA}',
+                        SIDEST = '${req.body.SIDEST}',
+                        STREET = '${req.body.STREET}',
+                        HOUSENUM = '${req.body.HOUSENUM}',
+                        LNAME = '${req.body.LNAME}',
+                        DATECALL = '${req.body.DATECALL}',
+                        PHONE = '${req.body.PHONE}',
+                        PROPOWNER = '${req.body.PROPOWNER}',
+                        ORIGIN = '${req.body.ORIGIN}',
+                        
+                        ADDINFO = '${req.body.ADDINFO}'
+
+                        where ID = ${req.body.ID}
+                        `, function (err, data) {
+        
+                        // EXPECTEDITEMS = '${req.body.EXPECTEDITEMS}',
+                        // ACTUALITEMS = '${req.body.ACTUALITEMS}',
+
+            if (err) {
+                console.log(err);
+            } else {
+                sql.close;
+            }
+
+        });
+
+
+    });
+    
+});
+
+app.post("/delete", (req, res) => {
+    // console.log(req.body.LNAME);
+
+    sql.connect(config, function (err) {
+        var request = new sql.Request();
+        request.query(`delete from ${table_name} where ID = ${req.body.ID}`, function (err, data) {
         
             if (err) {
                 res.json({"error" : "Invalid Create"});
@@ -136,14 +202,52 @@ app.post("/view", (req, res) => {
 });
 
 app.post("/search", (req, res) => {
-    res.json(index.search(req.body.query, {
+
+    var search_matches = index.search(req.body.query, {
         // fields: {
         //     title: {boost: 2, bool: "AND"},
         //     body: {boost: 1}
         // },
         expand: true
+    });
 
-    }));
+    if (search_matches[1]) {
+        console.log(search_matches);
+
+        // // connect to your database
+        // sql.connect(config, function (err) {
+        
+        //     if (err) console.log(err);
+
+        //     // create Request object
+        //     var request = new sql.Request();
+
+        //     // query to the database and get the records
+        //     request.query(`select * from ${table_name} as t, OPENJSON(${search_matches}) as m where MAT = '${req.body.MAT}' and t.ID = m.ref`, function (err, data) {
+                
+        //         if (err) {
+        //             console.log(err);
+        //         } else {
+        //             res.json(data.recordsets[0]);
+        //             sql.close();
+        //         }
+        //     });
+
+        // });
+    }
+
+
+
+
+
+    // res.json(index.search(req.body.query, {
+    //     // fields: {
+    //     //     title: {boost: 2, bool: "AND"},
+    //     //     body: {boost: 1}
+    //     // },
+    //     expand: true
+
+    // }));
     // console.log(index.search("Ramsey", {}));
     
 });
