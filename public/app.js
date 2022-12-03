@@ -186,11 +186,11 @@ $(document).ready(function() {
         tirerim_expact = [$("#rim_expect").val(), $("#rim_actual").val()]
         smallfurn_expact = [$("#smallfurn_expect").val(), $("#smallfurn_actual").val()]
         largefurn_expact = [$("#largefurn_expect").val(), $("#largefurn_actual").val()]
-        items = "Mattress:" + mattress_expact +
-                 "Tire no rim" + tire_expact +
-                 "Tire with rim" + tirerim_expact +
-                 "Small furniture:" + smallfurn_expact +
-                 "Large furniture" + largefurn_expact
+        items = "Mattress: Expected(" + mattress_expact[0] + ") Actual(" + mattress_expact[1] + ")" +
+                 "Tire no rim: Expected(" + tire_expact[0] + ") Actual(" + tire_expact[1] + ")" +
+                 "Tire with rim: Expected(" + tirerim_expact[0] + ") Actual(" + tirerim_expact[1] + ")" +
+                 "Small furniture: Expected(" + smallfurn_expact[0] + ") Actual(" + smallfurn_expact[1] + ")" +
+                 "Large furniture: Expected(" + largefurn_expact[0] + ") Actual(" + largefurn_expact[1] + ")"
         console.log(items)
         /*
         let items = "";
@@ -352,6 +352,7 @@ function output_to_html(data) {
                     {title:"Phone Number", field:"PHONE", width:200},
                     {title:"House #", field:"HOUSENUM", width:100},
                     {title:"Street", field:"STREET"},
+                    {title:"Items", field:"EXPECTEDITEMS"}
                 ],
             },
             {
