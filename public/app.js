@@ -186,10 +186,10 @@ $(document).ready(function() {
         tirerim_expact = [$("#rim_expect").val(), $("#rim_actual").val()]
         smallfurn_expact = [$("#smallfurn_expect").val(), $("#smallfurn_actual").val()]
         largefurn_expact = [$("#largefurn_expect").val(), $("#largefurn_actual").val()]
-        items = "Mattress: Expected(" + mattress_expact[0] + ") Actual(" + mattress_expact[1] + ")" +
-                 "Tire no rim: Expected(" + tire_expact[0] + ") Actual(" + tire_expact[1] + ")" +
-                 "Tire with rim: Expected(" + tirerim_expact[0] + ") Actual(" + tirerim_expact[1] + ")" +
-                 "Small furniture: Expected(" + smallfurn_expact[0] + ") Actual(" + smallfurn_expact[1] + ")" +
+        items = "Mattress: Expected(" + mattress_expact[0] + ") Actual(" + mattress_expact[1] + ")\n" +
+                 "Tire no rim: Expected(" + tire_expact[0] + ") Actual(" + tire_expact[1] + ")\n" +
+                 "Tire with rim: Expected(" + tirerim_expact[0] + ") Actual(" + tirerim_expact[1] + ")\n" +
+                 "Small furniture: Expected(" + smallfurn_expact[0] + ") Actual(" + smallfurn_expact[1] + ")\n" +
                  "Large furniture: Expected(" + largefurn_expact[0] + ") Actual(" + largefurn_expact[1] + ")"
         console.log(items)
         /*
