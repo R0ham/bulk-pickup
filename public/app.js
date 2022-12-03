@@ -186,12 +186,13 @@ $(document).ready(function() {
         tirerim_expact = [$("#rim_expect").val(), $("#rim_actual").val()]
         smallfurn_expact = [$("#smallfurn_expect").val(), $("#smallfurn_actual").val()]
         largefurn_expact = [$("#largefurn_expect").val(), $("#largefurn_actual").val()]
+        haul_expact = [$("#haul_expect").val(), $("#haul_actual").val()]
         items = "Mattress: Expected(" + mattress_expact[0] + ") Actual(" + mattress_expact[1] + ")\n" +
                  "Tire no rim: Expected(" + tire_expact[0] + ") Actual(" + tire_expact[1] + ")\n" +
                  "Tire with rim: Expected(" + tirerim_expact[0] + ") Actual(" + tirerim_expact[1] + ")\n" +
                  "Small furniture: Expected(" + smallfurn_expact[0] + ") Actual(" + smallfurn_expact[1] + ")\n" +
-                 "Large furniture: Expected(" + largefurn_expact[0] + ") Actual(" + largefurn_expact[1] + ")"
-        console.log(items)
+                 "Large furniture: Expected(" + largefurn_expact[0] + ") Actual(" + largefurn_expact[1] + ")\n" +
+                 "Hauls: Expected(" + haul_expact[0] + ") Actual(" + haul_expact[1] + ")"
         /*
         let items = "";
         if(item_list.length > 0){
@@ -209,6 +210,26 @@ $(document).ready(function() {
         return items;
     }
     
+    $("#property_owner").change(function() {
+        switch ($(this).val()) {
+            case 'owner':
+                //disable everything except hauls
+                $(".tenant_items").hide()
+                $(".owner_hauls").show()
+                break;
+            case 'tenant':
+                //disable hauls
+                $(".tenant_items").show()
+                $(".owner_hauls").hide()
+                break;
+            case '':
+                //enable all
+                $(".tenant_items").show()
+                $(".owner_hauls").show()
+                break;
+        }
+            
+    })
 
     $(".exit").click(function() {
         location.reload();
@@ -216,7 +237,7 @@ $(document).ready(function() {
 
     $("#create_edit").click(function() {
         item_desc = stringifyItems();
-        console.log(item_desc)
+        //console.log(item_desc)
         let request = {
             MAT: localStorage.getItem("mode"),
             ID: parseInt($("#id").val()), //for edit
