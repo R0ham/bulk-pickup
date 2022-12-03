@@ -352,7 +352,7 @@ function output_to_html(data) {
                     {title:"Phone Number", field:"PHONE", width:200},
                     {title:"House #", field:"HOUSENUM", width:100},
                     {title:"Street", field:"STREET"},
-                    {title:"Items", field:"EXPECTEDITEMS"}
+                    {title:"Items", field:"EXPECTEDITEMS", formatter:"textarea"}
                 ],
             },
             {
