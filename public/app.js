@@ -248,43 +248,131 @@ $(document).ready(function() {
     });
 
     $("#create_edit").click(function() {
-        item_desc = stringifyItems();
-        //console.log(item_desc)
-        let request = {
-            MAT: localStorage.getItem("mode"),
-            ID: parseInt($("#id").val()), //for edit
-            DATECALL: $("#date_call").val(),
-            DATESCHED: $("#date_scheduled").val(),
-            DATEPICK: $("#date_picked").val(),
-            ZON: $("#zone").val() + "-" + $("#zone_num").val(),
-            LNAME: $("#lname").val(),
-            PHONE: $("#phone").val(),
-            LOCA: $("#front_rear").val(),
-            HOUSENUM: $("#house").val(),
-            STREET: $("#street").val(),
-            SIDEST: $("#side_street").val(),
-            DRIVER: $("#driver").val(),
-            DEPARTMENT: $("#department").val(),
-            EXPECTEDITEMS: item_desc,
-            PROPOWNER: $("#property_owner").val(),
-            ADDINFO: $("#additional_details").val(),
-            ORIGIN: $("#request").val()
-        }
-
         $(".tenant_items").show()
         $(".owner_hauls").show()
 
-        if ($("#create_edit").val() == "create") {
-            $.post("/create", request, function(data, status) {
-                // console.log("create request fired");
-            });
+        //INPUT VALIDATION
+        valid_input = true;
+        //dates
+        var call_year = $('#date_call').val().split('-');
+        let date =  new Date().getFullYear();
+        if($('#date_call').val() == ''){
+            alert("Please fill in 'Date Received'");
+            valid_input = false;
+        }
+        else if(parseInt(call_year[0]) != date){
+            alert("Invalid 'Date Received'");
+            valid_input = false;
+        }
 
-            view();
-            $("#item_list > li").remove();
-        } else if ($("#create_edit").val() == "edit") {
-            $.post("/edit", request, function(data, status) {
-                // console.log("create request fired");
-            });
+        /*var date_sched = $('#date_scheduled').val().split('-');
+        if($('#date_scheduled').val() == ''){
+            alert("Please fill in 'Date Scheduled'");
+            valid_input = false;
+        }
+        else if(parseInt(date_sched[0]) != date){
+            alert("Invalid 'Date Scheduled'");
+            valid_input = false;
+        }
+        var date_pick = $('#date_picked').val().split('-');*/
+        //name
+        let name = $('#lname').val();
+        if(name == ''){
+            alert("Please fill in 'Name' or enter 'None'");
+            valid_input = false;
+        }
+        else{
+            
+            for(var i = 0; i < name.length; i++){
+                if( name[i].toUpperCase() == name[i].toLowerCase() && name[i].codePointAt(0) < 127 && name[i] != '-' && name[i] != "'"){
+                    alert(name[i]);
+                    valid_input = false;
+                    alert("Invalid 'Name'");
+                    i = name.length;
+                }
+            }
+        }
+        //phone
+        var phone = $('#phone').val();
+        if(phone.length != 10){
+            alert("Pleae enter a valid 'Phone Number' or enter 'None");
+            valid_input = false;
+        }
+        else if(phone != "None"){
+            for(var i = 0; i < phone.length; i++){
+                if(isNaN(phone[i])){
+                    alert("Invalid 'Phone Number' (do not include '-')");
+                    valid_input = false;
+                    i = phonel.length;
+                }
+            }
+        }
+        //address
+        var house = $('#house').val();
+        if(house.length == 0){
+            alert("Please enter a valid 'House Number'");
+            valid_input = false;
+        }
+        else{
+            for(var i = 0; i < house.length; i++){
+                if(isNaN(house[i])){
+                    alert("Invalid 'House Number' must be numberical");
+                    i = house.length;
+                    valid_input = false;
+                }
+            }
+        }
+
+        var str = $('#street').val();
+        if(str.length == 0){
+            alert("Please enter a valid 'Street Name'");
+            valid_input = false;
+        }
+
+
+        if(valid_input == true) {
+            item_desc = stringifyItems();
+            let request = {
+                MAT: localStorage.getItem("mode").toLowerCase(),
+                ID: parseInt($("#id").val()), //for edit
+                DATECALL: $("#date_call").val(),
+                DATESCHED: $("#date_scheduled").val(),
+                DATEPICK: $("#date_picked").val(),
+                ZON: $("#zone").val() + "-" + $("#zone_num").val(),
+                LNAME: $("#lname").val().toLowerCase(),
+                PHONE: $("#phone").val(),
+                LOCA: $("#front_rear").val().toLowerCase(),
+                HOUSENUM: $("#house").val(),
+                STREET: $("#street").val().toLowerCase(),
+                SIDEST: $("#side_street").val().toLowerCase(),
+                DRIVER: $("#driver").val().toLowerCase(),
+                DEPARTMENT: $("#department").val().toLowerCase(),
+                EXPECTEDITEMS: item_desc,
+                PROPOWNER: $("#property_owner").val().toLowerCase(),
+                ADDINFO: $("#additional_details").val(),
+                ORIGIN: $("#request").val()
+            }
+
+            if ($("#create_edit").val() == "create") {
+                
+                $.post("/create", request, function(data, status) {
+                    // console.log("create request fired");
+                    if(data["error"]){
+                        alert("Request not created.");
+                    }
+                });
+    
+                view();
+                $("#item_list > li").remove();
+            } else if ($("#create_edit").val() == "edit") {
+                $.post("/edit", request, function(data, status) {
+                    if(data["error"]){
+                        alert("Request not edited.");
+                    }
+                    // console.log("create request fired");
+                });
+            }
+
         }
 
     });
