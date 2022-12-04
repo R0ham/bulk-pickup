@@ -288,52 +288,50 @@ $(document).ready(function() {
         var expTable = document.getElementsByClassName('view')[0];
         var expRows = document.getElementsByClassName('tabulator-row');
         
-        /*var data = table.getData("active");
-        var rows = data.getRows();
-
-        alert(rows);
-        var row_data = rows.get(Data);
-        alert(row_data.HOUSENUM);*/
+        
 
         var table = Tabulator.findTable(".view")[0];
         var rows = table.getRows();
         for(var i = 0; i < rows.length; i++){
             var row_data = rows[i].getData();
-            var htmlPDF = "<div class = 'row-export' style = 'margin : 10%;'> <span> <h2 style='display : inline;'> Zone: </h2> </span><span><p style='display : inline;'> " + row_data.ZON + "</p></span></div>";
-            htmlPDF += "<div class = 'row-export' style = 'margin : 10%;'> <span> <h2 style='display : inline;'> Address </h2> </span><span><p style='display : inline;'> " + row_data.HOUSENUM + " " + row_data.STREET + " </p> </span></div>";
-            htmlPDF += "<div class = 'row-export' style = 'margin : 10%;'> <span> <h4 style='display : inline;'> Location: </h4> </span><span><p style='display : inline;'> " + row_data.LOCA + "</p></span></div>";
-            if(row_data.SIDEST != "" && row_data.SIDEST != null){
-                htmlPDF += "<div class = 'row-export' style = 'margin : 10%;'> <span> <h4 style='display : inline;'> Side Street: </h4> </span><span><p style='display : inline;'> " + row_data.SIDEST + "</p></span></div>";
-            }
-            
-            //"<div class = 'row-export'> <span> <h4 style='display : inline;'> Items: </h4> </span><span><p>" + row_data.EXPECTEDITEMS + </p></span></div>" + 
-            htmlPDF += "<div class = 'row-export' style = 'margin : 10%;'> <span> <h4 style='display : inline;'> Last Name </h4> <p style='display : inline;'> " + row_data.LNAME + " </p> </span></div>";
+            //var row_data = row.getData();
+            //console.log(row_data);
 
-            //let htmlPDF = document.getElementById("html2pdf");
-            let exportPDF = document.getElementById("exportPDF");
+            $("#id").val(row_data.ID);
+
+            $("#date_call").val(row_data.DATECALL);
+            $("#date_scheduled").val(row_data.DATESCHED);
+            $("#date_picked").val(row_data.DATEPICK);
+         // $("#zone").val(row_data.ZON);
+
+
+            $("#lname").val(row_data.LNAME);
+            $("#phone").val(row_data.PHONE);
+            $("#front_rear").val(row_data.LOCA);
+            $("#house").val(row_data.HOUSENUM);
+            $("#street").val(row_data.STREET);
+            $("#side_street").val(row_data.SIDEST);
+            $("#driver").val(row_data.DRIVER);
+            $("#department").val(row_data.DEPARTMENT);
+            // $("#department").val(row_data.EXPECTEDITEMS);
+            // $("#department").val(row_data.ACTUALITEMS);
+            $("#property_owner").val(row_data.PROPOWNER);
+            $("#additional_details").val(row_data.ADDINFO);
+            $("#request").val(row_data.ORIGIN);
+            
+            $(".create").show();
+            let exportPDF = document.getElementsByClassName('create')[0];
             //exportPDF.onclick = (e) => 
-            html2pdf(htmlPDF);
-            i = rows.length;
+            html2pdf(exportPDF);
+            //i = rows.length;
+            //location.reload();
         }
+        $(".create").hide();
+        //location.reload();
+        
          
        
-        
-        /*for(var i = 0; i< expRows.length; i++){
-            alert(expRows[i]);
-            html2canvas(expTable[i], {
-                onrendered: function (canvas) {
-                    var data = canvas.toDataURL();
-                    var docDefinition = {
-                        content: [{
-                            image: data,
-                            width: 500,
-                            length: 500
-                        }]
-                    };
-                    pdfMake.createPdf(docDefinition).download($("#zoneExp").val() + 'Requests.pdf');
-                }
-            });
-        }*/
+    
     });
 
 });
