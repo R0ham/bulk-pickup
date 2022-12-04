@@ -528,44 +528,6 @@ function output_to_html(data) {
             {title:"Date Picked Up", field:"DATEPICK", width:150},
         ],
 
-        // rowFormatter: function(row) {
-        //     var sub_data = row.getData();
-        //     var sub_section = document.createElement("div");
-
-        //     sub_section.style.boxSizing = "border-box";
-        //     sub_section.style.padding = "10px 0 10px 0";
-        //     // sub_section.style.margin = "0";
-        //     sub_section.style.borderTop = "1px solid #999";
-        //     // sub_section.style.borderBotom = "1px solid #333";
-
-        //     sub_section.innerHTML = 
-        //         "<table class='table table-borderless'>" +
-        //             "<tr>" +
-        //                 "<th>Date Scheduled</th>" +
-        //                 "<th>Zone</th>" +
-        //                 "<th>Driver</th>" +
-        //             "</tr>" +
-        //             "<tr>" +
-        //                 "<td>" + sub_data.DATESCHED + "</td>" +
-        //                 "<td>" + sub_data.ZON + "</td>" +
-        //                 "<td>" + sub_data.DRIVER + "</td>" +
-        //             "</tr>" +
-        //             "<tr>" + 
-        //                 "<th>Date Picked Up</th>" +
-        //                 "<th>Expected Items</th>" +
-        //                 "<th>Actual Items</th>" +
-        //             "</tr>" +
-        //             "<tr>" +
-        //                 "<td>" + sub_data.DATEPICK + "</td>" +
-        //                 "<td>" + sub_data.EXPECTEDITEMS + "</td>" +
-        //                 "<td>" + sub_data.ACTUALITEMS + "</td>" +
-        //             "</tr>" +
-        //         "</table>"
-        //     ;
-
-        //     row.getElement().appendChild(sub_section);
-        // },
-
     });
 
 
@@ -603,11 +565,11 @@ function output_to_html(data) {
         $("#create_edit").attr("type", "submit");
         $("#delete").show();
 
-        $("body").css("background-color", "#000");
+        $("body").css("background-color", "#eee");
         // $("body").css("background-color", "var(--active-bg-color)");
         $(".navbar").hide();
         $(".view").hide();
-        $("body").append(row.getElement());
+        // $("body").append(row.getElement());
 
         //add export button if on export tab
 
@@ -623,66 +585,6 @@ function output_to_html(data) {
 
     });
 
-
-
-    // $(".output > tr").remove();
-    // for (let i = 0; i < data.length; i++) {
-    //     // console.log(data[i]);
-
-
-    //     if (data[i].ZON == null) {
-    //         data[i].ZON = "";
-    //     } if (data[i].DATESCHED == null) {
-    //         data[i].DATESCHED = "";
-    //     } if (data[i].DATEPICK == null) {
-    //         data[i].DATEPICK = "";
-    //     } if (data[i].LNAME == null) {
-    //         data[i].LNAME = "";
-    //     } if (data[i].PHONE == null) {
-    //         data[i].PHONE = "";
-    //     } if (data[i].LOCA == null) {
-    //         data[i].LOCA = "";
-    //     } if (data[i].HOUSENUM == null) {
-    //         data[i].HOUSENUM = "";
-    //     } if (data[i].STREET == null) {
-    //         data[i].STREET = "";
-    //     } if (data[i].SIDEST == null) {
-    //         data[i].SIDEST = "";
-    //     } if (data[i].DRIVER == null) {
-    //         data[i].DRIVER = "";
-    //     } if (data[i].EXPECTEDITEMS == null) {
-    //         data[i].EXPECTEDITEMS = "";
-    //     } if (data[i].PROPOWNER == null) {
-    //         data[i].PROPOWNER = "";
-    //     } if (data[i].DEPARTMENT == null) {
-    //         data[i].DEPARTMENT = "";
-    //     } if (data[i].ADDINFO == null) {
-    //         data[i].ADDINFO = "";
-    //     }
-
-    //     let output_string =
-    //         "<tr class='" + data[i].ID + "'>" +
-    //             "<td>" + data[i].DATESCHED + "</td>" +
-    //             "<td>" + data[i].DATEPICK + "</td>" +
-    //             "<td>" + data[i].DEPARTMENT + "</td>" +
-    //             "<td>" + data[i].ZON + "</td>" +
-    //             "<td>" + data[i].LNAME + "</td>" +
-    //             "<td>" + data[i].PHONE + "</td>" +
-    //             "<td>" + data[i].LOCA + "</td>" +
-    //             "<td>" + data[i].HOUSENUM + "</td>" +
-    //             "<td>" + data[i].STREET + "</td>" +
-    //             "<td>" + data[i].SIDEST + "</td>" +
-    //             "<td>" + data[i].DRIVER + "</td>" +
-    //             "<td>" + data[i].EXPECTEDITEMS + "</td>" +
-    //             "<td>" + data[i].PROPOWNER + "</td>" +
-    //             "<td>" + data[i].ADDINFO + "</td>" +
-    //         "</tr>"
-    //     ;
-
-    //     $(".output").append(output_string);
-
-    //     if (i == 100) break;
-    // }
 }
 
 
@@ -696,10 +598,10 @@ function view() {
         output_to_html(data);
     });
 
-    // // test code
-    // $.getJSON("testdata_large.json", function(data) {
-    //     output_to_html(data);
-    // });
+    // test code
+    $.getJSON("testdata_large.json", function(data) {
+        output_to_html(data);
+    });
 }
 
 function zoneChange() {
@@ -710,7 +612,7 @@ function zoneChange() {
           
     var weekNumber = Math.ceil(days / 7);
     
-    var day_of_week = 
+    // var day_of_week = 
   
     // Display the calculated result       
     //alert("Week number of " + currentDate +" is :   " + weekNumber);

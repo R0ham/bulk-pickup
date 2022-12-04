@@ -198,6 +198,7 @@ body {
 
 .exit:hover {
     background-color: var(--bg-color);
+    border-color: 1px solid var(--bg-color);
     color: var(--active-bg-color);
     cursor: pointer;
 }
