@@ -351,6 +351,7 @@
             <div class="row align-items-center g-3">            
                 <div class="col-auto">
                     <div class="form-floating">
+ 
                         <select id="zoneExp" class="form-select" name="zoneExp" onchange="zoneChange()">
                             <option value="N-1">North-1</option>
                             <option value="N-2">North-2</option>
@@ -363,10 +364,19 @@
                             <option value="S-4">South-4</option>
                             <option value="S-5">South-5</option>
                         </select>
-                        <label for="zone">zone</label>
+                        <label for="zone">Zone</label>
+
+                        
+                            
+
+                        
                        <!-- <select id="weekExp" class="form-select" name="zoneExp" onchange="zoneChange()">
                         </select>-->
                     </div>
+                </div>
+                <div class = 'col-auto'>
+                    <label for="export-num">Number of Requests</label>
+                    <input type='number' class='form-control item' min='1' value='1' id='export-num'>
                 </div>
             </div>
     

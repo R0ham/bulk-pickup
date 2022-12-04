@@ -430,44 +430,50 @@ $(document).ready(function() {
         var expRows = document.getElementsByClassName('tabulator-row');
         
         
-
+        var export_num = $('#export-num').val();
+        
         var table = Tabulator.findTable(".view")[0];
         var rows = table.getRows();
-        for(var i = 0; i < rows.length; i++){
-            var row_data = rows[i].getData();
-            //var row_data = row.getData();
-            //console.log(row_data);
-
-            $("#id").val(row_data.ID);
-
-            $("#date_call").val(row_data.DATECALL);
-            $("#date_scheduled").val(row_data.DATESCHED);
-            $("#date_picked").val(row_data.DATEPICK);
-         // $("#zone").val(row_data.ZON);
-
-
-            $("#lname").val(row_data.LNAME);
-            $("#phone").val(row_data.PHONE);
-            $("#front_rear").val(row_data.LOCA);
-            $("#house").val(row_data.HOUSENUM);
-            $("#street").val(row_data.STREET);
-            $("#side_street").val(row_data.SIDEST);
-            $("#driver").val(row_data.DRIVER);
-            $("#department").val(row_data.DEPARTMENT);
-            // $("#department").val(row_data.EXPECTEDITEMS);
-            // $("#department").val(row_data.ACTUALITEMS);
-            $("#property_owner").val(row_data.PROPOWNER);
-            $("#additional_details").val(row_data.ADDINFO);
-            $("#request").val(row_data.ORIGIN);
-            
-            $(".create").show();
-            let exportPDF = document.getElementsByClassName('create')[0];
-            //exportPDF.onclick = (e) => 
-            html2pdf(exportPDF);
-            //i = rows.length;
-            //location.reload();
+        if(export_num > rows.length){
+            alert("Select a number to export less than the number of available requests.");
         }
-        $(".create").hide();
+        else{
+            for(var i = 0; i < export_num; i++){
+                var row_data = rows[i].getData();
+                //var row_data = row.getData();
+                //console.log(row_data);
+
+                $("#id").val(row_data.ID);
+
+                $("#date_call").val(row_data.DATECALL);
+                $("#date_scheduled").val(row_data.DATESCHED);
+                $("#date_picked").val(row_data.DATEPICK);
+                // $("#zone").val(row_data.ZON);
+
+
+                $("#lname").val(row_data.LNAME);
+                $("#phone").val(row_data.PHONE);
+                $("#front_rear").val(row_data.LOCA);
+                $("#house").val(row_data.HOUSENUM);
+                $("#street").val(row_data.STREET);
+                $("#side_street").val(row_data.SIDEST);
+                $("#driver").val(row_data.DRIVER);
+                $("#department").val(row_data.DEPARTMENT);
+                // $("#department").val(row_data.EXPECTEDITEMS);
+                // $("#department").val(row_data.ACTUALITEMS);
+                $("#property_owner").val(row_data.PROPOWNER);
+                $("#additional_details").val(row_data.ADDINFO);
+                $("#request").val(row_data.ORIGIN);
+            
+                $(".create").show();
+                let exportPDF = document.getElementsByClassName('create')[0];
+                //exportPDF.onclick = (e) => 
+                html2pdf(exportPDF);
+                //i = rows.length;
+                //location.reload();
+            }
+            $(".create").hide();
+        }
         //location.reload();
         
          
