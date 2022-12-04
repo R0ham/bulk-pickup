@@ -50,7 +50,7 @@ app.get("/", (req, res) => {
 });
 
 app.post("/create", (req, res) => {
-    // console.log(req.body.LNAME);
+    //console.log(req.body)
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
@@ -71,7 +71,7 @@ app.post("/create", (req, res) => {
         request.input('ADDINFO', sql.VarChar, req.body.ADDINFO);
         request.input('EXPECTEDITEMS', sql.VarChar, req.body.DESC);
         request.input('ORIGIN', sql.VarChar, req.body.ORIGIN);
-        request.query(`insert into ${table_name} (MAT, DEPARTMENT, DRIVER, DATESCHED, DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, PROPOWNER, ADDINFO, EXPECTEDITEMS) values(@MAT, @DEPARTMENT, @DRIVER, @DATESCHED, @DATEPICK, @ZON, @LOCA, @SIDEST, @STREET, @HOUSENUM, @LNAME, @DATECALL, @PHONE, @PROPOWNER, @ADDINFO, @EXPECTEDITEMS, @ORIGIN)`, (err, result) => {
+        request.query(`insert into ${table_name} (MAT, DEPARTMENT, DRIVER, DATESCHED, DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, PROPOWNER, ADDINFO, EXPECTEDITEMS, ORIGIN) values(@MAT, @DEPARTMENT, @DRIVER, @DATESCHED, @DATEPICK, @ZON, @LOCA, @SIDEST, @STREET, @HOUSENUM, @LNAME, @DATECALL, @PHONE, @PROPOWNER, @ADDINFO, @EXPECTEDITEMS, @ORIGIN)`, (err, result) => {
         
             if (err) {
                 console.log(err);

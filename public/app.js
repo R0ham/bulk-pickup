@@ -131,17 +131,19 @@ $(document).ready(function() {
         activate_create();
     }
 
-
     // Add items
+    /*
     var item_num = 0;
     $("#add_item").click(function() {
         if ($("#item_desc").val() != "") {
             let output_string =
                 "<li id='item" + item_num + "'>" +
                     "<div class='input-group'>" +
-                        "<button class='btn close_item' type='button'><span class='fa fa-times' id='" + item_num + "' onclick='del_item(" + item_num + ")'></span></button>" +
+                        "<button class='btn close_item' type='button'><span class='input-group-text'>Mattress/Box Spring</span></button>" +
                         "<input type='text' class='form-control item' value='" + $("#item_desc").val() + "'>" +
-                        "<input type='number' class='form-control item' min='1' value='1'>" +
+                        "<input type='number' class='form-control item' min='1' value='1' id='id_expected'>" +
+                        "<label for='id_expected' class='form-label'>Actual</label>" +
+                        "<input type='number' class='form-control item' min='1' value='Expected' id='id_actual'>" +
                     "</div>" +
                 "</li>"
             ;
@@ -157,7 +159,7 @@ $(document).ready(function() {
             $("#add_item").click();
         }
     });
-
+    */
     
 
     $(".close_item").click(function() {
@@ -176,7 +178,34 @@ $(document).ready(function() {
 
     //function to convert item list to string for table
     function stringifyItems(){
+        
         item_list = document.getElementsByClassName("item");
+
+        mattress_expact = [$("#mattress_expect").val(), $("#mattress_actual").val()]
+        tire_expact = [$("#tire_expect").val(), $("#tire_actual").val()]
+        tirerim_expact = [$("#rim_expect").val(), $("#rim_actual").val()]
+        smallfurn_expact = [$("#smallfurn_expect").val(), $("#smallfurn_actual").val()]
+        largefurn_expact = [$("#largefurn_expect").val(), $("#largefurn_actual").val()]
+        haul_expact = [$("#haul_expect").val(), $("#haul_actual").val()]
+        
+        if ($("#property_owner").val() == "owner") {
+            items = "Hauls: Expected(" + haul_expact[0] + ") Actual(" + haul_expact[1] + ")"
+        } else if ($("#property_owner").val() == "tenant") {
+            items = "Mattress: Expected(" + mattress_expact[0] + ") Actual(" + mattress_expact[1] + ")\n" +
+            "Tire no rim: Expected(" + tire_expact[0] + ") Actual(" + tire_expact[1] + ")\n" +
+            "Tire with rim: Expected(" + tirerim_expact[0] + ") Actual(" + tirerim_expact[1] + ")\n" +
+            "Small furniture: Expected(" + smallfurn_expact[0] + ") Actual(" + smallfurn_expact[1] + ")\n" +
+            "Large furniture: Expected(" + largefurn_expact[0] + ") Actual(" + largefurn_expact[1] + ")\n"
+        } else if ($("#property_owner").val() == "") {
+            items = "Mattress: Expected(" + mattress_expact[0] + ") Actual(" + mattress_expact[1] + ")\n" +
+            "Tire no rim: Expected(" + tire_expact[0] + ") Actual(" + tire_expact[1] + ")\n" +
+            "Tire with rim: Expected(" + tirerim_expact[0] + ") Actual(" + tirerim_expact[1] + ")\n" +
+            "Small furniture: Expected(" + smallfurn_expact[0] + ") Actual(" + smallfurn_expact[1] + ")\n" +
+            "Large furniture: Expected(" + largefurn_expact[0] + ") Actual(" + largefurn_expact[1] + ")\n" +
+            "Hauls: Expected(" + haul_expact[0] + ") Actual(" + haul_expact[1] + ")"
+        }
+        
+        /*
         let items = "";
         if(item_list.length > 0){
             items += item_list[0].value + " " + item_list[1].value;
@@ -189,16 +218,39 @@ $(document).ready(function() {
         // if(items == ""){
         //     items = "None";
         // }
-
+*/
         return items;
     }
     
+    $("#property_owner").change(function() {
+        switch ($(this).val()) {
+            case 'owner':
+                //disable everything except hauls
+                $(".tenant_items").hide()
+                $(".owner_hauls").show()
+                break;
+            case 'tenant':
+                //disable hauls
+                $(".tenant_items").show()
+                $(".owner_hauls").hide()
+                break;
+            case '':
+                //enable all
+                $(".tenant_items").show()
+                $(".owner_hauls").show()
+                break;
+        }
+            
+    })
 
     $(".exit").click(function() {
         location.reload();
     });
 
     $("#create_edit").click(function() {
+        $(".tenant_items").show()
+        $(".owner_hauls").show()
+
         //INPUT VALIDATION
         valid_input = true;
         //dates
@@ -424,6 +476,7 @@ function output_to_html(data) {
                     {title:"Phone Number", field:"PHONE", width:200},
                     {title:"House #", field:"HOUSENUM", width:100},
                     {title:"Street", field:"STREET"},
+                    {title:"Items", field:"EXPECTEDITEMS", formatter:"textarea"}
                 ],
             },
             {
