@@ -4,8 +4,6 @@ $(document).ready(function() {
 
     var table;
 
-
-
     // Navbar Toggle //
 
     function activate_trash() {
@@ -428,19 +426,53 @@ $(document).ready(function() {
 
     $("#exportPDF").click(function() {
         //source: aspsnippets.com/Articles/Convert-Export-HTML-Table-to-PDF-file-using-JavaScript.aspx
-        html2canvas(document.getElementById('exportTable'), {
-            onrendered: function (canvas) {
-                var data = canvas.toDataURL();
-                var docDefinition = {
-                    content: [{
-                        image: data,
-                        width: 500,
-                        length: 500
-                    }]
-                };
-                pdfMake.createPdf(docDefinition).download($("#zoneExp").val() + 'Requests.pdf');
-            }
-        });
+        var expTable = document.getElementsByClassName('view')[0];
+        var expRows = document.getElementsByClassName('tabulator-row');
+        
+        
+
+        var table = Tabulator.findTable(".view")[0];
+        var rows = table.getRows();
+        for(var i = 0; i < rows.length; i++){
+            var row_data = rows[i].getData();
+            //var row_data = row.getData();
+            //console.log(row_data);
+
+            $("#id").val(row_data.ID);
+
+            $("#date_call").val(row_data.DATECALL);
+            $("#date_scheduled").val(row_data.DATESCHED);
+            $("#date_picked").val(row_data.DATEPICK);
+         // $("#zone").val(row_data.ZON);
+
+
+            $("#lname").val(row_data.LNAME);
+            $("#phone").val(row_data.PHONE);
+            $("#front_rear").val(row_data.LOCA);
+            $("#house").val(row_data.HOUSENUM);
+            $("#street").val(row_data.STREET);
+            $("#side_street").val(row_data.SIDEST);
+            $("#driver").val(row_data.DRIVER);
+            $("#department").val(row_data.DEPARTMENT);
+            // $("#department").val(row_data.EXPECTEDITEMS);
+            // $("#department").val(row_data.ACTUALITEMS);
+            $("#property_owner").val(row_data.PROPOWNER);
+            $("#additional_details").val(row_data.ADDINFO);
+            $("#request").val(row_data.ORIGIN);
+            
+            $(".create").show();
+            let exportPDF = document.getElementsByClassName('create')[0];
+            //exportPDF.onclick = (e) => 
+            html2pdf(exportPDF);
+            //i = rows.length;
+            //location.reload();
+        }
+        $(".create").hide();
+        //location.reload();
+        
+         
+       
+    
     });
 
 });
@@ -571,6 +603,9 @@ function output_to_html(data) {
         $(".view").hide();
         $("body").append(row.getElement());
 
+        //add export button if on export tab
+
+
         // $("body").css("background-color", "var(--active-bg-color)");
         // $(".tabulator-row").remove();
         // $(".tabulator-footer").hide();
@@ -662,15 +697,26 @@ function view() {
 }
 
 function zoneChange() {
+    currentDate = new Date();
+    startDate = new Date(currentDate.getFullYear(), 0, 1);
+    var days = Math.floor((currentDate - startDate) /
+        (24 * 60 * 60 * 1000));
+          
+    var weekNumber = Math.ceil(days / 7);
     
+    var day_of_week = 
+  
+    // Display the calculated result       
+    //alert("Week number of " + currentDate +" is :   " + weekNumber);
     request = {
         MAT: localStorage.getItem("mode"),
-        ZON: $("#zoneExp").val()
+        ZON: $("#zoneExp").val(),
+        //WEEKRANGE:  
     }
 
     $.post("/export", request, function(data, status) {
         // alert("post fired");
-        // console.log(data);
+         console.log(data);
 
         output_to_html(data);
     }); 

@@ -8,6 +8,7 @@
     <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.22/pdfmake.min.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.8.0/html2pdf.bundle.min.js" integrity="sha512-w3u9q/DeneCSwUDjhiMNibTRh/1i/gScBVp2imNVAMCt6cUHIw6xzhzcPFIaL3Q1EbI2l+nu17q2aLJJLo4ZYg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     
     <!-- table view  -->
     <link href="https://unpkg.com/tabulator-tables@5.4.2/dist/css/tabulator.min.css" rel="stylesheet">
@@ -363,21 +364,24 @@
                             <option value="S-5">South-5</option>
                         </select>
                         <label for="zone">zone</label>
+                       <!-- <select id="weekExp" class="form-select" name="zoneExp" onchange="zoneChange()">
+                        </select>-->
                     </div>
                 </div>
             </div>
     
             <div class="row align-items-center g-3">
                 <div class="col-auto">
-                    <!-- <input id="create" class="btn btn-primary" type="reset" value="create"> -->
                     <input id="exportPDF" class="btn btn-primary" type="button" value="Export to PDF">
                 </div>
             </div>
         </form>
+        
     </div>
 
     <!-- VIEW (on all pages) -->
     <div class="view"></div>
+    
 
 
 
