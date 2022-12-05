@@ -217,6 +217,10 @@ body {
 
 }
 
+input, select, textarea {
+    border-color: #aaa !important;
+}
+
 #item_list {
     list-style-type: none;
     padding: 0;
@@ -231,6 +235,7 @@ body {
 }
 
 .itemized_list .input-group-text {
+    border-color: #aaa !important;
     width: 150px;
     display: block;
     text-align: right;
@@ -254,6 +259,10 @@ body {
 
 #zone {
     width: 150px;
+}
+
+#additional_details {
+    width: 300px;
 }
 
 .search {
