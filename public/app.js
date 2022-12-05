@@ -392,15 +392,21 @@ $(document).ready(function() {
     });
 
 
-    let past_query = "";
-    $("#search").keyup(function() {
+    $("#search_text").keypress(function(e) {
+        if (e.which == 13) { // on enter key, trigger a click event
+            $("#search").click();
+        }
+    });
 
-        let query = $.trim($(this).val());
+    let past_query = "";
+    $("#search").click(function() {
+
+        let query = $.trim($("#search_text").val());
         if (past_query != query && query != "") {
             let request = {
                 query: query
             }
-            // console.log(request);
+            console.log(request);
             past_query = query;
     
             $.post("/search", request, function(data, status) {

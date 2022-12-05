@@ -212,7 +212,8 @@ app.post("/search", (req, res) => {
     });
 
     if (search_matches[1]) {
-        console.log(search_matches);
+        // console.log(search_matches);
+        res.json(search_matches);
 
         // // connect to your database
         // sql.connect(config, function (err) {
