@@ -31,16 +31,22 @@ var config = {
 var index = elasticlunr(function() {
     this.setRef("ID");
     this.addField("LNAME");
-    this.addField("HOUSE");
+    this.addField("HOUSENUM");
     this.addField("STREET");
+    this.addField("SIDEST");
     this.addField("PROPOWNER");
     this.addField("LOCA");
     this.addField("ZON");
     this.addField("PHONE");
     this.addField("DRIVER");
     this.addField("DEPARTMENT");
+    this.addField("DATECALL");
     this.addField("DATESCHED");
     this.addField("DATEPICK");
+    this.addField("EXPECTEDITEMS");
+    this.addField("ACTUALITEMS");
+    this.addField("ADDINFO");
+    this.addField("ORIGIN");
     
 
 });
@@ -175,17 +181,22 @@ app.post("/view", (req, res) => {
                     let doc = {
                         "ID": data.recordsets[0][i].ID,
                         "LNAME": data.recordsets[0][i].LNAME,
-                        "HOUSE": data.recordsets[0][i].HOUSENUM,
+                        "HOUSENUM": data.recordsets[0][i].HOUSENUM,
                         "STREET": data.recordsets[0][i].STREET,
+                        "SIDEST": data.recordsets[0][i].SIDEST,                        
                         "PROPOWNER": data.recordsets[0][i].PROPOWNER,
                         "LOCA": data.recordsets[0][i].LOCA,
                         "ZON": data.recordsets[0][i].ZON,
                         "PHONE": data.recordsets[0][i].PHONE,
                         "DRIVER": data.recordsets[0][i].DRIVER,
                         "DEPARTMENT": data.recordsets[0][i].DEPARTMENT,
+                        "DATECALL": data.recordsets[0][i].DATECALL,
                         "DATESCHED": data.recordsets[0][i].DATESCHED,
                         "DATEPICK": data.recordsets[0][i].DATEPICK,
-                        "DESC": data.recordsets[0][i].DESC
+                        "EXPECTEDITEMS": data.recordsets[0][i].EXPECTEDITEMS,
+                        "ACTUALITEMS": data.recordsets[0][i].ACTUALITEMS,
+                        "ADDINFO": data.recordsets[0][i].ADDINFO,
+                        "ORIGIN": data.recordsets[0][i].ORIGIN
                     }
 
                     index.addDoc(doc);
