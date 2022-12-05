@@ -336,7 +336,8 @@ $(document).ready(function() {
                 DATECALL: $("#date_call").val(),
                 DATESCHED: $("#date_scheduled").val(),
                 DATEPICK: $("#date_picked").val(),
-                ZON: $("#zone").val() + "-" + $("#zone_num").val(),
+                // ZON: $("#zone").val() + "-" + $("#zone_num").val(),
+                ZON: $("#zone").val(),
                 LNAME: $("#lname").val().toLowerCase(),
                 PHONE: $("#phone").val(),
                 LOCA: $("#front_rear").val().toLowerCase(),
@@ -543,9 +544,7 @@ function output_to_html(data) {
         $("#date_call").val(row_data.DATECALL);
         $("#date_scheduled").val(row_data.DATESCHED);
         $("#date_picked").val(row_data.DATEPICK);
-        // $("#zone").val(row_data.ZON);
-
-
+        $("#zone").val(row_data.ZON);
         $("#lname").val(row_data.LNAME);
         $("#phone").val(row_data.PHONE);
         $("#front_rear").val(row_data.LOCA);
