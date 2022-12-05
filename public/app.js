@@ -411,22 +411,18 @@ $(document).ready(function() {
             past_query = query;
     
             $.post("/search", request, function(data, status) {
-                console.log(data);
-    
-                //     // console.log(data);
-                //     var rows = table.searchRows("ID", "=", data[i].ref);
-                //     console.log(rows);
+                // console.log(data);
 
-                // $(".output > tr").hide();
-                // if (data[0]) {
-                //     for (let i = 0; i < data.length; i++) {
-                //         console.log(data[i]);
-                //         // $("." + data[i].ref).css("background-color", "red");
-                //         $("." + data[i].ref).show();
-                //     }
-                // }
-    
+                var matching_rows = [];
+                for (let i = 0; i < data.length; i++) {
+                    matching_rows.push(parseInt(data[i].ref));
+                }
+                console.log(matching_rows);
+
+                var table = Tabulator.findTable(".view")[0];
+                table.setFilter("ID", "in", matching_rows);
             });
+
         } else if (query == "") {
             $(".output > tr").show();
         }

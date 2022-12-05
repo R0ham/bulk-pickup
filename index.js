@@ -213,50 +213,8 @@ app.post("/search", (req, res) => {
 
     if (search_matches[1]) {
         // console.log(search_matches);
-        // res.json(search_matches);
-
-        // connect to your database
-        sql.connect(config, function (err) {
-        
-            if (err) console.log(err);
-
-            // create Request object
-            var request = new sql.Request();
-
-            // query to the database and get the records
-            request.query(`select * from ${table_name} where MAT = '${req.body.MAT}' order by ID desc`, function (err, data) {
-                
-                if (err) {
-                    console.log(err);
-                } else {
-                    // res.json(data.recordsets[0]);
-                    for (let i = 0; i < data.recordsets[0].length; i++) {
-                        console.log(data.recordsets[0].ID);
-                    }
-
-
-                    sql.close();
-                }
-            });
-
-        });
-
-
+        res.json(search_matches);  
     }
-
-
-
-
-
-    // res.json(index.search(req.body.query, {
-    //     // fields: {
-    //     //     title: {boost: 2, bool: "AND"},
-    //     //     body: {boost: 1}
-    //     // },
-    //     expand: true
-
-    // }));
-    // console.log(index.search("Ramsey", {}));
     
 });
 
