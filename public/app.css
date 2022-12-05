@@ -19,6 +19,7 @@
 
 * {
     font-family: 'Figtree', sans-serif;
+
 /*    font-family: 'Asap', sans-serif;*/
 }
 
@@ -27,6 +28,8 @@ body {
     /* margin: 25px; */
     padding: 25px;
     font-family: sans-serif;
+    font-size: 1.1em;
+
     /* background: #fffaf1; */
 	background-color: var(--bg-color);
     color: var(--text-color);
@@ -206,10 +209,12 @@ body {
 
 .create {
 /*	clear: right;*/
+
 }
 
 .create input {
 /*    max-width: 300px;*/
+
 }
 
 #item_list {

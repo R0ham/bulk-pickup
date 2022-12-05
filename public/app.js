@@ -160,11 +160,11 @@ $(document).ready(function() {
     */
     
 
-    $(".close_item").click(function() {
+    // $(".close_item").click(function() {
         // $(this).css("background-color", "red");
         // alert("hi");
 
-    });
+    // });
 
 
     // $(".output > tr").remove();
