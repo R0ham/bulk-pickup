@@ -404,9 +404,10 @@ $(document).ready(function() {
         let query = $.trim($("#search_text").val());
         if (past_query != query && query != "") {
             let request = {
+                MAT: localStorage.getItem("mode"),
                 query: query
             }
-            console.log(request);
+            // console.log(request);
             past_query = query;
     
             $.post("/search", request, function(data, status) {
