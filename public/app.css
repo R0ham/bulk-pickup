@@ -19,6 +19,7 @@
 
 * {
     font-family: 'Figtree', sans-serif;
+
 /*    font-family: 'Asap', sans-serif;*/
 }
 
@@ -27,6 +28,8 @@ body {
     /* margin: 25px; */
     padding: 25px;
     font-family: sans-serif;
+    font-size: 1.1em;
+
     /* background: #fffaf1; */
 	background-color: var(--bg-color);
     color: var(--text-color);
@@ -198,6 +201,7 @@ body {
 
 .exit:hover {
     background-color: var(--bg-color);
+    border-color: 1px solid var(--bg-color);
     color: var(--active-bg-color);
     cursor: pointer;
 }
@@ -205,10 +209,16 @@ body {
 
 .create {
 /*	clear: right;*/
+
 }
 
 .create input {
 /*    max-width: 300px;*/
+
+}
+
+input, select, textarea {
+    border-color: #aaa !important;
 }
 
 #item_list {
@@ -224,8 +234,35 @@ body {
 /*    width: 15px;*/
 }
 
+.itemized_list .input-group-text {
+    border-color: #aaa !important;
+    width: 200px;
+    display: block;
+    text-align: right;
+}
+
+.itemized_list_headers {
+    font-weight: 500;
+    font-size: 0.8em;
+}
+
+.itemized_list .first_label {
+    width: 200px;
+    display: block;
+    text-align: right;
+}
+
+.itemized_list .item {
+    width: 100px;
+    text-align: right;
+}
+
 #zone {
     width: 150px;
+}
+
+#additional_details {
+    width: 300px;
 }
 
 .search {
@@ -238,6 +275,6 @@ body {
 .view {
     margin-top: 50px;
     background-color: #fff;
-    font-size: 1.0em;
+    font-size: 0.9em;
 /*    font-size: 0.8em;*/
 }

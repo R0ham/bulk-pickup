@@ -31,16 +31,22 @@ var config = {
 var index = elasticlunr(function() {
     this.setRef("ID");
     this.addField("LNAME");
-    this.addField("HOUSE");
+    this.addField("HOUSENUM");
     this.addField("STREET");
+    this.addField("SIDEST");
     this.addField("PROPOWNER");
     this.addField("LOCA");
     this.addField("ZON");
     this.addField("PHONE");
     this.addField("DRIVER");
     this.addField("DEPARTMENT");
+    this.addField("DATECALL");
     this.addField("DATESCHED");
     this.addField("DATEPICK");
+    this.addField("EXPECTEDITEMS");
+    this.addField("ACTUALITEMS");
+    this.addField("ADDINFO");
+    this.addField("ORIGIN");
     
 
 });
@@ -69,7 +75,7 @@ app.post("/create", (req, res) => {
         request.input('PHONE', sql.VarChar, req.body.PHONE);
         request.input('PROPOWNER', sql.VarChar, req.body.PROPOWNER);
         request.input('ADDINFO', sql.VarChar, req.body.ADDINFO);
-        request.input('EXPECTEDITEMS', sql.VarChar, req.body.DESC);
+        request.input('EXPECTEDITEMS', sql.VarChar, req.body.EXPECTEDITEMS);
         request.input('ORIGIN', sql.VarChar, req.body.ORIGIN);
         request.query(`insert into ${table_name} (MAT, DEPARTMENT, DRIVER, DATESCHED, DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, PROPOWNER, ADDINFO, EXPECTEDITEMS, ORIGIN) values(@MAT, @DEPARTMENT, @DRIVER, @DATESCHED, @DATEPICK, @ZON, @LOCA, @SIDEST, @STREET, @HOUSENUM, @LNAME, @DATECALL, @PHONE, @PROPOWNER, @ADDINFO, @EXPECTEDITEMS, @ORIGIN)`, (err, result) => {
         
@@ -175,17 +181,22 @@ app.post("/view", (req, res) => {
                     let doc = {
                         "ID": data.recordsets[0][i].ID,
                         "LNAME": data.recordsets[0][i].LNAME,
-                        "HOUSE": data.recordsets[0][i].HOUSENUM,
+                        "HOUSENUM": data.recordsets[0][i].HOUSENUM,
                         "STREET": data.recordsets[0][i].STREET,
+                        "SIDEST": data.recordsets[0][i].SIDEST,                        
                         "PROPOWNER": data.recordsets[0][i].PROPOWNER,
                         "LOCA": data.recordsets[0][i].LOCA,
                         "ZON": data.recordsets[0][i].ZON,
                         "PHONE": data.recordsets[0][i].PHONE,
                         "DRIVER": data.recordsets[0][i].DRIVER,
                         "DEPARTMENT": data.recordsets[0][i].DEPARTMENT,
+                        "DATECALL": data.recordsets[0][i].DATECALL,
                         "DATESCHED": data.recordsets[0][i].DATESCHED,
                         "DATEPICK": data.recordsets[0][i].DATEPICK,
-                        "DESC": data.recordsets[0][i].DESC
+                        "EXPECTEDITEMS": data.recordsets[0][i].EXPECTEDITEMS,
+                        "ACTUALITEMS": data.recordsets[0][i].ACTUALITEMS,
+                        "ADDINFO": data.recordsets[0][i].ADDINFO,
+                        "ORIGIN": data.recordsets[0][i].ORIGIN
                     }
 
                     index.addDoc(doc);
@@ -212,43 +223,9 @@ app.post("/search", (req, res) => {
     });
 
     if (search_matches[1]) {
-        console.log(search_matches);
-
-        // // connect to your database
-        // sql.connect(config, function (err) {
-        
-        //     if (err) console.log(err);
-
-        //     // create Request object
-        //     var request = new sql.Request();
-
-        //     // query to the database and get the records
-        //     request.query(`select * from ${table_name} as t, OPENJSON(${search_matches}) as m where MAT = '${req.body.MAT}' and t.ID = m.ref`, function (err, data) {
-                
-        //         if (err) {
-        //             console.log(err);
-        //         } else {
-        //             res.json(data.recordsets[0]);
-        //             sql.close();
-        //         }
-        //     });
-
-        // });
+        // console.log(search_matches);
+        res.json(search_matches);  
     }
-
-
-
-
-
-    // res.json(index.search(req.body.query, {
-    //     // fields: {
-    //     //     title: {boost: 2, bool: "AND"},
-    //     //     body: {boost: 1}
-    //     // },
-    //     expand: true
-
-    // }));
-    // console.log(index.search("Ramsey", {}));
     
 });
 

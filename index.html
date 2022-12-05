@@ -167,7 +167,49 @@
         </div>
         <!--ITEMIZED LIST-->
         <div class="row align-items-center g-3">
+
             <div class="col-auto itemized_list">
+                <div class="input-group itemized_list_headers">
+                    <label class="first_label"></label>
+                    <label class="item">expected</label>
+                    <label class="item">actual</label>
+                </div>
+                <div class="input-group tenant_items">
+                    <span class="input-group-text">mattress</span>
+                    <input type='number' class='form-control item' min='0' max='20' value='0' id='mattress_expect'>
+                    <input type='number' class='form-control item' min='0' max='20' value='0' id='mattress_actual'>
+                </div>
+                <div class="input-group tenant_items">
+                    <span class="input-group-text">tires without rim</span>
+                    <input type='number' class='form-control item' min='0' max='20' value='0' id='tire_expect'>
+                    <input type='number' class='form-control item' min='0' max='20' value='0' id='tire_actual'>
+                </div>
+                <div class="input-group tenant_items">
+                    <span class="input-group-text">tires with rim</span>
+                    <input type='number' class='form-control item' min='0' max='20' value='0' id='rim_expect'>
+                    <input type='number' class='form-control item' min='0' max='20' value='0' id='rim_actual'>
+                </div>
+                <div class="input-group tenant_items">
+                    <span class="input-group-text">small furniture</span>
+                    <input type='number' class='form-control item' min='0' max='20' value='0' id='smallfurn_expect'>
+                    <input type='number' class='form-control item' min='0' max='20' value='0' id='smallfurn_actual'>
+                </div>
+                <div class="input-group tenant_items">
+                    <span class="input-group-text">large furniture</span>
+                    <input type='number' class='form-control item' min='0' max='20' value='0' id='largefurn_expect'>
+                    <input type='number' class='form-control item' min='0' max='20' value='0' id='largefurn_actual'>
+                </div>
+                <div class="input-group owner_hauls">
+                    <span class="input-group-text">hauls</span>
+                    <input type='number' class='form-control item' min='0' max='20' value='0' id='haul_expect'>
+                    <input type='number' class='form-control item' min='0' max='20' value='0' id='haul_actual'>
+                </div>
+            </div>
+
+
+
+
+<!--             <div class="col-auto itemized_list">
                 <div class="input-group input-group-sm mb-2 tenant_items">
                     <button class="btn btn-light close_item" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mattress</button>
                     <button class="btn btn-outline-secondary" type="button">Expected</button>
@@ -204,44 +246,11 @@
                     <input type='number' class='form-control item' min='0' value='0' id='largefurn_actual'>
                 </div>
                 <div class="input-group input-group-sm mb-2 owner_hauls">
-                    <button class="btn close_item" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hauls</button>
+                    <button class="btn btn-light close_item" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hauls</button>
                     <button class="btn btn-outline-secondary" type="button">Expected</button>
                     <input type='number' class='form-control item' min='0' value='0' id='haul_expect'>
                     <button class="btn btn-outline-secondary" type="button">Actual</button>
                     <input type='number' class='form-control item' min='0' value='0' id='haul_actual'>
-                </div>
-            </div>
-                <!--<div class="input-group">
-                  <input type="text" class="form-control" id="item_desc" placeholder="item description">
-                  <button class="btn btn-outline-secondary" type="button" id="add_item">add</button>
-                </div>
-                
-            
-                <ul id="item_list">
-                    <li id='item" + item_num + "'>
-                        <div class='input-group'>
-                            <button class='btn close_item' type='button'><span class='input-group-text'>Mattress/Box Spring</span></button>
-                            <input type='text' class='form-control item' value='Expected'>
-                            <input type='number' class='form-control item' min='1' value='1' id='id_expected'>
-                            <label for='id_expected' class='form-label'>Actual</label>
-                            <input type='number' class='form-control item' min='1' value='Expected' id='id_actual'>
-                        </div>
-                    </li>
-                    <li>
-                        <div class='input-group'>
-                          <button class='btn' type='button'><span class='fa fa-times'></span></button>
-                          <input type='text' class='form-control' value=''>
-                          <input type='number' class='form-control' min='1' value='1'>
-                        </div>
-                    </li> 
-                    
-                </ul>-->
-
-
-<!--             <div class="col-auto">
-                <div class="form-floating">
-                    <textarea class="form-control" id=""></textarea>
-                    <label for="additional_details">additional details</label>
                 </div>
             </div> -->
 
@@ -252,29 +261,6 @@
         <div class="row align-items-center g-3">
 
 <!--             <div class="col-auto">
-                <div class="input-group">
-                    <div class="form-floating">
-                        <select id="zone" class="form-select">
-                          <option value="N">North</option>
-                          <option value="S">South</option>
-                        </select>
-                        <label for="zone">zone</label>
-                    </div>
-                    <div class="form-floating">
-                        <select id="zone_num" class="form-select">
-                          <option value="1">1</option>
-                          <option value="2">2</option>
-                          <option value="3">3</option>
-                          <option value="4">4</option>
-                          <option value="5">5</option>
-                        </select>
-                        <label for="zone_num">#</label>
-                    </div>
-                </div>
-            </div> -->
-
-
-            <div class="col-auto">
                 <div class="form-floating">
                     <select id="zone" class="form-select">
                       <option value="N">North</option>
@@ -295,7 +281,28 @@
                     </select>
                     <label for="zone_num">#</label>
                 </div>
+            </div> -->
+
+
+            <div class="col-auto">
+                <div class="form-floating">
+                    <select id="zone" class="form-select">
+                        <option value="N-1">North-1</option>
+                        <option value="N-2">North-2</option>
+                        <option value="N-3">North-3</option>
+                        <option value="N-4">North-4</option>
+                        <option value="N-5">North-5</option>
+                        <option value="S-1">South-1</option>
+                        <option value="S-2">South-2</option>
+                        <option value="S-3">South-3</option>
+                        <option value="S-4">South-4</option>
+                        <option value="S-5">South-5</option>
+                    </select>
+                    <label for="zone">zone</label>
+                </div>
             </div>
+
+
 
             <div class="col-auto">
                 <div class="form-floating">
@@ -315,6 +322,11 @@
             <div class="col-auto">
                 <label class="visually-hidden" for="driver">driver</label>
                 <input type="text" id="driver" class="form-control" placeholder="driver">
+
+<!--                 <div class="form-floating">
+                    <input type="text" class="form-control" id="floatingInputGroup1" placeholder="driver">
+                    <label for="floatingInputGroup1">driver</label>
+                </div> -->
             </div>
 
            
@@ -340,8 +352,12 @@
     <!-- SEARCH -->
     <div class="search">
         <div class="input-group">
-            <span class="input-group-text"><span class="fa fa-search"></span></span>
-            <input type="text" id="search" class="form-control" placeholder="Search">
+            <!-- <span class="input-group-text"><span class="fa fa-search"></span></span> -->
+            <!-- <input type="text" id="search" class="form-control" placeholder="Search"> -->
+
+            <input type="text" class="form-control" id="search_text" placeholder="search">
+            <button class="btn btn-outline-secondary" type="button" id="search"><span class="fa fa-search"></span></button>
+
         </div>
     </div>
 
@@ -364,19 +380,17 @@
                             <option value="S-4">South-4</option>
                             <option value="S-5">South-5</option>
                         </select>
-                        <label for="zone">Zone</label>
+                        <label for="zone">zone</label>
 
-                        
-                            
-
-                        
                        <!-- <select id="weekExp" class="form-select" name="zoneExp" onchange="zoneChange()">
                         </select>-->
                     </div>
                 </div>
-                <div class = 'col-auto'>
-                    <label for="export-num">Number of Requests</label>
-                    <input type='number' class='form-control item' min='1' value='1' id='export-num'>
+                <div class="col-auto">
+                    <div class="form-floating">
+                        <input type="number" class="form-control item" min="1" value="1" id="export-num">
+                        <label for="export-num">number of requests</label>
+                    </div>
                 </div>
             </div>
     

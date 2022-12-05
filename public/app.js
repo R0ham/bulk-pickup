@@ -160,11 +160,11 @@ $(document).ready(function() {
     */
     
 
-    $(".close_item").click(function() {
+    // $(".close_item").click(function() {
         // $(this).css("background-color", "red");
         // alert("hi");
 
-    });
+    // });
 
 
     // $(".output > tr").remove();
@@ -217,6 +217,7 @@ $(document).ready(function() {
         //     items = "None";
         // }
 */
+        // console.log(items);
         return items;
     }
     
@@ -245,90 +246,90 @@ $(document).ready(function() {
         location.reload();
     });
 
-    $("#create_edit").click(function() {
+    $("#create_edit").click(function(event) {
         $(".tenant_items").show()
         $(".owner_hauls").show()
 
         //INPUT VALIDATION
         valid_input = true;
-        //dates
-        var call_year = $('#date_call').val().split('-');
-        let date =  new Date().getFullYear();
-        if($('#date_call').val() == ''){
-            alert("Please fill in 'Date Received'");
-            valid_input = false;
-        }
-        else if(parseInt(call_year[0]) != date){
-            alert("Invalid 'Date Received'");
-            valid_input = false;
-        }
+        // //dates
+        // var call_year = $('#date_call').val().split('-');
+        // let date =  new Date().getFullYear();
+        // if($('#date_call').val() == ''){
+        //     alert("Please fill in 'Date Received'");
+        //     valid_input = false;
+        // }
+        // else if(parseInt(call_year[0]) != date){
+        //     alert("Invalid 'Date Received'");
+        //     valid_input = false;
+        // }
 
-        /*var date_sched = $('#date_scheduled').val().split('-');
-        if($('#date_scheduled').val() == ''){
-            alert("Please fill in 'Date Scheduled'");
-            valid_input = false;
-        }
-        else if(parseInt(date_sched[0]) != date){
-            alert("Invalid 'Date Scheduled'");
-            valid_input = false;
-        }
-        var date_pick = $('#date_picked').val().split('-');*/
-        //name
-        let name = $('#lname').val();
-        if(name == ''){
-            alert("Please fill in 'Name' or enter 'None'");
-            valid_input = false;
-        }
-        else{
+        // /*var date_sched = $('#date_scheduled').val().split('-');
+        // if($('#date_scheduled').val() == ''){
+        //     alert("Please fill in 'Date Scheduled'");
+        //     valid_input = false;
+        // }
+        // else if(parseInt(date_sched[0]) != date){
+        //     alert("Invalid 'Date Scheduled'");
+        //     valid_input = false;
+        // }
+        // var date_pick = $('#date_picked').val().split('-');*/
+        // //name
+        // let name = $('#lname').val();
+        // if(name == ''){
+        //     alert("Please fill in 'Name' or enter 'None'");
+        //     valid_input = false;
+        // }
+        // else{
             
-            for(var i = 0; i < name.length; i++){
-                if( name[i].toUpperCase() == name[i].toLowerCase() && name[i].codePointAt(0) < 127 && name[i] != '-' && name[i] != "'"){
-                    alert(name[i]);
-                    valid_input = false;
-                    alert("Invalid 'Name'");
-                    i = name.length;
-                }
-            }
-        }
-        //phone
-        var phone = $('#phone').val();
-        if(phone.length != 10){
-            alert("Pleae enter a valid 'Phone Number' or enter 'None");
-            valid_input = false;
-        }
-        else if(phone != "None"){
-            for(var i = 0; i < phone.length; i++){
-                if(isNaN(phone[i])){
-                    alert("Invalid 'Phone Number' (do not include '-')");
-                    valid_input = false;
-                    i = phonel.length;
-                }
-            }
-        }
-        //address
-        var house = $('#house').val();
-        if(house.length == 0){
-            alert("Please enter a valid 'House Number'");
-            valid_input = false;
-        }
-        else{
-            for(var i = 0; i < house.length; i++){
-                if(isNaN(house[i])){
-                    alert("Invalid 'House Number' must be numberical");
-                    i = house.length;
-                    valid_input = false;
-                }
-            }
-        }
+        //     for(var i = 0; i < name.length; i++){
+        //         if( name[i].toUpperCase() == name[i].toLowerCase() && name[i].codePointAt(0) < 127 && name[i] != '-' && name[i] != "'"){
+        //             alert(name[i]);
+        //             valid_input = false;
+        //             alert("Invalid 'Name'");
+        //             i = name.length;
+        //         }
+        //     }
+        // }
+        // //phone
+        // var phone = $('#phone').val();
+        // if(phone.length != 10){
+        //     alert("Pleae enter a valid 'Phone Number' or enter 'None");
+        //     valid_input = false;
+        // }
+        // else if(phone != "None"){
+        //     for(var i = 0; i < phone.length; i++){
+        //         if(isNaN(phone[i])){
+        //             alert("Invalid 'Phone Number' (do not include '-')");
+        //             valid_input = false;
+        //             i = phonel.length;
+        //         }
+        //     }
+        // }
+        // //address
+        // var house = $('#house').val();
+        // if(house.length == 0){
+        //     alert("Please enter a valid 'House Number'");
+        //     valid_input = false;
+        // }
+        // else{
+        //     for(var i = 0; i < house.length; i++){
+        //         if(isNaN(house[i])){
+        //             alert("Invalid 'House Number' must be numberical");
+        //             i = house.length;
+        //             valid_input = false;
+        //         }
+        //     }
+        // }
 
-        var str = $('#street').val();
-        if(str.length == 0){
-            alert("Please enter a valid 'Street Name'");
-            valid_input = false;
-        }
+        // var str = $('#street').val();
+        // if(str.length == 0){
+        //     alert("Please enter a valid 'Street Name'");
+        //     valid_input = false;
+        // }
 
 
-        if(valid_input == true) {
+        if (valid_input == true) {
             item_desc = stringifyItems();
             let request = {
                 MAT: localStorage.getItem("mode").toLowerCase(),
@@ -336,7 +337,8 @@ $(document).ready(function() {
                 DATECALL: $("#date_call").val(),
                 DATESCHED: $("#date_scheduled").val(),
                 DATEPICK: $("#date_picked").val(),
-                ZON: $("#zone").val() + "-" + $("#zone_num").val(),
+                // ZON: $("#zone").val() + "-" + $("#zone_num").val(),
+                ZON: $("#zone").val(),
                 LNAME: $("#lname").val().toLowerCase(),
                 PHONE: $("#phone").val(),
                 LOCA: $("#front_rear").val().toLowerCase(),
@@ -371,6 +373,8 @@ $(document).ready(function() {
                 });
             }
 
+        } else {
+            event.preventDefault();
         }
 
     });
@@ -388,38 +392,38 @@ $(document).ready(function() {
     });
 
 
-    let past_query = "";
-    $("#search").keyup(function() {
+    $("#search_text").keypress(function(e) {
+        if (e.which == 13) { // on enter key, trigger a click event
+            $("#search").click();
+        }
+    });
 
-        let query = $.trim($(this).val());
+    let past_query = "";
+    $("#search").click(function() {
+
+        let query = $.trim($("#search_text").val());
         if (past_query != query && query != "") {
             let request = {
                 query: query
             }
-            // console.log(request);
+            console.log(request);
             past_query = query;
     
             $.post("/search", request, function(data, status) {
-                console.log(data);
-    
-                //     // console.log(data);
-                //     var rows = table.searchRows("ID", "=", data[i].ref);
-                //     console.log(rows);
+                // console.log(data);
 
-                // $(".output > tr").hide();
-                // if (data[0]) {
-                //     for (let i = 0; i < data.length; i++) {
-                //         console.log(data[i]);
-                //         // $("." + data[i].ref).css("background-color", "red");
-                //         $("." + data[i].ref).show();
-                //     }
-                // }
-    
+                var matching_rows = [];
+                for (let i = 0; i < data.length; i++) {
+                    matching_rows.push(parseInt(data[i].ref));
+                }
+                console.log(matching_rows);
+
+                var table = Tabulator.findTable(".view")[0];
+                table.setFilter("ID", "in", matching_rows);
+
             });
-        } else if (query == "") {
-            $(".output > tr").show();
-        }
 
+        }
 
     });
 
@@ -506,65 +510,27 @@ function output_to_html(data) {
         // groupBy: ["DATEPICK", "ZON"],
 
         columns: [
-            {title:"Date Received", field:"DATECALL", width:150},
+            {title:"Date Received", field:"DATECALL", width:200},
             {
                 title:"Request Details",
                 columns:[
                     {title:"Last Name", field:"LNAME", width:200},
                     {title:"Phone Number", field:"PHONE", width:200},
-                    {title:"House #", field:"HOUSENUM", width:100},
-                    {title:"Street", field:"STREET"},
-                    {title:"Items", field:"EXPECTEDITEMS", formatter:"textarea"}
+                    {title:"House #", field:"HOUSENUM", width:150},
+                    {title:"Street", field:"STREET"}
+                    // {title:"Items", field:"EXPECTEDITEMS", formatter:"textarea"}
                 ],
             },
             {
                 title:"Scheduling",
                 columns:[
-                    {title:"Date Scheduled", field:"DATESCHED", width:150},
+                    {title:"Date Scheduled", field:"DATESCHED", width:200},
                     {title:"Zone", field:"ZON", width:100},
-                    {title:"Driver", field:"DRIVER", width:150},
+                    {title:"Driver", field:"DRIVER", width:200},
                 ],
             },
-            {title:"Date Picked Up", field:"DATEPICK", width:150},
+            {title:"Date Picked Up", field:"DATEPICK", width:200},
         ],
-
-        // rowFormatter: function(row) {
-        //     var sub_data = row.getData();
-        //     var sub_section = document.createElement("div");
-
-        //     sub_section.style.boxSizing = "border-box";
-        //     sub_section.style.padding = "10px 0 10px 0";
-        //     // sub_section.style.margin = "0";
-        //     sub_section.style.borderTop = "1px solid #999";
-        //     // sub_section.style.borderBotom = "1px solid #333";
-
-        //     sub_section.innerHTML = 
-        //         "<table class='table table-borderless'>" +
-        //             "<tr>" +
-        //                 "<th>Date Scheduled</th>" +
-        //                 "<th>Zone</th>" +
-        //                 "<th>Driver</th>" +
-        //             "</tr>" +
-        //             "<tr>" +
-        //                 "<td>" + sub_data.DATESCHED + "</td>" +
-        //                 "<td>" + sub_data.ZON + "</td>" +
-        //                 "<td>" + sub_data.DRIVER + "</td>" +
-        //             "</tr>" +
-        //             "<tr>" + 
-        //                 "<th>Date Picked Up</th>" +
-        //                 "<th>Expected Items</th>" +
-        //                 "<th>Actual Items</th>" +
-        //             "</tr>" +
-        //             "<tr>" +
-        //                 "<td>" + sub_data.DATEPICK + "</td>" +
-        //                 "<td>" + sub_data.EXPECTEDITEMS + "</td>" +
-        //                 "<td>" + sub_data.ACTUALITEMS + "</td>" +
-        //             "</tr>" +
-        //         "</table>"
-        //     ;
-
-        //     row.getElement().appendChild(sub_section);
-        // },
 
     });
 
@@ -581,9 +547,7 @@ function output_to_html(data) {
         $("#date_call").val(row_data.DATECALL);
         $("#date_scheduled").val(row_data.DATESCHED);
         $("#date_picked").val(row_data.DATEPICK);
-        // $("#zone").val(row_data.ZON);
-
-
+        $("#zone").val(row_data.ZON);
         $("#lname").val(row_data.LNAME);
         $("#phone").val(row_data.PHONE);
         $("#front_rear").val(row_data.LOCA);
@@ -603,11 +567,11 @@ function output_to_html(data) {
         $("#create_edit").attr("type", "submit");
         $("#delete").show();
 
-        $("body").css("background-color", "#000");
+        $("body").css("background-color", "#eee");
         // $("body").css("background-color", "var(--active-bg-color)");
         $(".navbar").hide();
         $(".view").hide();
-        $("body").append(row.getElement());
+        // $("body").append(row.getElement());
 
         //add export button if on export tab
 
@@ -623,66 +587,6 @@ function output_to_html(data) {
 
     });
 
-
-
-    // $(".output > tr").remove();
-    // for (let i = 0; i < data.length; i++) {
-    //     // console.log(data[i]);
-
-
-    //     if (data[i].ZON == null) {
-    //         data[i].ZON = "";
-    //     } if (data[i].DATESCHED == null) {
-    //         data[i].DATESCHED = "";
-    //     } if (data[i].DATEPICK == null) {
-    //         data[i].DATEPICK = "";
-    //     } if (data[i].LNAME == null) {
-    //         data[i].LNAME = "";
-    //     } if (data[i].PHONE == null) {
-    //         data[i].PHONE = "";
-    //     } if (data[i].LOCA == null) {
-    //         data[i].LOCA = "";
-    //     } if (data[i].HOUSENUM == null) {
-    //         data[i].HOUSENUM = "";
-    //     } if (data[i].STREET == null) {
-    //         data[i].STREET = "";
-    //     } if (data[i].SIDEST == null) {
-    //         data[i].SIDEST = "";
-    //     } if (data[i].DRIVER == null) {
-    //         data[i].DRIVER = "";
-    //     } if (data[i].EXPECTEDITEMS == null) {
-    //         data[i].EXPECTEDITEMS = "";
-    //     } if (data[i].PROPOWNER == null) {
-    //         data[i].PROPOWNER = "";
-    //     } if (data[i].DEPARTMENT == null) {
-    //         data[i].DEPARTMENT = "";
-    //     } if (data[i].ADDINFO == null) {
-    //         data[i].ADDINFO = "";
-    //     }
-
-    //     let output_string =
-    //         "<tr class='" + data[i].ID + "'>" +
-    //             "<td>" + data[i].DATESCHED + "</td>" +
-    //             "<td>" + data[i].DATEPICK + "</td>" +
-    //             "<td>" + data[i].DEPARTMENT + "</td>" +
-    //             "<td>" + data[i].ZON + "</td>" +
-    //             "<td>" + data[i].LNAME + "</td>" +
-    //             "<td>" + data[i].PHONE + "</td>" +
-    //             "<td>" + data[i].LOCA + "</td>" +
-    //             "<td>" + data[i].HOUSENUM + "</td>" +
-    //             "<td>" + data[i].STREET + "</td>" +
-    //             "<td>" + data[i].SIDEST + "</td>" +
-    //             "<td>" + data[i].DRIVER + "</td>" +
-    //             "<td>" + data[i].EXPECTEDITEMS + "</td>" +
-    //             "<td>" + data[i].PROPOWNER + "</td>" +
-    //             "<td>" + data[i].ADDINFO + "</td>" +
-    //         "</tr>"
-    //     ;
-
-    //     $(".output").append(output_string);
-
-    //     if (i == 100) break;
-    // }
 }
 
 
@@ -710,19 +614,19 @@ function zoneChange() {
           
     var weekNumber = Math.ceil(days / 7);
     
-    var day_of_week = 
+    // var day_of_week = 
   
     // Display the calculated result       
     //alert("Week number of " + currentDate +" is :   " + weekNumber);
     request = {
         MAT: localStorage.getItem("mode"),
-        ZON: $("#zoneExp").val(),
+        ZON: $("#zoneExp").val()
         //WEEKRANGE:  
     }
 
     $.post("/export", request, function(data, status) {
         // alert("post fired");
-         console.log(data);
+        console.log(data);
 
         output_to_html(data);
     }); 
