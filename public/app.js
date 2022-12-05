@@ -618,13 +618,13 @@ function zoneChange() {
     //alert("Week number of " + currentDate +" is :   " + weekNumber);
     request = {
         MAT: localStorage.getItem("mode"),
-        ZON: $("#zoneExp").val(),
+        ZON: $("#zoneExp").val()
         //WEEKRANGE:  
     }
 
     $.post("/export", request, function(data, status) {
         // alert("post fired");
-         console.log(data);
+        console.log(data);
 
         output_to_html(data);
     }); 
