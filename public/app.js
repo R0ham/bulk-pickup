@@ -245,7 +245,7 @@ $(document).ready(function() {
         location.reload();
     });
 
-    $("#create_edit").click(function() {
+    $("#create_edit").click(function(event) {
         $(".tenant_items").show()
         $(".owner_hauls").show()
 
@@ -328,7 +328,7 @@ $(document).ready(function() {
         }
 
 
-        if(valid_input == true) {
+        if (valid_input == true) {
             item_desc = stringifyItems();
             let request = {
                 MAT: localStorage.getItem("mode").toLowerCase(),
@@ -372,6 +372,8 @@ $(document).ready(function() {
                 });
             }
 
+        } else {
+            event.preventDefault();
         }
 
     });
