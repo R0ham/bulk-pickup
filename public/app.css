@@ -230,6 +230,28 @@ body {
 /*    width: 15px;*/
 }
 
+.itemized_list .input-group-text {
+    width: 150px;
+    display: block;
+    text-align: right;
+}
+
+.itemized_list_headers {
+    font-weight: 500;
+    font-size: 0.8em;
+}
+
+.itemized_list .first_label {
+    width: 150px;
+    display: block;
+    text-align: right;
+}
+
+.itemized_list .item {
+    width: 100px;
+    text-align: right;
+}
+
 #zone {
     width: 150px;
 }
