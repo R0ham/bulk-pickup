@@ -510,26 +510,26 @@ function output_to_html(data) {
         // groupBy: ["DATEPICK", "ZON"],
 
         columns: [
-            {title:"Date Received", field:"DATECALL", width:150},
+            {title:"Date Received", field:"DATECALL", width:200},
             {
                 title:"Request Details",
                 columns:[
                     {title:"Last Name", field:"LNAME", width:200},
                     {title:"Phone Number", field:"PHONE", width:200},
-                    {title:"House #", field:"HOUSENUM", width:100},
-                    {title:"Street", field:"STREET"},
-                    {title:"Items", field:"EXPECTEDITEMS", formatter:"textarea"}
+                    {title:"House #", field:"HOUSENUM", width:150},
+                    {title:"Street", field:"STREET"}
+                    // {title:"Items", field:"EXPECTEDITEMS", formatter:"textarea"}
                 ],
             },
             {
                 title:"Scheduling",
                 columns:[
-                    {title:"Date Scheduled", field:"DATESCHED", width:150},
+                    {title:"Date Scheduled", field:"DATESCHED", width:200},
                     {title:"Zone", field:"ZON", width:100},
-                    {title:"Driver", field:"DRIVER", width:150},
+                    {title:"Driver", field:"DRIVER", width:200},
                 ],
             },
-            {title:"Date Picked Up", field:"DATEPICK", width:150},
+            {title:"Date Picked Up", field:"DATEPICK", width:200},
         ],
 
     });
