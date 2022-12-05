@@ -69,7 +69,7 @@ app.post("/create", (req, res) => {
         request.input('PHONE', sql.VarChar, req.body.PHONE);
         request.input('PROPOWNER', sql.VarChar, req.body.PROPOWNER);
         request.input('ADDINFO', sql.VarChar, req.body.ADDINFO);
-        request.input('EXPECTEDITEMS', sql.VarChar, req.body.DESC);
+        request.input('EXPECTEDITEMS', sql.VarChar, req.body.EXPECTEDITEMS);
         request.input('ORIGIN', sql.VarChar, req.body.ORIGIN);
         request.query(`insert into ${table_name} (MAT, DEPARTMENT, DRIVER, DATESCHED, DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, PROPOWNER, ADDINFO, EXPECTEDITEMS, ORIGIN) values(@MAT, @DEPARTMENT, @DRIVER, @DATESCHED, @DATEPICK, @ZON, @LOCA, @SIDEST, @STREET, @HOUSENUM, @LNAME, @DATECALL, @PHONE, @PROPOWNER, @ADDINFO, @EXPECTEDITEMS, @ORIGIN)`, (err, result) => {
         

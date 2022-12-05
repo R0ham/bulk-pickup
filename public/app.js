@@ -217,6 +217,7 @@ $(document).ready(function() {
         //     items = "None";
         // }
 */
+        // console.log(items);
         return items;
     }
     
@@ -251,81 +252,81 @@ $(document).ready(function() {
 
         //INPUT VALIDATION
         valid_input = true;
-        //dates
-        var call_year = $('#date_call').val().split('-');
-        let date =  new Date().getFullYear();
-        if($('#date_call').val() == ''){
-            alert("Please fill in 'Date Received'");
-            valid_input = false;
-        }
-        else if(parseInt(call_year[0]) != date){
-            alert("Invalid 'Date Received'");
-            valid_input = false;
-        }
+        // //dates
+        // var call_year = $('#date_call').val().split('-');
+        // let date =  new Date().getFullYear();
+        // if($('#date_call').val() == ''){
+        //     alert("Please fill in 'Date Received'");
+        //     valid_input = false;
+        // }
+        // else if(parseInt(call_year[0]) != date){
+        //     alert("Invalid 'Date Received'");
+        //     valid_input = false;
+        // }
 
-        /*var date_sched = $('#date_scheduled').val().split('-');
-        if($('#date_scheduled').val() == ''){
-            alert("Please fill in 'Date Scheduled'");
-            valid_input = false;
-        }
-        else if(parseInt(date_sched[0]) != date){
-            alert("Invalid 'Date Scheduled'");
-            valid_input = false;
-        }
-        var date_pick = $('#date_picked').val().split('-');*/
-        //name
-        let name = $('#lname').val();
-        if(name == ''){
-            alert("Please fill in 'Name' or enter 'None'");
-            valid_input = false;
-        }
-        else{
+        // /*var date_sched = $('#date_scheduled').val().split('-');
+        // if($('#date_scheduled').val() == ''){
+        //     alert("Please fill in 'Date Scheduled'");
+        //     valid_input = false;
+        // }
+        // else if(parseInt(date_sched[0]) != date){
+        //     alert("Invalid 'Date Scheduled'");
+        //     valid_input = false;
+        // }
+        // var date_pick = $('#date_picked').val().split('-');*/
+        // //name
+        // let name = $('#lname').val();
+        // if(name == ''){
+        //     alert("Please fill in 'Name' or enter 'None'");
+        //     valid_input = false;
+        // }
+        // else{
             
-            for(var i = 0; i < name.length; i++){
-                if( name[i].toUpperCase() == name[i].toLowerCase() && name[i].codePointAt(0) < 127 && name[i] != '-' && name[i] != "'"){
-                    alert(name[i]);
-                    valid_input = false;
-                    alert("Invalid 'Name'");
-                    i = name.length;
-                }
-            }
-        }
-        //phone
-        var phone = $('#phone').val();
-        if(phone.length != 10){
-            alert("Pleae enter a valid 'Phone Number' or enter 'None");
-            valid_input = false;
-        }
-        else if(phone != "None"){
-            for(var i = 0; i < phone.length; i++){
-                if(isNaN(phone[i])){
-                    alert("Invalid 'Phone Number' (do not include '-')");
-                    valid_input = false;
-                    i = phonel.length;
-                }
-            }
-        }
-        //address
-        var house = $('#house').val();
-        if(house.length == 0){
-            alert("Please enter a valid 'House Number'");
-            valid_input = false;
-        }
-        else{
-            for(var i = 0; i < house.length; i++){
-                if(isNaN(house[i])){
-                    alert("Invalid 'House Number' must be numberical");
-                    i = house.length;
-                    valid_input = false;
-                }
-            }
-        }
+        //     for(var i = 0; i < name.length; i++){
+        //         if( name[i].toUpperCase() == name[i].toLowerCase() && name[i].codePointAt(0) < 127 && name[i] != '-' && name[i] != "'"){
+        //             alert(name[i]);
+        //             valid_input = false;
+        //             alert("Invalid 'Name'");
+        //             i = name.length;
+        //         }
+        //     }
+        // }
+        // //phone
+        // var phone = $('#phone').val();
+        // if(phone.length != 10){
+        //     alert("Pleae enter a valid 'Phone Number' or enter 'None");
+        //     valid_input = false;
+        // }
+        // else if(phone != "None"){
+        //     for(var i = 0; i < phone.length; i++){
+        //         if(isNaN(phone[i])){
+        //             alert("Invalid 'Phone Number' (do not include '-')");
+        //             valid_input = false;
+        //             i = phonel.length;
+        //         }
+        //     }
+        // }
+        // //address
+        // var house = $('#house').val();
+        // if(house.length == 0){
+        //     alert("Please enter a valid 'House Number'");
+        //     valid_input = false;
+        // }
+        // else{
+        //     for(var i = 0; i < house.length; i++){
+        //         if(isNaN(house[i])){
+        //             alert("Invalid 'House Number' must be numberical");
+        //             i = house.length;
+        //             valid_input = false;
+        //         }
+        //     }
+        // }
 
-        var str = $('#street').val();
-        if(str.length == 0){
-            alert("Please enter a valid 'Street Name'");
-            valid_input = false;
-        }
+        // var str = $('#street').val();
+        // if(str.length == 0){
+        //     alert("Please enter a valid 'Street Name'");
+        //     valid_input = false;
+        // }
 
 
         if (valid_input == true) {
@@ -599,10 +600,10 @@ function view() {
         output_to_html(data);
     });
 
-    // test code
-    $.getJSON("testdata_large.json", function(data) {
-        output_to_html(data);
-    });
+    // // test code
+    // $.getJSON("testdata_large.json", function(data) {
+    //     output_to_html(data);
+    // });
 }
 
 function zoneChange() {
