@@ -1,1 +1,1 @@
-# Trash Bulk Pick-up
+# Department of Public Works | Bulk Pick-up
