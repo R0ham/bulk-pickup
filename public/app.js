@@ -278,7 +278,7 @@ $(document).ready(function() {
         // else {
             for (var i = 0; i < name.length; i++) {
                 if (name[i].toUpperCase() == name[i].toLowerCase() && name[i].codePointAt(0) < 127 && name[i] != "-" && name[i] != "'") {
-                    alert(name[i]);
+                    // alert(name[i]);
                     valid_input = false;
                     // alert("Invalid 'Name'");
                     $("#lname").addClass("is-invalid");
@@ -484,11 +484,11 @@ $(document).ready(function() {
 
 });
 
-//delete item
-function del_item(num){
-    document.getElementById("item"+num).remove();
-    // alert("Item Removed");
-}
+// //delete item
+// function del_item(num){
+//     document.getElementById("item"+num).remove();
+//     // alert("Item Removed");
+// }
 
 // Request Function Definitions
 function output_to_html(data) {
