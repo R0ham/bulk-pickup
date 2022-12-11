@@ -47,8 +47,6 @@ var index = elasticlunr(function() {
     this.addField("ACTUALITEMS");
     this.addField("ADDINFO");
     this.addField("ORIGIN");
-    
-
 });
 
 app.get("/", (req, res) => {
@@ -213,6 +211,7 @@ app.post("/view", (req, res) => {
 });
 
 app.post("/search", (req, res) => {
+    console.log("SEARCH request received by server");
 
     var search_matches = index.search(req.body.query, {
         // fields: {
@@ -222,9 +221,11 @@ app.post("/search", (req, res) => {
         expand: true
     });
 
-    if (search_matches[1]) {
-        // console.log(search_matches);
-        res.json(search_matches);  
+    // console.log(search_matches);
+
+    if (search_matches[0]) {
+        console.log(search_matches);
+        res.json(search_matches);
     }
     
 });
