@@ -228,7 +228,7 @@ input, select, textarea {
 
 .form-floating label {
 /*    font-size: 0.9em;*/
-    color: #666;
+/*    color: #666;*/
 }
 
 #item_list {
@@ -265,6 +265,10 @@ input, select, textarea {
 .itemized_list .item {
     width: 100px;
     text-align: right;
+}
+
+#front_rear {
+    width: 100px;
 }
 
 #zone {

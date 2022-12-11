@@ -124,8 +124,6 @@
 <!--                 <label class="visually-hidden" for="lname">Last Name</label>
                 <input type="text" id="lname" class="form-control" placeholder="last name"> -->
                 <div class="form-floating">
-<!--                     <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
-                    <label for="floatingPassword">Password</label> -->
                     <input type="text" id="lname" class="form-control" placeholder="last name">
                     <label for="lname">last name</label>
                 </div>
@@ -139,51 +137,58 @@
                 </div> -->
 
                 <div class="form-floating">
-<!--                     <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
-                    <label for="floatingPassword">Password</label> -->
                     <input type="tel" id="phone" class="form-control" placeholder="phone number">
                     <label for="phone">phone number</label>
 
                     <div class="invalid-feedback">
                         Please choose a username.
                     </div>
-
                 </div>
             </div>
         </div>
 
         <div class="row">
             <div class="col-auto">
-                <label class="visually-hidden" for="front_rear">Front/Rear/Side</label>
-                <select id="front_rear" class="form-select">
-                  <option value="front">Front</option>
-                  <option value="rear">Rear</option>
-                  <option value="side">Side</option>
-                </select>
+                <div class="form-floating">
+                    <select id="front_rear" class="form-select">
+                      <option value="front">Front</option>
+                      <option value="rear">Rear</option>
+                      <option value="side">Side</option>
+                    </select>
+                    <label for="front_rear">location</label>
+                </div>
             </div>
 
             <div class="col-auto">
-                <label class="visually-hidden" for="house">House #</label>
-                <input type="text" id="house" class="form-control" placeholder="house number">
+                <div class="form-floating">
+                    <input type="text" id="house" class="form-control" placeholder="house number">
+                    <label for="house">house #</label>
+                </div>
             </div>
 
             <div class="col-auto">
-                <label class="visually-hidden" for="street">Street Name</label>
-                <input type="text" id="street" class="form-control" placeholder="street name">
+                <div class="form-floating">
+                    <input type="text" id="street" class="form-control" placeholder="street name">
+                    <label for="street">street name</label>
+                </div>
             </div>
 
             <div class="col-auto">
-                <label class="visually-hidden" for="side_street">Side Street</label>
-                <input type="text" id="side_street" class="form-control" placeholder="side street">
+                <div class="form-floating">
+                    <input type="text" id="side_street" class="form-control" placeholder="side street">
+                    <label for="side_street">side street</label>            
+                </div>
             </div>
 
             <div class="col-auto">
-                <label class="visually-hidden" for="property_owner">Owner/Tenant/Unknown</label>
-                <select id="property_owner" class="form-select">
-                    <option value="">Unknown</option>
-                    <option value="owner">Owner</option>
-                    <option value="tenant">Tenant</option>
-                </select>
+                <div class="form-floating">
+                    <select id="property_owner" class="form-select">
+                        <option value="">Unknown</option>
+                        <option value="owner">Owner</option>
+                        <option value="tenant">Tenant</option>
+                    </select>
+                    <label for="property_owner">property</label>
+                </div>
             </div>
 
         </div>
@@ -342,22 +347,21 @@
             </div>
 
             <div class="col-auto">
-                <label class="visually-hidden" for="driver">driver</label>
-                <input type="text" id="driver" class="form-control" placeholder="driver">
-
-<!--                 <div class="form-floating">
-                    <input type="text" class="form-control" id="floatingInputGroup1" placeholder="driver">
-                    <label for="floatingInputGroup1">driver</label>
-                </div> -->
+                <div class="form-floating">
+                    <input type="text" id="driver" class="form-control" placeholder="driver">
+                    <label for="driver">driver</label>
+                </div>
             </div>
-
            
         </div>
 
         <div class="row">
             <div class="col-auto">
-                <label class="visually-hidden" for="additional_details">additional details</label>
-                <textarea class="form-control" id="additional_details" placeholder="additional details"></textarea>
+                <div class="form-floating">
+                    <textarea class="form-control" id="additional_details" placeholder="additional details"></textarea>
+                    <label for="additional_details">additional details</label>
+                </div>
+
             </div>
         </div>
 
