@@ -2,6 +2,9 @@
 
 $(document).ready(function() {
 
+    // add an input mask to make filling phone number easier
+    $("#phone").inputmask("(999) 999-9999");
+
     var table;
 
     // Navbar Toggle //
@@ -279,30 +282,27 @@ $(document).ready(function() {
             for (var i = 0; i < name.length; i++) {
                 if (name[i].toUpperCase() == name[i].toLowerCase() && name[i].codePointAt(0) < 127 && name[i] != "-" && name[i] != "'") {
                     // alert(name[i]);
+                    $("#lname").addClass("is-invalid");
                     valid_input = false;
                     // alert("Invalid 'Name'");
-                    $("#lname").addClass("is-invalid");
                     i = name.length;
                 }
             }
         // }
 
         
-        // //phone
-        // var phone = $("#phone").val();
-        // if(phone.length != 10){
-        //     alert("Pleae enter a valid 'Phone Number' or enter 'None");
-        //     valid_input = false;
-        // }
-        // else if(phone != "None"){
-        //     for(var i = 0; i < phone.length; i++){
-        //         if(isNaN(phone[i])){
-        //             alert("Invalid 'Phone Number' (do not include '-')");
-        //             valid_input = false;
-        //             i = phonel.length;
-        //         }
-        //     }
-        // }
+        //phone
+        var phone = $("#phone").val();
+        console.log(phone);
+        for (var i = 0; i < phone.length; i++) {
+            if (phone[i] == "_") {
+                // alert("Invalid 'Phone Number' (do not include '-')");
+                $("#phone").addClass("is-invalid");
+                valid_input = false;
+                i = phone.length;
+            }
+        }
+
         // //address
         // var house = $("#house").val();
         // if(house.length == 0){

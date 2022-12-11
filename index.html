@@ -6,6 +6,9 @@
    
     <!-- jquery -->
     <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
+    
+    <script src="https://rawgit.com/RobinHerbots/jquery.inputmask/3.x/dist/jquery.inputmask.bundle.js"></script>
+
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.22/pdfmake.min.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.8.0/html2pdf.bundle.min.js" integrity="sha512-w3u9q/DeneCSwUDjhiMNibTRh/1i/gScBVp2imNVAMCt6cUHIw6xzhzcPFIaL3Q1EbI2l+nu17q2aLJJLo4ZYg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -107,7 +110,7 @@
                     <input type="date" id="date_call" class="form-control">
                     <label for="date_call">date received</label>
                     <div class="invalid-feedback">
-                        Requires a valid date from this year.
+                        Enter a valid date from this year.
                     </div>
                 </div>
             </div>
@@ -143,10 +146,10 @@
                 </div> -->
 
                 <div class="form-floating">
-                    <input type="tel" id="phone" class="form-control" placeholder="phone number" maxlength="50">
+                    <input type="tel" id="phone" class="form-control" placeholder="phone number" maxlength="14">
                     <label for="phone">phone number</label>
                     <div class="invalid-feedback">
-                        Please choose a username.
+                        Incomplete phone number.
                     </div>
                 </div>
             </div>
