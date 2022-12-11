@@ -91,7 +91,7 @@
         <!-- <input class="visually-hidden" type="number" id="id" class="form-control" placeholder="id"> -->
         <input class="visually-hidden" disabled readonly type="number" id="id" class="form-control" placeholder="id">
 
-        <div class="row align-items-center g-3">
+        <div class="row">
             <div class="col-auto">
                 <div class="form-floating">
                     <select id="request" class="form-select">
@@ -119,18 +119,40 @@
             </div>
         </div>
 
-        <div class="row align-items-center g-3">
+        <div class="row">
             <div class="col-auto">
-                <label class="visually-hidden" for="lname">Last Name</label>
-                <input type="text" id="lname" class="form-control" placeholder="last name">
+<!--                 <label class="visually-hidden" for="lname">Last Name</label>
+                <input type="text" id="lname" class="form-control" placeholder="last name"> -->
+                <div class="form-floating">
+<!--                     <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
+                    <label for="floatingPassword">Password</label> -->
+                    <input type="text" id="lname" class="form-control" placeholder="last name">
+                    <label for="lname">last name</label>
+                </div>
+
             </div>
             <div class="col-auto">
-                <label class="visually-hidden" for="phone">Phone Number</label>
-                <input type="tel" id="phone" class="form-control" placeholder="phone number">
+<!--                 <label class="visually-hidden" for="phone">Phone Number</label>
+                <input type="tel" id="phone" class="form-control is-invalid" placeholder="phone number">
+                <div class="invalid-feedback">
+                    Please choose a username.
+                </div> -->
+
+                <div class="form-floating">
+<!--                     <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
+                    <label for="floatingPassword">Password</label> -->
+                    <input type="tel" id="phone" class="form-control" placeholder="phone number">
+                    <label for="phone">phone number</label>
+
+                    <div class="invalid-feedback">
+                        Please choose a username.
+                    </div>
+
+                </div>
             </div>
         </div>
 
-        <div class="row align-items-center g-3">
+        <div class="row">
             <div class="col-auto">
                 <label class="visually-hidden" for="front_rear">Front/Rear/Side</label>
                 <select id="front_rear" class="form-select">
@@ -166,7 +188,7 @@
 
         </div>
         <!--ITEMIZED LIST-->
-        <div class="row align-items-center g-3">
+        <div class="row">
 
             <div class="col-auto itemized_list">
                 <div class="input-group itemized_list_headers">
@@ -258,7 +280,7 @@
 
        
 
-        <div class="row align-items-center g-3">
+        <div class="row">
 
 <!--             <div class="col-auto">
                 <div class="form-floating">
@@ -332,14 +354,14 @@
            
         </div>
 
-        <div class="row align-items-center g-3">
+        <div class="row">
             <div class="col-auto">
                 <label class="visually-hidden" for="additional_details">additional details</label>
                 <textarea class="form-control" id="additional_details" placeholder="additional details"></textarea>
             </div>
         </div>
 
-        <div class="row align-items-center g-3">
+        <div class="row">
             <div class="col-auto">
                 <!-- <button type="submit" class="btn btn-primary">Sign in</button> -->
                 <input id="create_edit" class="btn btn-primary" type="reset" value="create">
@@ -364,7 +386,7 @@
     <!-- EXPORT -->
     <div class="export">
         <form class="exportPDF">
-            <div class="row align-items-center g-3">            
+            <div class="row">            
                 <div class="col-auto">
                     <div class="form-floating">
  
@@ -394,7 +416,7 @@
                 </div>
             </div>
     
-            <div class="row align-items-center g-3">
+            <div class="row">
                 <div class="col-auto">
                     <input id="exportPDF" class="btn btn-primary" type="button" value="Export to PDF">
                 </div>
