@@ -250,33 +250,27 @@ $(document).ready(function() {
         $(".tenant_items").show()
         $(".owner_hauls").show()
 
+        $(".is-invalid").removeClass("is-invalid");
+
         //INPUT VALIDATION
         valid_input = true;
-        // //dates
-        // var call_year = $('#date_call').val().split('-');
-        // let date =  new Date().getFullYear();
-        // if($('#date_call').val() == ''){
-        //     alert("Please fill in 'Date Received'");
-        //     valid_input = false;
-        // }
-        // else if(parseInt(call_year[0]) != date){
-        //     alert("Invalid 'Date Received'");
-        //     valid_input = false;
-        // }
+        //dates
+        var call_year = $("#date_call").val().split("-");
+        let date = new Date().getFullYear();
+        if($("#date_call").val() == ""){
+            // alert("Please fill in 'Date Received'");
+            $("#date_call").addClass("is-invalid");
+            valid_input = false;
+        }
+        else if(parseInt(call_year[0]) != date){
+            // alert("Invalid 'Date Received'");
+            $("#date_call").addClass("is-invalid");
+            valid_input = false;
+        }
 
-        // /*var date_sched = $('#date_scheduled').val().split('-');
-        // if($('#date_scheduled').val() == ''){
-        //     alert("Please fill in 'Date Scheduled'");
-        //     valid_input = false;
-        // }
-        // else if(parseInt(date_sched[0]) != date){
-        //     alert("Invalid 'Date Scheduled'");
-        //     valid_input = false;
-        // }
-        // var date_pick = $('#date_picked').val().split('-');*/
         // //name
-        // let name = $('#lname').val();
-        // if(name == ''){
+        // let name = $("#lname").val();
+        // if(name == ""){
         //     alert("Please fill in 'Name' or enter 'None'");
         //     valid_input = false;
         // }
@@ -292,7 +286,7 @@ $(document).ready(function() {
         //     }
         // }
         // //phone
-        // var phone = $('#phone').val();
+        // var phone = $("#phone").val();
         // if(phone.length != 10){
         //     alert("Pleae enter a valid 'Phone Number' or enter 'None");
         //     valid_input = false;
@@ -307,7 +301,7 @@ $(document).ready(function() {
         //     }
         // }
         // //address
-        // var house = $('#house').val();
+        // var house = $("#house").val();
         // if(house.length == 0){
         //     alert("Please enter a valid 'House Number'");
         //     valid_input = false;
@@ -322,7 +316,7 @@ $(document).ready(function() {
         //     }
         // }
 
-        // var str = $('#street').val();
+        // var str = $("#street").val();
         // if(str.length == 0){
         //     alert("Please enter a valid 'Street Name'");
         //     valid_input = false;
