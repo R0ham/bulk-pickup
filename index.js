@@ -19,9 +19,13 @@ const table_name = "dbo.test";
 var config = {
     user: "hussar",
     password: "89Banana!bag",
-    // server: "172.16.5.23\SQLEXPRESS,1433",
     server: "172.16.5.23",
     database: "bulkDPW",
+    requestTimeout: 3000,
+    connectionTimeout: 10000,
+    // user: process.env.DB_USER,
+    // password: process.env.DB_PWD,
+    // database: process.env.DB_NAME,
     options: {
         trustServerCertificate: true
     }
