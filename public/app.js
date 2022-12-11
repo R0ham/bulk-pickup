@@ -270,20 +270,24 @@ $(document).ready(function() {
 
         //name
         let name = $("#lname").val();
-        if (name == "") {
-            alert("Please fill in 'Name' or enter 'None'");
-            valid_input = false;
-        }
-        else {
+        // if (name == "") {
+        //     // alert("Please fill in 'Name' or enter 'None'");
+        //     $("#lname").addClass("is-invalid");
+        //     valid_input = false;
+        // }
+        // else {
             for (var i = 0; i < name.length; i++) {
-                if( name[i].toUpperCase() == name[i].toLowerCase() && name[i].codePointAt(0) < 127 && name[i] != '-' && name[i] != "'"){
+                if (name[i].toUpperCase() == name[i].toLowerCase() && name[i].codePointAt(0) < 127 && name[i] != "-" && name[i] != "'") {
                     alert(name[i]);
                     valid_input = false;
                     // alert("Invalid 'Name'");
+                    $("#lname").addClass("is-invalid");
                     i = name.length;
                 }
             }
-        }
+        // }
+
+        
         // //phone
         // var phone = $("#phone").val();
         // if(phone.length != 10){

@@ -148,6 +148,18 @@
                     </div>
                 </div>
             </div>
+
+            <div class="col-auto">
+                <div class="form-floating">
+                    <select id="property_owner" class="form-select">
+                        <option value="">Unknown</option>
+                        <option value="owner">Owner</option>
+                        <option value="tenant">Tenant</option>
+                    </select>
+                    <label for="property_owner">property</label>
+                </div>
+            </div>
+
         </div>
 
         <div class="row">
@@ -180,17 +192,6 @@
                 <div class="form-floating">
                     <input type="text" id="side_street" class="form-control" placeholder="side street" maxlength="50">
                     <label for="side_street">side street</label>            
-                </div>
-            </div>
-
-            <div class="col-auto">
-                <div class="form-floating">
-                    <select id="property_owner" class="form-select">
-                        <option value="">Unknown</option>
-                        <option value="owner">Owner</option>
-                        <option value="tenant">Tenant</option>
-                    </select>
-                    <label for="property_owner">property</label>
                 </div>
             </div>
 
@@ -332,20 +333,10 @@
                 </div>
             </div>
 
-
-
             <div class="col-auto">
                 <div class="form-floating">
                     <input type="date" id="date_scheduled" class="form-control">
                     <label for="date_scheduled">date scheduled</label>
-                </div>
-            </div>
-
-
-            <div class="col-auto">
-                <div class="form-floating">
-                    <input type="date" id="date_picked" class="form-control">
-                    <label for="date_picked">date picked up</label>
                 </div>
             </div>
 
@@ -358,14 +349,23 @@
            
         </div>
 
+
         <div class="row">
+
+            <div class="col-auto">
+                <div class="form-floating">
+                    <input type="date" id="date_picked" class="form-control">
+                    <label for="date_picked">date picked up</label>
+                </div>
+            </div>
+
             <div class="col-auto">
                 <div class="form-floating">
                     <textarea class="form-control" id="additional_details" placeholder="additional details"></textarea>
                     <label for="additional_details">additional details</label>
                 </div>
-
             </div>
+
         </div>
 
         <div class="row">
