@@ -257,34 +257,33 @@ $(document).ready(function() {
         //dates
         var call_year = $("#date_call").val().split("-");
         let date = new Date().getFullYear();
-        if($("#date_call").val() == ""){
+        if ($("#date_call").val() == "") {
             // alert("Please fill in 'Date Received'");
             $("#date_call").addClass("is-invalid");
             valid_input = false;
         }
-        else if(parseInt(call_year[0]) != date){
+        else if (parseInt(call_year[0]) != date) {
             // alert("Invalid 'Date Received'");
             $("#date_call").addClass("is-invalid");
             valid_input = false;
         }
 
-        // //name
-        // let name = $("#lname").val();
-        // if(name == ""){
-        //     alert("Please fill in 'Name' or enter 'None'");
-        //     valid_input = false;
-        // }
-        // else{
-            
-        //     for(var i = 0; i < name.length; i++){
-        //         if( name[i].toUpperCase() == name[i].toLowerCase() && name[i].codePointAt(0) < 127 && name[i] != '-' && name[i] != "'"){
-        //             alert(name[i]);
-        //             valid_input = false;
-        //             alert("Invalid 'Name'");
-        //             i = name.length;
-        //         }
-        //     }
-        // }
+        //name
+        let name = $("#lname").val();
+        if (name == "") {
+            alert("Please fill in 'Name' or enter 'None'");
+            valid_input = false;
+        }
+        else {
+            for (var i = 0; i < name.length; i++) {
+                if( name[i].toUpperCase() == name[i].toLowerCase() && name[i].codePointAt(0) < 127 && name[i] != '-' && name[i] != "'"){
+                    alert(name[i]);
+                    valid_input = false;
+                    // alert("Invalid 'Name'");
+                    i = name.length;
+                }
+            }
+        }
         // //phone
         // var phone = $("#phone").val();
         // if(phone.length != 10){
