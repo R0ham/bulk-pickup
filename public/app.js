@@ -406,7 +406,7 @@ $(document).ready(function() {
             let request = {
                 query: query
             }
-            console.log(request);
+            console.log(query);
             past_query = query;
     
             $.post("/search", request, function(data, status) {
@@ -418,17 +418,17 @@ $(document).ready(function() {
                 }
                 console.log(matching_rows);
 
-                if (!matching_rows[0]) {
-                    $("#view_status").text("No results found for " + query);
-                    table.clearFilter();
-                } else {
+                if (matching_rows.length) {
                     $("#view_status").text("Found " + matching_rows.length + " result(s) for " + query);
                     table.setFilter("ID", "in", matching_rows);
+                } else {
+                    $("#view_status").text("No results found for " + query + ". Displaying all requests....");
+                    table.clearFilter();
                 }
 
             });
         } else if (query == "") {
-            $("#view_status").text("Displaying all requests...");
+            $("#view_status").text("Displaying all requests....");
             table.clearFilter();
         }
 
@@ -503,6 +503,8 @@ $(document).ready(function() {
 
 // Request Function Definitions
 function output_to_html(data) {
+
+    $("#view_status").text("Displaying all requests....");
 
     var table = new Tabulator(".view", {
         // height: 1000, // set height of table (in CSS or here), this enables the Virtual DOM and improves render speed dramatically (can be any valid css height value)

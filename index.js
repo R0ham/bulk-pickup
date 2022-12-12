@@ -230,10 +230,10 @@ app.post("/search", (req, res) => {
 
     // console.log(search_matches);
 
-    if (search_matches[0]) {
+    // if (search_matches[0]) {
         // console.log(search_matches);
         res.json(search_matches);
-    }
+    // }
     
 });
 
