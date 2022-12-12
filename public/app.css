@@ -10,6 +10,8 @@
     --brush-active-bg-color: #2ec4b6;
     --brush-active-text-color: #ffffff;
 
+    --accent-color: #eee;
+
     --bg-color: var(--trash-bg-color);
     --text-color: var(--trash-text-color);
     --active-bg-color: var(--trash-active-bg-color);
@@ -53,6 +55,7 @@ main {
 .navbar {
     list-style-type: none;
 /*    margin-bottom: 30px;*/
+    padding: 0;
     padding-left: 20px;
 /*    overflow: hidden;*/
     background-color: #fff;
@@ -94,7 +97,7 @@ main {
 	padding: 15px;
     border-radius: 15px;
 /*    box-shadow: 0 5px 10px rgba(130,130,130,0.3);*/
-    border: 2px solid var(--active-bg-color);
+/*    border: 2px solid var(--active-bg-color);*/
 }
 
 /* .nav_buttons .left_col {
@@ -124,7 +127,7 @@ main {
 
 /*    border-radius: 10px;*/
 /*    box-shadow: 0 5px 10px rgba(130,130,130,0.3);*/
-    border: 2px solid var(--active-bg-color);
+/*    border-left: 2px solid var(--active-bg-color);*/
 
 }
 
@@ -134,15 +137,17 @@ main {
     text-align: center;
     padding: 15px 35px;
     display: block;
-    border-right: 1px solid rgba(0,0,0,0.2);
+/*    border-right: 1px solid rgba(0,0,0,0.2);*/
+    border-left: 2px solid var(--active-bg-color);
+
 }
 
 .nav_buttons li:last-child {
-    border-right: 0;
+/*    border-right: 0;*/
 }
 
 .nav_buttons li:hover {
-/*    background-color: var(--active-bg-color);*/
+/*    background-color: var(--accent-color) !important;*/
 }
 
 .nav_buttons li .icon {
@@ -304,7 +309,7 @@ input, select, textarea {
 }
 
 .view {
-    margin-top: 50px;
+    margin-top: 15px;
     background-color: #fff;
     font-size: 0.9em;
 /*    font-size: 0.8em;*/
