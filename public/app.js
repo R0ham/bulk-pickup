@@ -5,6 +5,17 @@ $(document).ready(function() {
     // add an input mask to make filling phone number easier
     $("#phone").inputmask("(999) 999-9999");
 
+
+    function reset_filter() {
+        $("#search_text").val(""); //clears search bar
+
+        var table = Tabulator.findTable(".view")[0];
+        if (table) {
+            table.clearFilter();
+            $("#view_status").text("Displaying all requests....");
+        }
+    }
+
     // Navbar Toggle //
 
     function activate_trash() {
@@ -15,6 +26,7 @@ $(document).ready(function() {
         $("#trash").attr("checked", true);
         $("#dept_sanit").attr("selected", true);
         $("#dept_street").attr("selected", false);
+        reset_filter();
         localStorage.setItem("mode", "trash");
         if (localStorage.getItem("tab") == "export") {
             zoneChange();
@@ -34,6 +46,7 @@ $(document).ready(function() {
         $("#brush").attr("checked", true);
         $("#dept_sanit").attr("selected", false);
         $("#dept_street").attr("selected", true);
+        reset_filter();
         localStorage.setItem("mode", "brush");
         if(localStorage.getItem("tab") == "export"){
             zoneChange();
@@ -71,6 +84,7 @@ $(document).ready(function() {
         $(".nav_buttons li").css("color", "var(--text-color)");
         $(".exit").hide();
         $("#delete").hide();
+        reset_filter();
     }
 
     function activate_create() {
@@ -397,17 +411,17 @@ $(document).ready(function() {
         }
     });
 
-    let past_query = "";
+    // let past_query = "";
     $("#search").click(function() {
 
         var table = Tabulator.findTable(".view")[0];
         let query = $.trim($("#search_text").val());
-        if (past_query != query && query != "") {
+        if (query != "") {
             let request = {
                 query: query
             }
             console.log(query);
-            past_query = query;
+            // past_query = query;
     
             $.post("/search", request, function(data, status) {
                 // console.log(data);
