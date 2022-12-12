@@ -285,7 +285,7 @@ $(document).ready(function() {
                     $("#lname").addClass("is-invalid");
                     valid_input = false;
                     // alert("Invalid 'Name'");
-                    i = name.length;
+                    // i = name.length;
                 }
             }
         // }
@@ -299,31 +299,35 @@ $(document).ready(function() {
                 // alert("Invalid 'Phone Number' (do not include '-')");
                 $("#phone").addClass("is-invalid");
                 valid_input = false;
-                i = phone.length;
+                // i = phone.length;
             }
         }
 
-        // //address
-        // var house = $("#house").val();
-        // if(house.length == 0){
-        //     alert("Please enter a valid 'House Number'");
-        //     valid_input = false;
-        // }
-        // else{
-        //     for(var i = 0; i < house.length; i++){
-        //         if(isNaN(house[i])){
-        //             alert("Invalid 'House Number' must be numberical");
-        //             i = house.length;
-        //             valid_input = false;
-        //         }
-        //     }
-        // }
+        //house
+        var house = $("#house").val();
+        if (house.length == 0) {
+            // alert("Please enter a valid 'House Number'");
+            $("#house").addClass("is-invalid");
+            valid_input = false;
+        }
+        else {
+            for (var i = 0; i < house.length; i++) {
+                if(isNaN(house[i])){
+                    // alert("Invalid 'House Number' must be numberical");
+                    $("#house").addClass("is-invalid");
+                    valid_input = false;
+                    // i = house.length;
+                }
+            }
+        }
 
-        // var str = $("#street").val();
-        // if(str.length == 0){
-        //     alert("Please enter a valid 'Street Name'");
-        //     valid_input = false;
-        // }
+        //street
+        var str = $("#street").val();
+        if(str.length == 0){
+            // alert("Please enter a valid 'Street Name'");
+            $("#street").addClass("is-invalid");
+            valid_input = false;
+        }
 
 
         if (valid_input == true) {
