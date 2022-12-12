@@ -55,17 +55,17 @@ main {
 .navbar {
     list-style-type: none;
 /*    margin-bottom: 30px;*/
-/*    padding: 0;*/
-/*    padding-left: 20px;*/
+    padding: 0;
+    padding-left: 20px;
 /*    overflow: hidden;*/
     background-color: #fff;
     border-bottom: 2px solid var(--active-bg-color);
 
 }
 
-.navbar li {
+/* .navbar li {
     float: left;
-}
+} */
 
 
 
@@ -75,15 +75,15 @@ main {
 .nav_title {
 	/* background-color: darkslategrey; */
 	float: left;
-    padding: 20px;
+    /* padding: 20px; */
 }
 
 .nav_title h1 {
-	font-size: 1.3em;
+	font-size: 1.2em;
 }
 
 .nav_title h2 {
-	font-size: 1.1em;
+	font-size: 1.0em;
 }
 
 .toggle {
@@ -116,7 +116,7 @@ main {
     /* transform: translate(-50%, -50%); */
     margin: 0;
     padding: 0;
-    font-size: 1.0em;
+    font-size: 0.9em;
     font-weight: 600;
 /*    padding: 20px 0;*/
     /* float: left; */
