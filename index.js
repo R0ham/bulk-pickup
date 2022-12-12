@@ -218,7 +218,7 @@ app.post("/view", (req, res) => {
 });
 
 app.post("/search", (req, res) => {
-    console.log("SEARCH request received by server");
+    console.log("SEARCH");
 
     var search_matches = index.search(req.body.query, {
         // fields: {
@@ -231,7 +231,7 @@ app.post("/search", (req, res) => {
     // console.log(search_matches);
 
     if (search_matches[0]) {
-        console.log(search_matches);
+        // console.log(search_matches);
         res.json(search_matches);
     }
     
