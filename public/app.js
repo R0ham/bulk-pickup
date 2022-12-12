@@ -257,22 +257,23 @@ $(document).ready(function() {
 
         //INPUT VALIDATION
         valid_input = true;
-        //dates
+
+        //datecall
         var call_year = $("#date_call").val().split("-");
-        let date = new Date().getFullYear();
+        let curr_date = new Date().getFullYear();
         if ($("#date_call").val() == "") {
             // alert("Please fill in 'Date Received'");
             $("#date_call").addClass("is-invalid");
             valid_input = false;
         }
-        else if (parseInt(call_year[0]) != date) {
+        else if (parseInt(call_year[0]) != curr_date) {
             // alert("Invalid 'Date Received'");
             $("#date_call").addClass("is-invalid");
             valid_input = false;
         }
 
         //name
-        let name = $("#lname").val();
+        let name = $.trim($("#lname").val());
         // if (name == "") {
         //     // alert("Please fill in 'Name' or enter 'None'");
         //     $("#lname").addClass("is-invalid");
@@ -304,7 +305,7 @@ $(document).ready(function() {
         }
 
         //house
-        var house = $("#house").val();
+        var house = $.trim($("#house").val());
         if (house.length == 0) {
             // alert("Please enter a valid 'House Number'");
             $("#house").addClass("is-invalid");
@@ -322,7 +323,7 @@ $(document).ready(function() {
         }
 
         //street
-        var str = $("#street").val();
+        var str = $.trim($("#street").val());
         if(str.length == 0){
             // alert("Please enter a valid 'Street Name'");
             $("#street").addClass("is-invalid");
@@ -338,20 +339,19 @@ $(document).ready(function() {
                 DATECALL: $("#date_call").val(),
                 DATESCHED: $("#date_scheduled").val(),
                 DATEPICK: $("#date_picked").val(),
-                // ZON: $("#zone").val() + "-" + $("#zone_num").val(),
                 ZON: $("#zone").val(),
-                LNAME: $("#lname").val().toLowerCase(),
+                LNAME: $.trim($("#lname").val().toLowerCase()),
                 PHONE: $("#phone").val(),
                 LOCA: $("#front_rear").val().toLowerCase(),
-                HOUSENUM: $("#house").val(),
-                STREET: $("#street").val().toLowerCase(),
-                SIDEST: $("#side_street").val().toLowerCase(),
-                DRIVER: $("#driver").val().toLowerCase(),
+                HOUSENUM: $.trim($("#house").val()),
+                STREET: $.trim($("#street").val().toLowerCase()),
+                SIDEST: $.trim($("#side_street").val().toLowerCase()),
+                DRIVER: $.trim($("#driver").val().toLowerCase()),
                 DEPARTMENT: $("#department").val().toLowerCase(),
                 EXPECTEDITEMS: item_desc,
                 PROPOWNER: $("#property_owner").val().toLowerCase(),
-                ADDINFO: $("#additional_details").val(),
-                ORIGIN: $("#request").val()
+                ADDINFO: $.trim($("#additional_details").val()),
+                ORIGIN: $("#origin").val()
             }
 
             if ($("#create_edit").val() == "create") {
@@ -468,7 +468,7 @@ $(document).ready(function() {
                 // $("#department").val(row_data.ACTUALITEMS);
                 $("#property_owner").val(row_data.PROPOWNER);
                 $("#additional_details").val(row_data.ADDINFO);
-                $("#request").val(row_data.ORIGIN);
+                $("#origin").val(row_data.ORIGIN);
             
                 $(".create").show();
                 let exportPDF = document.getElementsByClassName('create')[0];
@@ -561,7 +561,7 @@ function output_to_html(data) {
         // $("#department").val(row_data.ACTUALITEMS);
         $("#property_owner").val(row_data.PROPOWNER);
         $("#additional_details").val(row_data.ADDINFO);
-        $("#request").val(row_data.ORIGIN);
+        $("#origin").val(row_data.ORIGIN);
 
         $(".exit").show();
         $("#create_edit").val("edit");
