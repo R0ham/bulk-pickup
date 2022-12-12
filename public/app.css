@@ -38,7 +38,7 @@ body {
 }
 
 main {
-    padding: 20px;
+    padding: 25px;
 }
 
 .row {
@@ -56,7 +56,7 @@ main {
     list-style-type: none;
 /*    margin-bottom: 30px;*/
     padding: 0;
-    padding-left: 20px;
+/*    padding-left: 20px;*/
 /*    overflow: hidden;*/
     background-color: #fff;
     border-bottom: 2px solid var(--active-bg-color);
@@ -75,7 +75,8 @@ main {
 .nav_title {
 	/* background-color: darkslategrey; */
 	float: left;
-    /* padding: 20px; */
+    padding: 15px;
+    border-left: 2px solid var(--active-bg-color);
 }
 
 .nav_title h1 {
@@ -92,11 +93,12 @@ main {
 /*	left: 25%;*/
 	display: block;
 	width: fit-content;
-	background-color: #fff;
+/*	background-color: var(--active-bg-color);*/
 	/* margin: auto; */
 	/* margin-left: 200px; */
-	padding: 15px;
-    border-radius: 15px;
+	padding: 25px;
+/*    height: 100%;*/
+/*    border-radius: 15px;*/
 /*    box-shadow: 0 5px 10px rgba(130,130,130,0.3);*/
 /*    border: 2px solid var(--active-bg-color);*/
 }
@@ -114,8 +116,8 @@ main {
 	float: right;
     
     /* transform: translate(-50%, -50%); */
-    margin: 0;
-    padding: 0;
+/*    margin: 0;*/
+/*    padding: 0;*/
     font-size: 1.0em;
     font-weight: 600;
 /*    padding: 20px 0;*/
@@ -152,17 +154,17 @@ main {
 }
 
 .nav_buttons li .icon {
-    width: 30px;
-    height: 30px;
-    text-align: center;
-    overflow: hidden;
-    margin: 0 auto 10px;
+/*    width: 30px;*/
+/*    height: 30px;*/
+/*    text-align: center;*/
+/*    overflow: hidden;*/
+    margin: 0 auto 6px;
 }
 
 .nav_buttons li .icon .fa-regular {
-    width: 100%; 
-    height: 100%; 
-    line-height: 35px;
+/*    width: 100%;*/
+/*    height: 100%;*/
+    line-height: 30px;
     font-size: 20px;
 /*    transition: 0.5s; */
 }
