@@ -5,8 +5,6 @@ $(document).ready(function() {
     // add an input mask to make filling phone number easier
     $("#phone").inputmask("(999) 999-9999");
 
-    var table;
-
     // Navbar Toggle //
 
     function activate_trash() {
@@ -67,7 +65,7 @@ $(document).ready(function() {
     function reset_tabs() {
         $(".create").hide();
         $(".search").hide();
-        // $("#search").val(""); //clears search bar
+        $("#search_text").val(""); //clears search bar
         $(".export").hide();
         $(".nav_buttons li").css("background-color", "#fff");
         $(".nav_buttons li").css("color", "var(--text-color)");
@@ -402,12 +400,13 @@ $(document).ready(function() {
     let past_query = "";
     $("#search").click(function() {
 
+        var table = Tabulator.findTable(".view")[0];
         let query = $.trim($("#search_text").val());
         if (past_query != query && query != "") {
             let request = {
                 query: query
             }
-            console.log(request);
+            console.log(query);
             past_query = query;
     
             $.post("/search", request, function(data, status) {
@@ -419,14 +418,22 @@ $(document).ready(function() {
                 }
                 console.log(matching_rows);
 
-                var table = Tabulator.findTable(".view")[0];
-                table.setFilter("ID", "in", matching_rows);
+                if (matching_rows.length) {
+                    $("#view_status").text("Found " + matching_rows.length + " result(s) for " + query);
+                    table.setFilter("ID", "in", matching_rows);
+                } else {
+                    $("#view_status").text("No results found for " + query + ". Displaying all requests....");
+                    table.clearFilter();
+                }
 
             });
-
+        } else if (query == "") {
+            $("#view_status").text("Displaying all requests....");
+            table.clearFilter();
         }
 
     });
+    
 
 
     $("#exportPDF").click(function() {
@@ -497,7 +504,9 @@ $(document).ready(function() {
 // Request Function Definitions
 function output_to_html(data) {
 
-    table = new Tabulator(".view", {
+    $("#view_status").text("Displaying all requests....");
+
+    var table = new Tabulator(".view", {
         // height: 1000, // set height of table (in CSS or here), this enables the Virtual DOM and improves render speed dramatically (can be any valid css height value)
         data: data,
         layout: "fitColumns",
@@ -535,11 +544,8 @@ function output_to_html(data) {
 
     });
 
-
+    // EDIT
     table.on("rowClick", function(e, row){
-        //e - the click event object
-        //row - row component
-        // console.log(row.getData());
         var row_data = row.getData();
         console.log(row_data);
 
@@ -571,6 +577,7 @@ function output_to_html(data) {
         $("body").css("background-color", "#eee");
         // $("body").css("background-color", "var(--active-bg-color)");
         $(".navbar").hide();
+        $("#view_status").hide();
         $(".view").hide();
         // $("body").append(row.getElement());
 
