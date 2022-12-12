@@ -116,7 +116,7 @@ main {
     /* transform: translate(-50%, -50%); */
     margin: 0;
     padding: 0;
-    font-size: 0.9em;
+    font-size: 1.0em;
     font-weight: 600;
 /*    padding: 20px 0;*/
     /* float: left; */
@@ -162,7 +162,7 @@ main {
 .nav_buttons li .icon .fa-regular {
     width: 100%; 
     height: 100%; 
-    line-height: 40px;
+    line-height: 35px;
     font-size: 20px;
 /*    transition: 0.5s; */
 }
