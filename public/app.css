@@ -138,7 +138,7 @@ main {
 .nav_buttons li {
     list-style: none;
     text-align: center;
-    padding: 15px 35px;
+    padding: 21px 35px;
     display: block;
 /*    border-right: 1px solid rgba(0,0,0,0.2);*/
     border-left: 2px solid var(--active-bg-color);
@@ -158,14 +158,14 @@ main {
 /*    height: 30px;*/
 /*    text-align: center;*/
 /*    overflow: hidden;*/
-    margin: 0 auto 6px;
+    /* margin: 0 auto 10px; */
 }
 
 .nav_buttons li .icon .fa-regular {
 /*    width: 100%;*/
 /*    height: 100%;*/
-    line-height: 30px;
-    font-size: 20px;
+    /* line-height: 30px; */
+    /* font-size: 20px; */
 /*    transition: 0.5s; */
 }
 
