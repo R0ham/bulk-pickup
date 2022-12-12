@@ -71,9 +71,6 @@ $(document).ready(function() {
         $(".nav_buttons li").css("color", "var(--text-color)");
         $(".exit").hide();
         $("#delete").hide();
-
-        var table = Tabulator.findTable(".view")[0];
-        table.clearFilter();
     }
 
     function activate_create() {
