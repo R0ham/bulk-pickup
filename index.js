@@ -58,7 +58,8 @@ app.get("/", (req, res) => {
 });
 
 app.post("/create", (req, res) => {
-    //console.log(req.body)
+    console.log("CREATE");
+    // console.log(req.body);
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
@@ -84,6 +85,7 @@ app.post("/create", (req, res) => {
             if (err) {
                 console.log(err);
             } else {
+                res.end();
                 sql.close;
             }
 
@@ -127,6 +129,7 @@ app.post("/edit", (req, res) => {
             if (err) {
                 console.log(err);
             } else {
+                res.end();
                 sql.close;
             }
 
@@ -145,9 +148,9 @@ app.post("/delete", (req, res) => {
         request.query(`delete from ${table_name} where ID = ${req.body.ID}`, function (err, data) {
         
             if (err) {
-                res.json({"error" : "Invalid Create"});
                 console.log(err);
             } else {
+                res.end();
                 sql.close;
             }
 
@@ -253,7 +256,6 @@ app.post("/export", (req, res) => {
                 console.log(err);
             } else {
                 res.json(data.recordsets[0]);
-                
                 sql.close();
             }
         });

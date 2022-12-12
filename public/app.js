@@ -361,10 +361,10 @@ $(document).ready(function() {
                     if(data["error"]){
                         alert("Request not created.");
                     }
+                    view();
                 });
     
-                view();
-                $("#item_list > li").remove();
+                // $("#item_list > li").remove();
             } else if ($("#create_edit").val() == "edit") {
                 $.post("/edit", request, function(data, status) {
                     if(data["error"]){
