@@ -19,9 +19,13 @@ const table_name = "dbo.test";
 var config = {
     user: "hussar",
     password: "89Banana!bag",
-    // server: "172.16.5.23\SQLEXPRESS,1433",
     server: "172.16.5.23",
     database: "bulkDPW",
+    requestTimeout: 3000,
+    connectionTimeout: 10000,
+    // user: process.env.DB_USER,
+    // password: process.env.DB_PWD,
+    // database: process.env.DB_NAME,
     options: {
         trustServerCertificate: true
     }
@@ -47,8 +51,6 @@ var index = elasticlunr(function() {
     this.addField("ACTUALITEMS");
     this.addField("ADDINFO");
     this.addField("ORIGIN");
-    
-
 });
 
 app.get("/", (req, res) => {
@@ -56,7 +58,8 @@ app.get("/", (req, res) => {
 });
 
 app.post("/create", (req, res) => {
-    //console.log(req.body)
+    console.log("CREATE");
+    // console.log(req.body);
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
@@ -82,6 +85,7 @@ app.post("/create", (req, res) => {
             if (err) {
                 console.log(err);
             } else {
+                res.end();
                 sql.close;
             }
 
@@ -125,6 +129,7 @@ app.post("/edit", (req, res) => {
             if (err) {
                 console.log(err);
             } else {
+                res.end();
                 sql.close;
             }
 
@@ -143,9 +148,9 @@ app.post("/delete", (req, res) => {
         request.query(`delete from ${table_name} where ID = ${req.body.ID}`, function (err, data) {
         
             if (err) {
-                res.json({"error" : "Invalid Create"});
                 console.log(err);
             } else {
+                res.end();
                 sql.close;
             }
 
@@ -213,6 +218,7 @@ app.post("/view", (req, res) => {
 });
 
 app.post("/search", (req, res) => {
+    console.log("SEARCH request received by server");
 
     var search_matches = index.search(req.body.query, {
         // fields: {
@@ -222,9 +228,11 @@ app.post("/search", (req, res) => {
         expand: true
     });
 
-    if (search_matches[1]) {
-        // console.log(search_matches);
-        res.json(search_matches);  
+    // console.log(search_matches);
+
+    if (search_matches[0]) {
+        console.log(search_matches);
+        res.json(search_matches);
     }
     
 });
@@ -248,7 +256,6 @@ app.post("/export", (req, res) => {
                 console.log(err);
             } else {
                 res.json(data.recordsets[0]);
-                
                 sql.close();
             }
         });

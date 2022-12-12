@@ -6,6 +6,9 @@
    
     <!-- jquery -->
     <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
+    
+    <script src="https://rawgit.com/RobinHerbots/jquery.inputmask/3.x/dist/jquery.inputmask.bundle.js"></script>
+
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.22/pdfmake.min.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.8.0/html2pdf.bundle.min.js" integrity="sha512-w3u9q/DeneCSwUDjhiMNibTRh/1i/gScBVp2imNVAMCt6cUHIw6xzhzcPFIaL3Q1EbI2l+nu17q2aLJJLo4ZYg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -91,21 +94,24 @@
         <!-- <input class="visually-hidden" type="number" id="id" class="form-control" placeholder="id"> -->
         <input class="visually-hidden" disabled readonly type="number" id="id" class="form-control" placeholder="id">
 
-        <div class="row align-items-center g-3">
+        <div class="row">
             <div class="col-auto">
                 <div class="form-floating">
-                    <select id="request" class="form-select">
+                    <select id="origin" class="form-select">
                         <option value="voicemail">Voicemail</option>
                         <option value="phone">Phone</option>
                         <option value="email">Email</option>
                     </select>
-                    <label for="request">from</label>
+                    <label for="origin">from</label>
                 </div>
             </div>
             <div class="col-auto">
                 <div class="form-floating">
                     <input type="date" id="date_call" class="form-control">
                     <label for="date_call">date received</label>
+                    <div class="invalid-feedback">
+                        Enter a valid date from this year.
+                    </div>
                 </div>
             </div>
             <div class="col-auto">
@@ -119,54 +125,90 @@
             </div>
         </div>
 
-        <div class="row align-items-center g-3">
+        <div class="row">
             <div class="col-auto">
-                <label class="visually-hidden" for="lname">Last Name</label>
-                <input type="text" id="lname" class="form-control" placeholder="last name">
+<!--                 <label class="visually-hidden" for="lname">Last Name</label>
+                <input type="text" id="lname" class="form-control" placeholder="last name"> -->
+                <div class="form-floating">
+                    <input type="text" id="lname" class="form-control" placeholder="last name" maxlength="50">
+                    <label for="lname">last name</label>
+                    <div class="invalid-feedback">
+                        Don't include spaces or numbers.
+                    </div>
+                </div>
+
             </div>
             <div class="col-auto">
-                <label class="visually-hidden" for="phone">Phone Number</label>
-                <input type="tel" id="phone" class="form-control" placeholder="phone number">
+<!--                 <label class="visually-hidden" for="phone">Phone Number</label>
+                <input type="tel" id="phone" class="form-control is-invalid" placeholder="phone number">
+                <div class="invalid-feedback">
+                    Please choose a username.
+                </div> -->
+
+                <div class="form-floating">
+                    <input type="tel" id="phone" class="form-control" placeholder="phone number" maxlength="14">
+                    <label for="phone">phone number</label>
+                    <div class="invalid-feedback">
+                        Incomplete phone number.
+                    </div>
+                </div>
             </div>
+
+            <div class="col-auto">
+                <div class="form-floating">
+                    <select id="property_owner" class="form-select">
+                        <option value="">Unknown</option>
+                        <option value="owner">Owner</option>
+                        <option value="tenant">Tenant</option>
+                    </select>
+                    <label for="property_owner">property</label>
+                </div>
+            </div>
+
         </div>
 
-        <div class="row align-items-center g-3">
+        <div class="row">
             <div class="col-auto">
-                <label class="visually-hidden" for="front_rear">Front/Rear/Side</label>
-                <select id="front_rear" class="form-select">
-                  <option value="front">Front</option>
-                  <option value="rear">Rear</option>
-                  <option value="side">Side</option>
-                </select>
+                <div class="form-floating">
+                    <select id="front_rear" class="form-select">
+                      <option value="front">Front</option>
+                      <option value="rear">Rear</option>
+                      <option value="side">Side</option>
+                    </select>
+                    <label for="front_rear">location</label>
+                </div>
             </div>
 
             <div class="col-auto">
-                <label class="visually-hidden" for="house">House #</label>
-                <input type="text" id="house" class="form-control" placeholder="house number">
+                <div class="form-floating">
+                    <input type="text" id="house" class="form-control" placeholder="house number" maxlength="50">
+                    <label for="house">house #</label>
+                    <div class="invalid-feedback">
+                        Enter a number.
+                    </div>
+                </div>
             </div>
 
             <div class="col-auto">
-                <label class="visually-hidden" for="street">Street Name</label>
-                <input type="text" id="street" class="form-control" placeholder="street name">
+                <div class="form-floating">
+                    <input type="text" id="street" class="form-control" placeholder="street name" maxlength="50">
+                    <label for="street">street name</label>
+                    <div class="invalid-feedback">
+                        Enter a street.
+                    </div>
+                </div>
             </div>
 
             <div class="col-auto">
-                <label class="visually-hidden" for="side_street">Side Street</label>
-                <input type="text" id="side_street" class="form-control" placeholder="side street">
-            </div>
-
-            <div class="col-auto">
-                <label class="visually-hidden" for="property_owner">Owner/Tenant/Unknown</label>
-                <select id="property_owner" class="form-select">
-                    <option value="">Unknown</option>
-                    <option value="owner">Owner</option>
-                    <option value="tenant">Tenant</option>
-                </select>
+                <div class="form-floating">
+                    <input type="text" id="side_street" class="form-control" placeholder="side street" maxlength="50">
+                    <label for="side_street">side street</label>            
+                </div>
             </div>
 
         </div>
         <!--ITEMIZED LIST-->
-        <div class="row align-items-center g-3">
+        <div class="row">
 
             <div class="col-auto itemized_list">
                 <div class="input-group itemized_list_headers">
@@ -176,33 +218,33 @@
                 </div>
                 <div class="input-group tenant_items">
                     <span class="input-group-text">mattress</span>
-                    <input type='number' class='form-control item' min='0' max='20' value='0' id='mattress_expect'>
-                    <input type='number' class='form-control item' min='0' max='20' value='0' id='mattress_actual'>
+                    <input type="number" class="form-control item" min="0" max="20" value="0" id="mattress_expect">
+                    <input type="number" class="form-control item" min="0" max="20" value="0" id="mattress_actual">
                 </div>
                 <div class="input-group tenant_items">
                     <span class="input-group-text">tires without rim</span>
-                    <input type='number' class='form-control item' min='0' max='20' value='0' id='tire_expect'>
-                    <input type='number' class='form-control item' min='0' max='20' value='0' id='tire_actual'>
+                    <input type="number" class="form-control item" min="0" max="20" value="0" id="tire_expect">
+                    <input type="number" class="form-control item" min="0" max="20" value="0" id="tire_actual">
                 </div>
                 <div class="input-group tenant_items">
                     <span class="input-group-text">tires with rim</span>
-                    <input type='number' class='form-control item' min='0' max='20' value='0' id='rim_expect'>
-                    <input type='number' class='form-control item' min='0' max='20' value='0' id='rim_actual'>
+                    <input type="number" class="form-control item" min="0" max="20" value="0" id="rim_expect">
+                    <input type="number" class="form-control item" min="0" max="20" value="0" id="rim_actual">
                 </div>
                 <div class="input-group tenant_items">
                     <span class="input-group-text">small furniture</span>
-                    <input type='number' class='form-control item' min='0' max='20' value='0' id='smallfurn_expect'>
-                    <input type='number' class='form-control item' min='0' max='20' value='0' id='smallfurn_actual'>
+                    <input type="number" class="form-control item" min="0" max="20" value="0" id="smallfurn_expect">
+                    <input type="number" class="form-control item" min="0" max="20" value="0" id="smallfurn_actual">
                 </div>
                 <div class="input-group tenant_items">
                     <span class="input-group-text">large furniture</span>
-                    <input type='number' class='form-control item' min='0' max='20' value='0' id='largefurn_expect'>
-                    <input type='number' class='form-control item' min='0' max='20' value='0' id='largefurn_actual'>
+                    <input type="number" class="form-control item" min="0" max="20" value="0" id="largefurn_expect">
+                    <input type="number" class="form-control item" min="0" max="20" value="0" id="largefurn_actual">
                 </div>
                 <div class="input-group owner_hauls">
                     <span class="input-group-text">hauls</span>
-                    <input type='number' class='form-control item' min='0' max='20' value='0' id='haul_expect'>
-                    <input type='number' class='form-control item' min='0' max='20' value='0' id='haul_actual'>
+                    <input type="number" class="form-control item" min="0" max="20" value="0" id="haul_expect">
+                    <input type="number" class="form-control item" min="0" max="20" value="0" id="haul_actual">
                 </div>
             </div>
 
@@ -258,7 +300,7 @@
 
        
 
-        <div class="row align-items-center g-3">
+        <div class="row">
 
 <!--             <div class="col-auto">
                 <div class="form-floating">
@@ -302,8 +344,6 @@
                 </div>
             </div>
 
-
-
             <div class="col-auto">
                 <div class="form-floating">
                     <input type="date" id="date_scheduled" class="form-control">
@@ -311,6 +351,17 @@
                 </div>
             </div>
 
+            <div class="col-auto">
+                <div class="form-floating">
+                    <input type="text" id="driver" class="form-control" placeholder="driver" maxlength="50">
+                    <label for="driver">driver</label>
+                </div>
+            </div>
+           
+        </div>
+
+
+        <div class="row">
 
             <div class="col-auto">
                 <div class="form-floating">
@@ -320,26 +371,15 @@
             </div>
 
             <div class="col-auto">
-                <label class="visually-hidden" for="driver">driver</label>
-                <input type="text" id="driver" class="form-control" placeholder="driver">
-
-<!--                 <div class="form-floating">
-                    <input type="text" class="form-control" id="floatingInputGroup1" placeholder="driver">
-                    <label for="floatingInputGroup1">driver</label>
-                </div> -->
+                <div class="form-floating">
+                    <textarea class="form-control" id="additional_details" placeholder="additional details"></textarea>
+                    <label for="additional_details">additional details</label>
+                </div>
             </div>
 
-           
         </div>
 
-        <div class="row align-items-center g-3">
-            <div class="col-auto">
-                <label class="visually-hidden" for="additional_details">additional details</label>
-                <textarea class="form-control" id="additional_details" placeholder="additional details"></textarea>
-            </div>
-        </div>
-
-        <div class="row align-items-center g-3">
+        <div class="row">
             <div class="col-auto">
                 <!-- <button type="submit" class="btn btn-primary">Sign in</button> -->
                 <input id="create_edit" class="btn btn-primary" type="reset" value="create">
@@ -364,7 +404,7 @@
     <!-- EXPORT -->
     <div class="export">
         <form class="exportPDF">
-            <div class="row align-items-center g-3">            
+            <div class="row">            
                 <div class="col-auto">
                     <div class="form-floating">
  
@@ -394,7 +434,7 @@
                 </div>
             </div>
     
-            <div class="row align-items-center g-3">
+            <div class="row">
                 <div class="col-auto">
                     <input id="exportPDF" class="btn btn-primary" type="button" value="Export to PDF">
                 </div>

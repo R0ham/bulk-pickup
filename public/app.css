@@ -218,7 +218,17 @@ body {
 }
 
 input, select, textarea {
-    border-color: #aaa !important;
+/*    border-color: #aaa !important;*/
+}
+
+.form-floating input {
+/*    height: 20px;*/
+/*    font-size: 9.9e;*/
+}
+
+.form-floating label {
+/*    font-size: 0.9em;*/
+/*    color: #666;*/
 }
 
 #item_list {
@@ -235,7 +245,7 @@ input, select, textarea {
 }
 
 .itemized_list .input-group-text {
-    border-color: #aaa !important;
+/*    border-color: #aaa !important;*/
     width: 200px;
     display: block;
     text-align: right;
@@ -255,6 +265,10 @@ input, select, textarea {
 .itemized_list .item {
     width: 100px;
     text-align: right;
+}
+
+#front_rear {
+    width: 150px;
 }
 
 #zone {
