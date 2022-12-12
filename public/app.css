@@ -10,6 +10,8 @@
     --brush-active-bg-color: #2ec4b6;
     --brush-active-text-color: #ffffff;
 
+    --accent-color: #eee;
+
     --bg-color: var(--trash-bg-color);
     --text-color: var(--trash-text-color);
     --active-bg-color: var(--trash-active-bg-color);
@@ -26,7 +28,7 @@
 
 body {
     /* margin: 25px; */
-    padding: 25px;
+/*    padding: 25px;*/
     font-family: sans-serif;
     font-size: 1.1em;
 
@@ -35,52 +37,79 @@ body {
     color: var(--text-color);
 }
 
+main {
+    padding: 25px;
+}
+
 .row {
     margin-bottom: 15px;
 }
 
+.btn-primary {
+/*    background-color: var(--active-bg-color);*/
+}
+
+
+
+
 .navbar {
     list-style-type: none;
-    margin-bottom: 50px;
+/*    margin-bottom: 30px;*/
     padding: 0;
+/*    padding-left: 20px;*/
 /*    overflow: hidden;*/
-/*    background-color: #bbb;*/
+    background-color: #fff;
+    border-bottom: 2px solid var(--active-bg-color);
+
 }
 
-.navbar li {
+/* .navbar li {
     float: left;
+} */
+
+
+
+.nav_first_block {
+/*    background-color: green;*/
+/*    border-right: 2px solid var(--active-bg-color);*/
+    /* padding: 25px; */
 }
-
-
-
-
 
 
 .nav_title {
 	/* background-color: darkslategrey; */
 	float: left;
+    margin-left: 25px;
+    padding-left: 25px;
+    border-left: 2px solid var(--active-bg-color);
 }
 
 .nav_title h1 {
-	font-size: 1.7em;
+	font-size: 1.2em;
+    margin: 0;
 }
 
 .nav_title h2 {
-	font-size: 1.3em;
+	font-size: 1em;
+    margin: 0;
+
 }
 
 .toggle {
 	float: left;
 	position: relative;
-	left: 25%;
+/*	left: 25%;*/
 	display: block;
 	width: fit-content;
-	background-color: #fff;
+/*	background-color: var(--active-bg-color);*/
 	/* margin: auto; */
 	/* margin-left: 200px; */
-	padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 5px 10px rgba(130,130,130,0.3)
+	padding-left: 25px;
+/*    padding-top: 25px;*/
+/*    height: 100%;*/
+/*    border-radius: 15px;*/
+/*    box-shadow: 0 5px 10px rgba(130,130,130,0.3);*/
+/*    border: 2px solid var(--active-bg-color);*/
 }
 
 /* .nav_buttons .left_col {
@@ -91,58 +120,64 @@ body {
 	float: right;
 } */
 
-.nav_buttons {
+.nav_second_block {
     /* position: absolute; */
-	float: right;
     
     /* transform: translate(-50%, -50%); */
-    margin: 0;
-    padding: 0;
+/*    margin: 0;*/
+/*    padding: 0;*/
     font-size: 1.0em;
     font-weight: 600;
 /*    padding: 20px 0;*/
     /* float: left; */
     /* top: 100px; */
     /* left: 225px; */
+/*    display: block;*/
+/*    background-color: turquoise;*/
 
-    background-color: #fff;
-    display: flex;
-
-    border-radius: 10px;
-    box-shadow: 0 5px 10px rgba(130,130,130,0.3)
+/*    border-radius: 10px;*/
+/*    box-shadow: 0 5px 10px rgba(130,130,130,0.3);*/
+/*    border-left: 2px solid var(--active-bg-color);*/
 
 }
 
+
+.nav_buttons {
+    float: right;
+    display: flex;
+}
 
 .nav_buttons li {
     list-style: none;
     text-align: center;
-    padding: 20px 50px;
-    display: block;
-    border-right: 1px solid rgba(0,0,0,0.2);
+    padding: 15px 35px;
+/*    display: block;*/
+/*    border-right: 1px solid rgba(0,0,0,0.2);*/
+    border-left: 2px solid var(--active-bg-color);
+
 }
 
 .nav_buttons li:last-child {
-    border-right: 0;
+/*    border-right: 0;*/
 }
 
 .nav_buttons li:hover {
-/*    background-color: var(--active-bg-color);*/
+/*    background-color: var(--accent-color) !important;*/
 }
 
 .nav_buttons li .icon {
-    width: 40px;
-    height: 40px;
-    text-align: center;
-    overflow: hidden;
-    margin: 0 auto 10px;
+/*    width: 30px;*/
+/*    height: 30px;*/
+/*    text-align: center;*/
+/*    overflow: hidden;*/
+    /* margin: 0 auto 10px; */
 }
 
 .nav_buttons li .icon .fa-regular {
-    width: 100%; 
-    height: 100%; 
+/*    width: 100%;*/
+/*    height: 100%;*/
     line-height: 40px;
-    font-size: 25px;
+    /* font-size: 20px; */
 /*    transition: 0.5s; */
 }
 
@@ -196,12 +231,11 @@ body {
     background-color: white;
     padding: 25px;
     margin-bottom: 25px;
-    border: 1px solid #ddd;
+    border-bottom: 2px solid var(--active-bg-color);
 }
 
 .exit:hover {
     background-color: var(--bg-color);
-    border-color: 1px solid var(--bg-color);
     color: var(--active-bg-color);
     cursor: pointer;
 }
@@ -290,7 +324,7 @@ input, select, textarea {
 }
 
 .view {
-    margin-top: 50px;
+    margin-top: 15px;
     background-color: #fff;
     font-size: 0.9em;
 /*    font-size: 0.8em;*/
