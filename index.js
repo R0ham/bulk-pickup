@@ -99,6 +99,8 @@ app.post("/create", (req, res) => {
 
 app.post("/edit", (req, res) => {
     // console.log(req.body.LNAME);
+    console.log(req.body);
+
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
@@ -120,7 +122,7 @@ app.post("/edit", (req, res) => {
                         PROPOWNER = '${req.body.PROPOWNER}',
                         ORIGIN = '${req.body.ORIGIN}',
                         EXPECTEDITEMS = '${req.body.EXPECTEDITEMS}',
-                        ACTUALITEMS = '${req.body.EXPECTEDITEMS}',
+                        ACTUALITEMS = '${req.body.ACTUALITEMS}',
                         ADDINFO = '${req.body.ADDINFO}'
 
                         where ID = ${req.body.ID}
