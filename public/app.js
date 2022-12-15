@@ -92,7 +92,7 @@ $(document).ready(function() {
         $(".create").show();
         $("#nav_create").css("background-color", "var(--active-bg-color)");
         $("#nav_create").css("color", "var(--active-text-color)");
-        $(".output > tr").show();
+        // $(".output > tr").show();
         localStorage.setItem("tab", "create");
         // view();
         // console.log(localStorage.getItem("tab"));
@@ -113,7 +113,7 @@ $(document).ready(function() {
         $(".export").show();
         $("#nav_export").css("background-color", "var(--active-bg-color)");
         $("#nav_export").css("color", "var(--active-text-color)");
-        $(".output > tr").show();
+        // $(".output > tr").show();
         localStorage.setItem("tab", "export");
         // zoneChange();
         // console.log(localStorage.getItem("tab"));
@@ -237,8 +237,8 @@ $(document).ready(function() {
         //     items = "None";
         // }
 */
-        console.log(items);
-        return expected, actual;
+        // console.log(items);
+        return [expected, actual];
     }
     
     $("#property_owner").change(function() {
@@ -267,8 +267,8 @@ $(document).ready(function() {
     });
 
     $("#create_edit").click(function(event) {
-        $(".tenant_items").show()
-        $(".owner_hauls").show()
+        $(".tenant_items").show();
+        $(".owner_hauls").show();
 
         $(".is-invalid").removeClass("is-invalid");
 
@@ -349,7 +349,7 @@ $(document).ready(function() {
 
 
         if (valid_input == true) {
-            expected_items, actual_items = stringifyItems();
+            let [expected_items, actual_items] = stringifyItems();
             
             let request = {
                 MAT: localStorage.getItem("mode").toLowerCase(),
