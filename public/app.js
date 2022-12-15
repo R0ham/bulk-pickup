@@ -201,27 +201,27 @@ $(document).ready(function() {
         largefurn_expact = [$("#largefurn_expect").val(), $("#largefurn_actual").val()]
         haul_expact = [$("#haul_expect").val(), $("#haul_actual").val()]
         
-        if ($("#property_owner").val() == "owner") {
-            items = [haul_expact[0], haul_expact[1]]
-        } else if ($("#property_owner").val() == "tenant") {
-            items = [[mattress_expact[0], mattress_expact[1]], 
-            [tire_expact[0], tire_expact[1]],
-            [tirerim_expact[0], tirerim_expact[1]],
-            [smallfurn_expact[0], smallfurn_expact[1]],
-            [largefurn_expact[0], largefurn_expact[1]]]
-        } else if ($("#property_owner").val() == "") {
-            // items = [
-            //     [mattress_expact[0], mattress_expact[1]], 
-            //     [tire_expact[0], tire_expact[1]],
-            //     [tirerim_expact[0], tirerim_expact[1]],
-            //     [smallfurn_expact[0], smallfurn_expact[1]],
-            //     [largefurn_expact[0], largefurn_expact[1]],
-            //     [haul_expact[0], haul_expact[1]]
-            // ]
+        expected = "[" + mattress_expact[0] + ", " + tire_expact[0] + ", " + tirerim_expact[0] + ", " + smallfurn_expact[0] + ", " + largefurn_expact[0] + ", " + haul_expact[0] + "]";
+        actual = "[" + mattress_expact[1] + ", " + tire_expact[1] + ", " + tirerim_expact[1] + ", " + smallfurn_expact[1] + ", " + largefurn_expact[1] + ", " + haul_expact[1] + "]";
 
-            expected = "[" + mattress_expact[0] + ", " + tire_expact[0] + ", " + tirerim_expact[0] + ", " + smallfurn_expact[0] + ", " + largefurn_expact[0] + ", " + haul_expact[0] + "]";
-            actual = "[" + mattress_expact[1] + ", " + tire_expact[1] + ", " + tirerim_expact[1] + ", " + smallfurn_expact[1] + ", " + largefurn_expact[1] + ", " + haul_expact[1] + "]";
-        }
+        // if ($("#property_owner").val() == "owner") {
+        //     items = [haul_expact[0], haul_expact[1]]
+        // } else if ($("#property_owner").val() == "tenant") {
+        //     items = [[mattress_expact[0], mattress_expact[1]], 
+        //     [tire_expact[0], tire_expact[1]],
+        //     [tirerim_expact[0], tirerim_expact[1]],
+        //     [smallfurn_expact[0], smallfurn_expact[1]],
+        //     [largefurn_expact[0], largefurn_expact[1]]]
+        // } else if ($("#property_owner").val() == "") {
+        //     items = [
+        //         [mattress_expact[0], mattress_expact[1]], 
+        //         [tire_expact[0], tire_expact[1]],
+        //         [tirerim_expact[0], tirerim_expact[1]],
+        //         [smallfurn_expact[0], smallfurn_expact[1]],
+        //         [largefurn_expact[0], largefurn_expact[1]],
+        //         [haul_expact[0], haul_expact[1]]
+        //     ]
+        // }
         
         /*
         let items = "";
@@ -241,34 +241,34 @@ $(document).ready(function() {
         return [expected, actual];
     }
     
-    $("#property_owner").change(function() {
-        switch ($(this).val()) {
-            case 'owner':
-                //disable everything except hauls
-                $(".tenant_items").hide()
-                $(".owner_hauls").show()
-                break;
-            case 'tenant':
-                //disable hauls
-                $(".tenant_items").show()
-                $(".owner_hauls").hide()
-                break;
-            case '':
-                //enable all
-                $(".tenant_items").show()
-                $(".owner_hauls").show()
-                break;
-        }
+    // $("#property_owner").change(function() {
+    //     switch ($(this).val()) {
+    //         case 'owner':
+    //             //disable everything except hauls
+    //             $(".tenant_items").hide()
+    //             $(".owner_hauls").show()
+    //             break;
+    //         case 'tenant':
+    //             //disable hauls
+    //             $(".tenant_items").show()
+    //             $(".owner_hauls").hide()
+    //             break;
+    //         case '':
+    //             //enable all
+    //             $(".tenant_items").show()
+    //             $(".owner_hauls").show()
+    //             break;
+    //     }
             
-    })
+    // })
 
     $(".exit").click(function() {
         location.reload();
     });
 
     $("#create_edit").click(function(event) {
-        $(".tenant_items").show();
-        $(".owner_hauls").show();
+        // $(".tenant_items").show();
+        // $(".owner_hauls").show();
 
         $(".is-invalid").removeClass("is-invalid");
 
