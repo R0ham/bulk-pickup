@@ -194,12 +194,12 @@ $(document).ready(function() {
         
         item_list = document.getElementsByClassName("item");
 
-        mattress_expact = [$("#mattress_expect").val(), $("#mattress_actual").val()]
-        tire_expact = [$("#tire_expect").val(), $("#tire_actual").val()]
-        tirerim_expact = [$("#rim_expect").val(), $("#rim_actual").val()]
-        smallfurn_expact = [$("#smallfurn_expect").val(), $("#smallfurn_actual").val()]
-        largefurn_expact = [$("#largefurn_expect").val(), $("#largefurn_actual").val()]
-        haul_expact = [$("#haul_expect").val(), $("#haul_actual").val()]
+        mattress_expact = [$("#mattress_expect").val(), $("#mattress_actual").val()];
+        tire_expact = [$("#tire_expect").val(), $("#tire_actual").val()];
+        tirerim_expact = [$("#rim_expect").val(), $("#rim_actual").val()];
+        smallfurn_expact = [$("#smallfurn_expect").val(), $("#smallfurn_actual").val()];
+        largefurn_expact = [$("#largefurn_expect").val(), $("#largefurn_actual").val()];
+        haul_expact = [$("#haul_expect").val(), $("#haul_actual").val()];
         
         expected = "[" + mattress_expact[0] + ", " + tire_expact[0] + ", " + tirerim_expact[0] + ", " + smallfurn_expact[0] + ", " + largefurn_expact[0] + ", " + haul_expact[0] + "]";
         actual = "[" + mattress_expact[1] + ", " + tire_expact[1] + ", " + tirerim_expact[1] + ", " + smallfurn_expact[1] + ", " + largefurn_expact[1] + ", " + haul_expact[1] + "]";
