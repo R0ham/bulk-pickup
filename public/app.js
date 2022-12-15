@@ -210,12 +210,16 @@ $(document).ready(function() {
             [smallfurn_expact[0], smallfurn_expact[1]],
             [largefurn_expact[0], largefurn_expact[1]]]
         } else if ($("#property_owner").val() == "") {
-            items = [[mattress_expact[0], mattress_expact[1]], 
-            [tire_expact[0], tire_expact[1]],
-            [tirerim_expact[0], tirerim_expact[1]],
-            [smallfurn_expact[0], smallfurn_expact[1]],
-            [largefurn_expact[0], largefurn_expact[1]],
-            [haul_expact[0], haul_expact[1]]]
+            // items = [
+            //     [mattress_expact[0], mattress_expact[1]], 
+            //     [tire_expact[0], tire_expact[1]],
+            //     [tirerim_expact[0], tirerim_expact[1]],
+            //     [smallfurn_expact[0], smallfurn_expact[1]],
+            //     [largefurn_expact[0], largefurn_expact[1]],
+            //     [haul_expact[0], haul_expact[1]]
+            // ]
+
+            items = [mattress_expact[0], tire_expact[0], tirerim_expact[0], smallfurn_expact[0], largefurn_expact[0], haul_expact[0]]
         }
         
         /*
@@ -232,7 +236,7 @@ $(document).ready(function() {
         //     items = "None";
         // }
 */
-        // console.log(items);
+        console.log(items);
         return items;
     }
     
@@ -345,6 +349,8 @@ $(document).ready(function() {
 
         if (valid_input == true) {
             item_desc = stringifyItems();
+            
+            
             let request = {
                 MAT: localStorage.getItem("mode").toLowerCase(),
                 ID: parseInt($("#id").val()), //for edit
@@ -361,6 +367,7 @@ $(document).ready(function() {
                 DRIVER: $.trim($("#driver").val().toLowerCase()),
                 DEPARTMENT: $("#department").val().toLowerCase(),
                 EXPECTEDITEMS: item_desc,
+                // ACTUALITEMS: item_desc,
                 PROPOWNER: $("#property_owner").val().toLowerCase(),
                 ADDINFO: $.trim($("#additional_details").val()),
                 ORIGIN: $("#origin").val()
