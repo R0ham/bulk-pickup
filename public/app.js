@@ -199,10 +199,11 @@ $(document).ready(function() {
         tirerim_expact = [$("#rim_expect").val(), $("#rim_actual").val()];
         smallfurn_expact = [$("#smallfurn_expect").val(), $("#smallfurn_actual").val()];
         largefurn_expact = [$("#largefurn_expect").val(), $("#largefurn_actual").val()];
+        other_expact = [$("#other_expect").val(), $("#other_actual").val()];
         haul_expact = [$("#haul_expect").val(), $("#haul_actual").val()];
         
-        expected = "[" + mattress_expact[0] + ", " + tire_expact[0] + ", " + tirerim_expact[0] + ", " + smallfurn_expact[0] + ", " + largefurn_expact[0] + ", " + haul_expact[0] + "]";
-        actual = "[" + mattress_expact[1] + ", " + tire_expact[1] + ", " + tirerim_expact[1] + ", " + smallfurn_expact[1] + ", " + largefurn_expact[1] + ", " + haul_expact[1] + "]";
+        expected = "[" + mattress_expact[0] + ", " + tire_expact[0] + ", " + tirerim_expact[0] + ", " + smallfurn_expact[0] + ", " + largefurn_expact[0] + ", " + other_expact[0] + ", " + haul_expact[0] + "]";
+        actual = "[" + mattress_expact[1] + ", " + tire_expact[1] + ", " + tirerim_expact[1] + ", " + smallfurn_expact[1] + ", " + largefurn_expact[1] + ", " + other_expact[1] + ", " + haul_expact[1] + "]";
 
         // if ($("#property_owner").val() == "owner") {
         //     items = [haul_expact[0], haul_expact[1]]
@@ -591,21 +592,34 @@ function output_to_html(data) {
         let expected_arr = JSON.parse(row_data.EXPECTEDITEMS);
         let actual_arr = JSON.parse(row_data.ACTUALITEMS);
         
-        $("#mattress_expect").val(expected_arr[0]);
-        $("#mattress_actual").val(actual_arr[0]);
+        if (expected_arr.length == 7) {
+            $("#mattress_expect").val(expected_arr[0]);
+            $("#mattress_actual").val(actual_arr[0]);
 
-        $("#mattress_expect").val(expected_arr[0]);
-        $("#mattress_actual").val(actual_arr[0]);
+            $("#tire_expect").val(expected_arr[1]);
+            $("#tire_actual").val(actual_arr[1]);
 
-        $("#mattress_expect").val(expected_arr[0]);
-        $("#mattress_actual").val(actual_arr[0]);
+            $("#rim_expect").val(expected_arr[2]);
+            $("#rim_actual").val(actual_arr[2]);
 
-        $("#mattress_expect").val(expected_arr[0]);
-        $("#mattress_actual").val(actual_arr[0]);
+            $("#smallfurn_expect").val(expected_arr[3]);
+            $("#smallfurn_actual").val(actual_arr[3]);
+
+            $("#largefurn_expect").val(expected_arr[4]);
+            $("#largefurn_actual").val(actual_arr[4]);
+
+            $("#other_expect").val(expected_arr[5]);
+            $("#other_actual").val(actual_arr[5]);
+
+            $("#haul_expect").val(expected_arr[6]);
+            $("#haul_actual").val(actual_arr[6]);
+        }
+
         // console.log(JSON.parse(row_data.EXPECTEDITEMS));
         // console.log(JSON.parse(row_data.ACTUALITEMS));
 
 
+        // EDIT page styling
         $(".exit").show();
         $("#create_edit").val("edit");
         $("#create_edit").attr("type", "submit");
