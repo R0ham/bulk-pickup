@@ -99,6 +99,7 @@ app.post("/create", (req, res) => {
 
 app.post("/edit", (req, res) => {
     // console.log(req.body.LNAME);
+    console.log("EDIT");
     console.log(req.body);
 
 
