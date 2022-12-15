@@ -79,8 +79,9 @@ app.post("/create", (req, res) => {
         request.input('PROPOWNER', sql.VarChar, req.body.PROPOWNER);
         request.input('ADDINFO', sql.VarChar, req.body.ADDINFO);
         request.input('EXPECTEDITEMS', sql.VarChar, req.body.EXPECTEDITEMS);
+        request.input('ACTUALITEMS', sql.VarChar, req.body.ACTUALITEMS);
         request.input('ORIGIN', sql.VarChar, req.body.ORIGIN);
-        request.query(`insert into ${table_name} (MAT, DEPARTMENT, DRIVER, DATESCHED, DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, PROPOWNER, ADDINFO, EXPECTEDITEMS, ORIGIN) values(@MAT, @DEPARTMENT, @DRIVER, @DATESCHED, @DATEPICK, @ZON, @LOCA, @SIDEST, @STREET, @HOUSENUM, @LNAME, @DATECALL, @PHONE, @PROPOWNER, @ADDINFO, @EXPECTEDITEMS, @ORIGIN)`, (err, result) => {
+        request.query(`insert into ${table_name} (MAT, DEPARTMENT, DRIVER, DATESCHED, DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, PROPOWNER, ADDINFO, EXPECTEDITEMS, ACTUALITEMS, ORIGIN) values(@MAT, @DEPARTMENT, @DRIVER, @DATESCHED, @DATEPICK, @ZON, @LOCA, @SIDEST, @STREET, @HOUSENUM, @LNAME, @DATECALL, @PHONE, @PROPOWNER, @ADDINFO, @EXPECTEDITEMS, @ACTUALITEMS, @ORIGIN)`, (err, result) => {
         
             if (err) {
                 console.log(err);
@@ -119,14 +120,11 @@ app.post("/edit", (req, res) => {
                         PROPOWNER = '${req.body.PROPOWNER}',
                         ORIGIN = '${req.body.ORIGIN}',
                         EXPECTEDITEMS = '${req.body.EXPECTEDITEMS}',
-                        
+                        ACTUALITEMS = '${req.body.EXPECTEDITEMS}',
                         ADDINFO = '${req.body.ADDINFO}'
 
                         where ID = ${req.body.ID}
                         `, function (err, data) {
-        
-                        // EXPECTEDITEMS = '${req.body.EXPECTEDITEMS}',
-                        // ACTUALITEMS = '${req.body.ACTUALITEMS}',
 
             if (err) {
                 console.log(err);

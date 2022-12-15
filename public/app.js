@@ -219,7 +219,8 @@ $(document).ready(function() {
             //     [haul_expact[0], haul_expact[1]]
             // ]
 
-            items = "[" + mattress_expact[0] + ", " + tire_expact[0] + ", " + tirerim_expact[0] + ", " + smallfurn_expact[0] + ", " + largefurn_expact[0] + ", " + haul_expact[0] + "]";
+            expected = "[" + mattress_expact[0] + ", " + tire_expact[0] + ", " + tirerim_expact[0] + ", " + smallfurn_expact[0] + ", " + largefurn_expact[0] + ", " + haul_expact[0] + "]";
+            actual = "[" + mattress_expact[1] + ", " + tire_expact[1] + ", " + tirerim_expact[1] + ", " + smallfurn_expact[1] + ", " + largefurn_expact[1] + ", " + haul_expact[1] + "]";
         }
         
         /*
@@ -237,7 +238,7 @@ $(document).ready(function() {
         // }
 */
         console.log(items);
-        return items;
+        return expected, actual;
     }
     
     $("#property_owner").change(function() {
@@ -348,8 +349,7 @@ $(document).ready(function() {
 
 
         if (valid_input == true) {
-            item_desc = stringifyItems();
-            
+            expected_items, actual_items = stringifyItems();
             
             let request = {
                 MAT: localStorage.getItem("mode").toLowerCase(),
@@ -366,8 +366,8 @@ $(document).ready(function() {
                 SIDEST: $.trim($("#side_street").val().toLowerCase()),
                 DRIVER: $.trim($("#driver").val().toLowerCase()),
                 DEPARTMENT: $("#department").val().toLowerCase(),
-                EXPECTEDITEMS: item_desc,
-                // ACTUALITEMS: item_desc,
+                EXPECTEDITEMS: expected_items,
+                ACTUALITEMS: actual_items,
                 PROPOWNER: $("#property_owner").val().toLowerCase(),
                 ADDINFO: $.trim($("#additional_details").val()),
                 ORIGIN: $("#origin").val()
