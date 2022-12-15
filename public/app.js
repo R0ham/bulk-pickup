@@ -219,7 +219,7 @@ $(document).ready(function() {
             //     [haul_expact[0], haul_expact[1]]
             // ]
 
-            items = [mattress_expact[0], tire_expact[0], tirerim_expact[0], smallfurn_expact[0], largefurn_expact[0], haul_expact[0]]
+            items = "[" + mattress_expact[0] + ", " + tire_expact[0] + ", " + tirerim_expact[0] + ", " + smallfurn_expact[0] + ", " + largefurn_expact[0] + ", " + haul_expact[0] + "]";
         }
         
         /*

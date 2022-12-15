@@ -118,6 +118,7 @@ app.post("/edit", (req, res) => {
                         PHONE = '${req.body.PHONE}',
                         PROPOWNER = '${req.body.PROPOWNER}',
                         ORIGIN = '${req.body.ORIGIN}',
+                        EXPECTEDITEMS = '${req.body.EXPECTEDITEMS}',
                         
                         ADDINFO = '${req.body.ADDINFO}'
 
