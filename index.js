@@ -218,7 +218,7 @@ app.post("/view", (req, res) => {
 });
 
 app.post("/search", (req, res) => {
-    console.log("SEARCH");
+    console.log("SEARCH for", req.body.query);
 
     var search_matches = index.search(req.body.query, {
         // fields: {

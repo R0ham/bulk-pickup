@@ -584,9 +584,13 @@ function output_to_html(data) {
         $("#origin").val(row_data.ORIGIN);
 
         $(".exit").show();
+        $(".create").show();
         $("#create_edit").val("edit");
         $("#create_edit").attr("type", "submit");
         $("#delete").show();
+
+        $(".search").hide();
+        $(".export").hide();
 
         $("body").css("background-color", "#eee");
         // $("body").css("background-color", "var(--active-bg-color)");
