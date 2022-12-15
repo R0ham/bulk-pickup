@@ -27,6 +27,7 @@ var config = {
     // password: process.env.DB_PWD,
     // database: process.env.DB_NAME,
     options: {
+        encrypt: false,
         trustServerCertificate: true
     }
 };
@@ -162,6 +163,7 @@ app.post("/delete", (req, res) => {
 });
 
 app.post("/view", (req, res) => {
+    console.log("VIEW ", req.body.MAT);
 
     // connect to your database
     sql.connect(config, function (err) {
@@ -218,7 +220,7 @@ app.post("/view", (req, res) => {
 });
 
 app.post("/search", (req, res) => {
-    console.log("SEARCH for", req.body.query);
+    console.log("-SEARCH for", req.body.query);
 
     var search_matches = index.search(req.body.query, {
         // fields: {
