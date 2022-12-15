@@ -59,7 +59,7 @@ app.get("/", (req, res) => {
 
 app.post("/create", (req, res) => {
     console.log("CREATE");
-    // console.log(req.body);
+    console.log(req.body);
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
@@ -101,6 +101,7 @@ app.post("/edit", (req, res) => {
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
+        
         request.query(`update ${table_name} set
                         MAT = '${req.body.MAT}',
                         DEPARTMENT = '${req.body.DEPARTMENT}',

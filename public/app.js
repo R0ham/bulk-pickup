@@ -202,20 +202,20 @@ $(document).ready(function() {
         haul_expact = [$("#haul_expect").val(), $("#haul_actual").val()]
         
         if ($("#property_owner").val() == "owner") {
-            items = "Hauls: Expected(" + haul_expact[0] + ") Actual(" + haul_expact[1] + ")"
+            items = [haul_expact[0], haul_expact[1]]
         } else if ($("#property_owner").val() == "tenant") {
-            items = "Mattress: Expected(" + mattress_expact[0] + ") Actual(" + mattress_expact[1] + ")\n" +
-            "Tire no rim: Expected(" + tire_expact[0] + ") Actual(" + tire_expact[1] + ")\n" +
-            "Tire with rim: Expected(" + tirerim_expact[0] + ") Actual(" + tirerim_expact[1] + ")\n" +
-            "Small furniture: Expected(" + smallfurn_expact[0] + ") Actual(" + smallfurn_expact[1] + ")\n" +
-            "Large furniture: Expected(" + largefurn_expact[0] + ") Actual(" + largefurn_expact[1] + ")\n"
+            items = [[mattress_expact[0], mattress_expact[1]], 
+            [tire_expact[0], tire_expact[1]],
+            [tirerim_expact[0], tirerim_expact[1]],
+            [smallfurn_expact[0], smallfurn_expact[1]],
+            [largefurn_expact[0], largefurn_expact[1]]]
         } else if ($("#property_owner").val() == "") {
-            items = "Mattress: Expected(" + mattress_expact[0] + ") Actual(" + mattress_expact[1] + ")\n" +
-            "Tire no rim: Expected(" + tire_expact[0] + ") Actual(" + tire_expact[1] + ")\n" +
-            "Tire with rim: Expected(" + tirerim_expact[0] + ") Actual(" + tirerim_expact[1] + ")\n" +
-            "Small furniture: Expected(" + smallfurn_expact[0] + ") Actual(" + smallfurn_expact[1] + ")\n" +
-            "Large furniture: Expected(" + largefurn_expact[0] + ") Actual(" + largefurn_expact[1] + ")\n" +
-            "Hauls: Expected(" + haul_expact[0] + ") Actual(" + haul_expact[1] + ")"
+            items = [[mattress_expact[0], mattress_expact[1]], 
+            [tire_expact[0], tire_expact[1]],
+            [tirerim_expact[0], tirerim_expact[1]],
+            [smallfurn_expact[0], smallfurn_expact[1]],
+            [largefurn_expact[0], largefurn_expact[1]],
+            [haul_expact[0], haul_expact[1]]]
         }
         
         /*
