@@ -568,7 +568,7 @@ function output_to_html(data) {
     // EDIT
     table.on("rowClick", function(e, row){
         var row_data = row.getData();
-        console.log(row_data);
+        // console.log(row_data);
 
         $("#id").val(row_data.ID);
 
@@ -584,11 +584,27 @@ function output_to_html(data) {
         $("#side_street").val(row_data.SIDEST);
         $("#driver").val(row_data.DRIVER);
         $("#department").val(row_data.DEPARTMENT);
-        // $("#department").val(row_data.EXPECTEDITEMS);
-        // $("#department").val(row_data.ACTUALITEMS);
         $("#property_owner").val(row_data.PROPOWNER);
         $("#additional_details").val(row_data.ADDINFO);
         $("#origin").val(row_data.ORIGIN);
+
+        let expected_arr = JSON.parse(row_data.EXPECTEDITEMS);
+        let actual_arr = JSON.parse(row_data.ACTUALITEMS);
+        
+        $("#mattress_expect").val(expected_arr[0]);
+        $("#mattress_actual").val(actual_arr[0]);
+
+        $("#mattress_expect").val(expected_arr[0]);
+        $("#mattress_actual").val(actual_arr[0]);
+
+        $("#mattress_expect").val(expected_arr[0]);
+        $("#mattress_actual").val(actual_arr[0]);
+
+        $("#mattress_expect").val(expected_arr[0]);
+        $("#mattress_actual").val(actual_arr[0]);
+        // console.log(JSON.parse(row_data.EXPECTEDITEMS));
+        // console.log(JSON.parse(row_data.ACTUALITEMS));
+
 
         $(".exit").show();
         $("#create_edit").val("edit");
