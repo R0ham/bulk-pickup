@@ -9,7 +9,6 @@
     --brush-active-bg-color: #14ACA2;
     --brush-active-text-color: #ffffff;
 
-    --hover-color: #ddd;
     --accent-color: #eee;
 
     --bg-color: var(--trash-bg-color);
@@ -39,8 +38,8 @@ main {
 }
 
 .btn-primary {
-    background-color: var(--active-bg-color);
-    border-color: var(--active-bg-color);
+/*    background-color: var(--active-bg-color);*/
+/*    border-color: var(--active-bg-color);*/
 }
 
 .btn:hover {
@@ -123,7 +122,7 @@ main {
 
 
 input:not(.is-invalid), select:not(.is-invalid), textarea:not(.is-invalid) {
-    border-color: #C1C1B8 !important;
+/*    border-color: #C1C1B8 !important;*/
 /*    background-color: #fff !important;*/
 }
 
@@ -133,7 +132,7 @@ input:not(.is-invalid), select:not(.is-invalid), textarea:not(.is-invalid) {
 }
 
 .itemized_list .input-group-text {
-    border-color: #C1C1B8 !important;
+/*    border-color: #C1C1B8 !important;*/
     width: 200px;
     display: block;
     text-align: right;
