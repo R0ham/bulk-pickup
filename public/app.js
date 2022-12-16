@@ -237,7 +237,7 @@ $(document).ready(function() {
         // console.log(localStorage.getItem("tab"));
     }
 
-    function activate_export() {
+    function activate_export() {        
         reset_tabs();
         $(".export").show();
         $("#nav_export").css("background-color", "var(--active-bg-color)");
@@ -661,6 +661,7 @@ $(document).ready(function() {
                 $("#view_status").text("Displaying all requests in zone " + zone + "...");
                 table.setFilter([
                     {field:"ZON", type:"=", value:zone},
+                    // {field:"DATEPICK", type:"=", value:""},
                 ]);
                 break;
             // show all matching date requests
@@ -668,6 +669,7 @@ $(document).ready(function() {
                 $("#view_status").text("Displaying all requests with scheduled date " + date + "...");
                 table.setFilter([
                     {field:"DATESCHED", type:"=", value:date},
+                    // {field:"DATEPICK", type:"=", value:""},
                 ]);
                 break;
             // show all matching zone and date requests
@@ -676,8 +678,16 @@ $(document).ready(function() {
                 table.setFilter([
                     {field:"ZON", type:"=", value:zone},
                     {field:"DATESCHED", type:"=", value:date},
+                    // {field:"DATEPICK", type:"=", value:""},
                 ]);
                 break;
+            // show all requests
+            // default:
+                // reset_filter();
+                // table.setFilter([
+                //     {field:"DATEPICK", type:"=", value:""},
+                // ]);
+
         }
     });
 
