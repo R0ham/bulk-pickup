@@ -652,7 +652,14 @@ $(document).ready(function() {
         }
     });
 
+    $("#date_scheduled_export").change(function() {
+        var table = Tabulator.findTable(".view")[0];
 
+        switch ($(this).val()) {
+            default:
+                table.setFilter("DATESCHED", "=", $(this).val());
+        }
+    });
 
 
     // function filter_zone() {
