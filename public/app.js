@@ -671,7 +671,7 @@ $(document).ready(function() {
         let zone = $("#zone_export").val();
         let date = $("#date_scheduled_export").val();
 
-        switch ($("#zone_export").val() or $("#date_scheduled_export").val()) {
+        switch ($("#zone_export").val() || $("#date_scheduled_export").val()) {
             case (zone == "all")
                 //show all zones by clearing filter
                 reset_filter();
