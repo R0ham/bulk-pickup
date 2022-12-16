@@ -66,31 +66,35 @@ $(document).ready(function() {
         $("#additional_details").val(row_data.ADDINFO);
         $("#origin").val(row_data.ORIGIN);
 
-        let expected_arr = JSON.parse(row_data.EXPECTEDITEMS);
-        let actual_arr = JSON.parse(row_data.ACTUALITEMS);
-        
-        if (expected_arr.length == 7) {
-            $("#mattress_expect").val(expected_arr[0]);
-            $("#mattress_actual").val(actual_arr[0]);
+        if (row_data.EXPECTEDITEMS[0] == "[") {
+            let expected_arr = JSON.parse(row_data.EXPECTEDITEMS);
+            let actual_arr = JSON.parse(row_data.ACTUALITEMS);
 
-            $("#tire_expect").val(expected_arr[1]);
-            $("#tire_actual").val(actual_arr[1]);
-
-            $("#rim_expect").val(expected_arr[2]);
-            $("#rim_actual").val(actual_arr[2]);
-
-            $("#smallfurn_expect").val(expected_arr[3]);
-            $("#smallfurn_actual").val(actual_arr[3]);
-
-            $("#largefurn_expect").val(expected_arr[4]);
-            $("#largefurn_actual").val(actual_arr[4]);
-
-            $("#other_expect").val(expected_arr[5]);
-            $("#other_actual").val(actual_arr[5]);
-
-            $("#haul_expect").val(expected_arr[6]);
-            $("#haul_actual").val(actual_arr[6]);
+            if (expected_arr.length == 7) {
+                $("#mattress_expect").val(expected_arr[0]);
+                $("#mattress_actual").val(actual_arr[0]);
+    
+                $("#tire_expect").val(expected_arr[1]);
+                $("#tire_actual").val(actual_arr[1]);
+    
+                $("#rim_expect").val(expected_arr[2]);
+                $("#rim_actual").val(actual_arr[2]);
+    
+                $("#smallfurn_expect").val(expected_arr[3]);
+                $("#smallfurn_actual").val(actual_arr[3]);
+    
+                $("#largefurn_expect").val(expected_arr[4]);
+                $("#largefurn_actual").val(actual_arr[4]);
+    
+                $("#other_expect").val(expected_arr[5]);
+                $("#other_actual").val(actual_arr[5]);
+    
+                $("#haul_expect").val(expected_arr[6]);
+                $("#haul_actual").val(actual_arr[6]);
+            }
         }
+        
+
 
         // console.log(JSON.parse(row_data.EXPECTEDITEMS));
         // console.log(JSON.parse(row_data.ACTUALITEMS));
