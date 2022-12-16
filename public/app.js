@@ -149,6 +149,7 @@ $(document).ready(function() {
         $("#dept_street").attr("selected", false);
         reset_filter();
         localStorage.setItem("mode", "trash");
+        view();
         // if (localStorage.getItem("tab") == "export") {
         //     zoneChange();
         // }
@@ -169,6 +170,7 @@ $(document).ready(function() {
         $("#dept_street").attr("selected", true);
         reset_filter();
         localStorage.setItem("mode", "brush");
+        view();
         // if(localStorage.getItem("tab") == "export"){
         //     zoneChange();
         // }
