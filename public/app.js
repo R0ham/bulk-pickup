@@ -424,7 +424,7 @@ $(document).ready(function() {
         if (new Date($("#date_picked").val()) > new Date()) {
             $("#date_picked").addClass("is-invalid");
             valid_input = false;
-        } else if (parseInt(pick_year[0]) != curr_year) {
+        } else if (parseInt(pick_year[0]) != curr_year && pick_year != "") {
             $("#date_picked").addClass("is-invalid");
             valid_input = false;
         }
@@ -676,7 +676,7 @@ $(document).ready(function() {
             let exportPDF = document.getElementsByClassName("create")[0];
             html2pdf(exportPDF);
             // $(".create").hide();
-            
+
             // console.log(row_data);
             // rows[i].click();
         }
