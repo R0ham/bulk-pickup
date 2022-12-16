@@ -101,8 +101,8 @@ $(document).ready(function() {
     function reset_filter() {
         $("#search_text").val(""); //clears search bar
 
-        var table = Tabulator.findTable(".view")[0];
-        if (table) {
+        if ($(".view").hasClass("tabulator")) {
+            var table = Tabulator.findTable(".view")[0];
             table.clearFilter();
             $("#view_status").text("Displaying all requests....");
         }
