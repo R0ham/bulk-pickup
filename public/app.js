@@ -796,6 +796,39 @@ $(document).ready(function() {
         }
     });
 
+
+    $("#incomplete_toggle").click(function() {
+        $("#incomplete_toggle").toggleClass("active");
+    });
+
+
+    function output_to_html(data) {
+
+        $("#view_status").text("Displaying all requests....");
+
+        // update data
+        var table = Tabulator.findTable(".view")[0];
+        table.replaceData(data);
+
+    }
+
+
+    function view() {
+
+        request = {
+            MAT: localStorage.getItem("mode")
+        }
+
+        $.post("/view", request, function(data, status) {
+            output_to_html(data);
+        });
+
+        // test code
+        $.getJSON("testdata_large.json", function(data) {
+            output_to_html(data);
+        });
+    }
+
 });
 
 // //delete item
@@ -805,32 +838,7 @@ $(document).ready(function() {
 // }
 
 // Request Function Definitions
-function output_to_html(data) {
 
-    $("#view_status").text("Displaying all requests....");
-
-    // update data
-    var table = Tabulator.findTable(".view")[0];
-    table.replaceData(data);
-
-}
-
-
-function view() {
-
-    request = {
-        MAT: localStorage.getItem("mode")
-    }
-
-    $.post("/view", request, function(data, status) {
-        output_to_html(data);
-    });
-
-    // test code
-    $.getJSON("testdata_large.json", function(data) {
-        output_to_html(data);
-    });
-}
 
 
 // function zoneChange() {
