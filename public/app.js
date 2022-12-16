@@ -840,10 +840,10 @@ $(document).ready(function() {
             output_to_html(data);
         });
 
-        // test code
-        $.getJSON("testdata_large.json", function(data) {
-            output_to_html(data);
-        });
+        // // test code
+        // $.getJSON("testdata_large.json", function(data) {
+        //     output_to_html(data);
+        // });
     }
 
 });

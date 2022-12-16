@@ -42,7 +42,7 @@ main {
 /*    border-color: var(--active-bg-color);*/
 }
 
-.btn:hover {
+.toggle .btn:hover, .btn:hover {
     background-color: var(--bg-color);
     border-color: var(--active-bg-color);
     color: var(--active-bg-color);
