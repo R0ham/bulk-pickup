@@ -125,7 +125,7 @@
                         <input type="text" id="lname" class="form-control" placeholder="last name" maxlength="50">
                         <label for="lname">last name</label>
                         <div class="invalid-feedback">
-                            Don't include spaces or numbers.
+                            Don't include symbols, spaces or numbers.
                         </div>
                     </div>
                 </div>
@@ -270,6 +270,9 @@
                     <div class="form-floating">
                         <input type="date" id="date_picked" class="form-control">
                         <label for="date_picked">date picked up</label>
+                        <div class="invalid-feedback">
+                            Enter a valid date from this year. Cannot be in the future.
+                        </div>
                     </div>
                 </div>
                 <div class="col-auto">

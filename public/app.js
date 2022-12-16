@@ -405,17 +405,27 @@ $(document).ready(function() {
         //INPUT VALIDATION
         valid_input = true;
 
+        let curr_year = new Date().getFullYear();
+
         //datecall
         var call_year = $("#date_call").val().split("-");
-        let curr_date = new Date().getFullYear();
         if ($("#date_call").val() == "") {
             // alert("Please fill in 'Date Received'");
             $("#date_call").addClass("is-invalid");
             valid_input = false;
-        }
-        else if (parseInt(call_year[0]) != curr_date) {
+        } else if (parseInt(call_year[0]) != curr_year) {
             // alert("Invalid 'Date Received'");
             $("#date_call").addClass("is-invalid");
+            valid_input = false;
+        }
+
+        //datepicked
+        var pick_year = $("#date_picked").val().split("-");
+        if (new Date($("#date_picked").val()) > new Date()) {
+            $("#date_picked").addClass("is-invalid");
+            valid_input = false;
+        } else if (parseInt(pick_year[0]) != curr_year) {
+            $("#date_picked").addClass("is-invalid");
             valid_input = false;
         }
 
@@ -722,10 +732,10 @@ function view() {
         output_to_html(data);
     });
 
-    // // test code
-    // $.getJSON("testdata_large.json", function(data) {
-    //     output_to_html(data);
-    // });
+    // test code
+    $.getJSON("testdata_large.json", function(data) {
+        output_to_html(data);
+    });
 }
 
 
