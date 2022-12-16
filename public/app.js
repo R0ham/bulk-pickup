@@ -142,6 +142,7 @@ $(document).ready(function() {
 
         if ($(".view").hasClass("tabulator")) {
             var table = Tabulator.findTable(".view")[0];
+            table.clearHeaderFilter();
 
             if ($("#incomplete_toggle").hasClass("active")) {
                 table.setFilter("DATEPICK", "=", "");
