@@ -218,7 +218,7 @@ $(document).ready(function() {
         $(".nav_buttons li").css("color", "var(--text-color)");
         $(".exit").hide();
         $("#delete").hide();
-        reset_filter();
+        // reset_filter();
     }
 
     function activate_create() {
