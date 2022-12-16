@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>dpw-app</title>
+    <title>Bulk Pickup</title>
    
     <!-- jquery -->
     <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
@@ -41,10 +41,10 @@
             <li class="nav_first_block">
                 <div class="toggle">
                     <input type="radio" class="btn-check" name="options" id="trash" autocomplete="off">
-                    <label class="btn btn-outline-secondary" for="trash">Trash</label>
+                    <label class="btn btn-outline-dark" for="trash">Trash</label>
                     
                     <input type="radio" class="btn-check" name="options" id="brush" autocomplete="off">
-                    <label class="btn btn-outline-secondary" for="brush">Brush</label>
+                    <label class="btn btn-outline-dark" for="brush">Brush</label>
                 </div>
                 <div class="nav_title">
                     <h1>Department of Public Works</h1>
@@ -88,7 +88,7 @@
         <form class="create">
             <input class="visually-hidden" disabled readonly type="number" id="id" class="form-control" placeholder="id">
 
-            <div class="row">
+            <div class="row g-3">
                 <div class="col-auto">
                     <div class="form-floating">
                         <select id="origin" class="form-select">
@@ -119,19 +119,19 @@
                 </div>
             </div>
 
-            <div class="row">
+            <div class="row g-3">
                 <div class="col-auto">
                     <div class="form-floating">
-                        <input type="text" id="lname" class="form-control" placeholder="last name" maxlength="50">
+                        <input type="text" id="lname" class="form-control" maxlength="50">
                         <label for="lname">last name</label>
                         <div class="invalid-feedback">
-                            Don't include spaces or numbers.
+                            Don't include symbols, spaces or numbers.
                         </div>
                     </div>
                 </div>
                 <div class="col-auto">
                     <div class="form-floating">
-                        <input type="tel" id="phone" class="form-control" placeholder="phone number" maxlength="14">
+                        <input type="tel" id="phone" class="form-control" maxlength="14">
                         <label for="phone">phone number</label>
                         <div class="invalid-feedback">
                             Incomplete phone number.
@@ -150,7 +150,7 @@
                 </div>
             </div>
 
-            <div class="row">
+            <div class="row g-3">
                 <div class="col-auto">
                     <div class="form-floating">
                         <select id="front_rear" class="form-select">
@@ -163,7 +163,7 @@
                 </div>
                 <div class="col-auto">
                     <div class="form-floating">
-                        <input type="text" id="house" class="form-control" placeholder="house number" maxlength="50">
+                        <input type="text" id="house" class="form-control" maxlength="50">
                         <label for="house">house #</label>
                         <div class="invalid-feedback">
                             Enter a number.
@@ -172,7 +172,7 @@
                 </div>
                 <div class="col-auto">
                     <div class="form-floating">
-                        <input type="text" id="street" class="form-control" placeholder="street name" maxlength="50">
+                        <input type="text" id="street" class="form-control" maxlength="50">
                         <label for="street">street name</label>
                         <div class="invalid-feedback">
                             Enter a street.
@@ -181,14 +181,14 @@
                 </div>
                 <div class="col-auto">
                     <div class="form-floating">
-                        <input type="text" id="side_street" class="form-control" placeholder="side street" maxlength="50">
+                        <input type="text" id="side_street" class="form-control" maxlength="50">
                         <label for="side_street">side street</label>            
                     </div>
                 </div>
             </div>
 
             <!--ITEMIZED LIST-->
-            <div class="row">
+            <div class="row g-3">
                 <div class="col-auto itemized_list">
                     <div class="input-group itemized_list_headers">
                         <label class="first_label"></label>
@@ -233,7 +233,7 @@
                 </div>
             </div>
 
-            <div class="row">
+            <div class="row g-3">
                 <div class="col-auto">
                     <div class="form-floating">
                         <select id="zone" class="form-select">
@@ -259,30 +259,33 @@
                 </div>
                 <div class="col-auto">
                     <div class="form-floating">
-                        <input type="text" id="driver" class="form-control" placeholder="driver" maxlength="50">
+                        <input type="text" id="driver" class="form-control" maxlength="50">
                         <label for="driver">driver</label>
                     </div>
                 </div>
             </div>
 
-            <div class="row">
+            <div class="row g-3">
                 <div class="col-auto">
                     <div class="form-floating">
                         <input type="date" id="date_picked" class="form-control">
                         <label for="date_picked">date picked up</label>
+                        <div class="invalid-feedback">
+                            Enter a valid date from this year. Cannot be in the future.
+                        </div>
                     </div>
                 </div>
                 <div class="col-auto">
                     <div class="form-floating">
-                        <textarea class="form-control" id="additional_details" placeholder="additional details"></textarea>
+                        <textarea class="form-control" id="additional_details"></textarea>
                         <label for="additional_details">additional details</label>
                     </div>
                 </div>
             </div>
 
-            <div class="row">
+            <div class="row g-3">
                 <div class="col-auto">
-                    <input id="create_edit" class="btn btn-primary" type="reset" value="create">
+                    <input id="create_edit" class="btn btn-primary me-md-2" type="reset" value="create">
                     <input id="delete" class="btn btn-outline-danger" type="submit" value="delete">
                 </div>
             </div>
@@ -299,7 +302,7 @@
         <!-- EXPORT -->
         <form class="export">
 
-            <div class="row">
+            <div class="row g-3">
                 <div class="col-auto">
                     <div class="form-floating">
                         <select id="zone_export" class="form-select">
@@ -326,7 +329,7 @@
                 </div>
             </div>
 
-            <div class="row">
+            <div class="row g-3">
                 <div class="col-auto">
                     <input id="export_PDF" class="btn btn-primary" type="button" value="Download PDF">
                 </div>
@@ -334,7 +337,7 @@
 
 
 <!--             <form class="exportPDF">
-                <div class="row">            
+                <div class="row g-3">            
                     <div class="col-auto">
                         <div class="form-floating">
      
@@ -362,7 +365,7 @@
                     </div>
                 </div>
         
-                <div class="row">
+                <div class="row g-3">
                     <div class="col-auto">
                         <input id="exportPDF" class="btn btn-primary" type="button" value="Export to PDF">
                     </div>
@@ -372,7 +375,16 @@
         </form>
 
         <!-- VIEW (on all pages) -->
-        <h5 id="view_status">Displaying all requests....</h5>
+<!--         <h5 id="view_status"></h5>
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+            <button class="btn btn-outline-secondary me-md-2" type="button">group by zone</button>
+            <button id="incomplete_toggle" class="btn btn-outline-secondary active" type="button">show only incomplete</button>
+        </div> -->
+
+        <div class="view_header">
+            <h5 id="view_status"></h5>
+            <button id="incomplete_toggle" class="btn btn-outline-dark active" type="button">show only incomplete</button>
+        </div>
         <div class="view"></div>
         
         <script src="app.js"></script>

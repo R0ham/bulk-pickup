@@ -66,33 +66,36 @@ $(document).ready(function() {
         $("#additional_details").val(row_data.ADDINFO);
         $("#origin").val(row_data.ORIGIN);
 
-        if (row_data.EXPECTEDITEMS[0] == "[") {
-            let expected_arr = JSON.parse(row_data.EXPECTEDITEMS);
-            let actual_arr = JSON.parse(row_data.ACTUALITEMS);
+        if (row_data.EXPECTEDITEMS) {
+            if (row_data.EXPECTEDITEMS[0] == "[") {
+                let expected_arr = JSON.parse(row_data.EXPECTEDITEMS);
+                let actual_arr = JSON.parse(row_data.ACTUALITEMS);
 
-            if (expected_arr.length == 7) {
-                $("#mattress_expect").val(expected_arr[0]);
-                $("#mattress_actual").val(actual_arr[0]);
-    
-                $("#tire_expect").val(expected_arr[1]);
-                $("#tire_actual").val(actual_arr[1]);
-    
-                $("#rim_expect").val(expected_arr[2]);
-                $("#rim_actual").val(actual_arr[2]);
-    
-                $("#smallfurn_expect").val(expected_arr[3]);
-                $("#smallfurn_actual").val(actual_arr[3]);
-    
-                $("#largefurn_expect").val(expected_arr[4]);
-                $("#largefurn_actual").val(actual_arr[4]);
-    
-                $("#other_expect").val(expected_arr[5]);
-                $("#other_actual").val(actual_arr[5]);
-    
-                $("#haul_expect").val(expected_arr[6]);
-                $("#haul_actual").val(actual_arr[6]);
+                if (expected_arr.length == 7) {
+                    $("#mattress_expect").val(expected_arr[0]);
+                    $("#mattress_actual").val(actual_arr[0]);
+        
+                    $("#tire_expect").val(expected_arr[1]);
+                    $("#tire_actual").val(actual_arr[1]);
+        
+                    $("#rim_expect").val(expected_arr[2]);
+                    $("#rim_actual").val(actual_arr[2]);
+        
+                    $("#smallfurn_expect").val(expected_arr[3]);
+                    $("#smallfurn_actual").val(actual_arr[3]);
+        
+                    $("#largefurn_expect").val(expected_arr[4]);
+                    $("#largefurn_actual").val(actual_arr[4]);
+        
+                    $("#other_expect").val(expected_arr[5]);
+                    $("#other_actual").val(actual_arr[5]);
+        
+                    $("#haul_expect").val(expected_arr[6]);
+                    $("#haul_actual").val(actual_arr[6]);
+                }
             }
         }
+
         
 
 
@@ -110,10 +113,11 @@ $(document).ready(function() {
         $(".search").hide();
         $(".export").hide();
 
-        $("body").css("background-color", "#eee");
+        $(".is-invalid").removeClass("is-invalid");
+        $("body").css("background-color", "var(--accent-color)");
         // $("body").css("background-color", "var(--active-bg-color)");
         $(".navbar").hide();
-        $("#view_status").hide();
+        $(".view_header").hide();
         $(".view").hide();
         // $("body").append(row.getElement());
 
@@ -138,8 +142,19 @@ $(document).ready(function() {
 
         if ($(".view").hasClass("tabulator")) {
             var table = Tabulator.findTable(".view")[0];
-            table.clearFilter();
-            $("#view_status").text("Displaying all requests....");
+            table.clearSort();
+
+            if ($("#incomplete_toggle").hasClass("active")) {
+                table.setFilter("DATEPICK", "=", "");
+                $("#view_status").text("Displaying all incomplete requests....");
+            } else {
+                table.clearFilter();
+                $("#view_status").text("Displaying all requests....");
+            }
+
+        // $("#incomplete_toggle").toggleClass("active");
+
+
         }
     }
 
@@ -206,6 +221,8 @@ $(document).ready(function() {
     // Navbar Tabs //
     function reset_tabs() {
         $(".create").hide();
+        $("#create_edit").val("create");
+        $("#create_edit").attr("type", "reset");
         $(".search").hide();
         $("#search_text").val(""); //clears search bar
         $(".export").hide();
@@ -213,7 +230,7 @@ $(document).ready(function() {
         $(".nav_buttons li").css("color", "var(--text-color)");
         $(".exit").hide();
         $("#delete").hide();
-        reset_filter();
+        // reset_filter();
     }
 
     function activate_create() {
@@ -393,7 +410,26 @@ $(document).ready(function() {
     // })
 
     $(".exit").click(function() {
-        location.reload();
+        // location.reload();
+
+        $(".exit").hide();
+        $(".create")[0].reset();
+
+        let current_tab = localStorage.getItem("tab");
+        if (current_tab == "create") {
+            activate_create();
+        } else if (current_tab == "search") {
+            activate_search();
+        } else if (current_tab == "export") {
+            activate_export();
+        } else {
+            activate_create();
+        }
+
+        $("body").css("background-color", "var(--bg-color)");
+        $(".navbar").show();
+        $(".view_header").show();
+        $(".view").show();
     });
 
     $("#create_edit").click(function(event) {
@@ -405,17 +441,27 @@ $(document).ready(function() {
         //INPUT VALIDATION
         valid_input = true;
 
+        let curr_year = new Date().getFullYear();
+
         //datecall
         var call_year = $("#date_call").val().split("-");
-        let curr_date = new Date().getFullYear();
         if ($("#date_call").val() == "") {
             // alert("Please fill in 'Date Received'");
             $("#date_call").addClass("is-invalid");
             valid_input = false;
-        }
-        else if (parseInt(call_year[0]) != curr_date) {
+        } else if (parseInt(call_year[0]) != curr_year) {
             // alert("Invalid 'Date Received'");
             $("#date_call").addClass("is-invalid");
+            valid_input = false;
+        }
+
+        //datepicked
+        var pick_year = $("#date_picked").val().split("-");
+        if (new Date($("#date_picked").val()) > new Date()) {
+            $("#date_picked").addClass("is-invalid");
+            valid_input = false;
+        } else if (parseInt(pick_year[0]) != curr_year && pick_year != "") {
+            $("#date_picked").addClass("is-invalid");
             valid_input = false;
         }
 
@@ -574,14 +620,17 @@ $(document).ready(function() {
                     $("#view_status").text("Found " + matching_rows.length + " result(s) for " + query);
                     table.setFilter("ID", "in", matching_rows);
                 } else {
-                    $("#view_status").text("No results found for " + query + ". Displaying all requests....");
-                    table.clearFilter();
+                    // $("#view_status").text("No results found for " + query + ". Displaying all requests....");
+                    // table.clearFilter();
+                    reset_filter();
+                    $("#view_status").text("No results found for " + query + ". Restoring table....");
                 }
 
             });
         } else if (query == "") {
-            $("#view_status").text("Displaying all requests....");
-            table.clearFilter();
+            // $("#view_status").text("Displaying all requests....");
+            // table.clearFilter();
+            reset_filter();
         }
 
     });
@@ -646,6 +695,76 @@ $(document).ready(function() {
     // });
 
 
+    $("#export_PDF").click(function() {
+        //source: aspsnippets.com/Articles/Convert-Export-HTML-Table-to-PDF-file-using-JavaScript.aspx
+        
+        var table = Tabulator.findTable(".view")[0];
+        var rows = table.getRows("active");
+
+        console.log(rows);
+        for (var i = 0; i < rows.length; i++) {
+            // var rdata = rows[i].getData();
+
+            // $("#" + rdata.ID).click();
+            var row_element = rows[i].getElement();
+            console.log(row_element);
+
+            // document.getElement(row_element).click();
+            $(row_element).click();
+
+            let exportPDF = document.getElementsByClassName("create")[0];
+            html2pdf(exportPDF);
+            // $(".create").hide();
+
+            // console.log(row_data);
+            // rows[i].click();
+        }
+
+
+        // table.download("pdf", "data.pdf");
+
+            // for(var i = 0; i < rows.length; i++){
+            //     var row_data = rows[i].getData();
+            //     //var row_data = row.getData();
+            //     //console.log(row_data);
+
+            //     $("#id").val(row_data.ID);
+
+            //     $("#date_call").val(row_data.DATECALL);
+            //     $("#date_scheduled").val(row_data.DATESCHED);
+            //     $("#date_picked").val(row_data.DATEPICK);
+            //     // $("#zone").val(row_data.ZON);
+
+
+            //     $("#lname").val(row_data.LNAME);
+            //     $("#phone").val(row_data.PHONE);
+            //     $("#front_rear").val(row_data.LOCA);
+            //     $("#house").val(row_data.HOUSENUM);
+            //     $("#street").val(row_data.STREET);
+            //     $("#side_street").val(row_data.SIDEST);
+            //     $("#driver").val(row_data.DRIVER);
+            //     $("#department").val(row_data.DEPARTMENT);
+            //     // $("#department").val(row_data.EXPECTEDITEMS);
+            //     // $("#department").val(row_data.ACTUALITEMS);
+            //     $("#property_owner").val(row_data.PROPOWNER);
+            //     $("#additional_details").val(row_data.ADDINFO);
+            //     $("#origin").val(row_data.ORIGIN);
+            
+            //     $(".create").show();
+            //     let exportPDF = document.getElementsByClassName('create')[0];
+            //     //exportPDF.onclick = (e) => 
+            //     html2pdf(exportPDF);
+            //     //i = rows.length;
+            //     //location.reload();
+            // }
+            // $(".create").hide();
+        //location.reload();
+        
+         
+       
+    
+    });
+
     $("#zone_export, #date_scheduled_export").change(function() {
         var table = Tabulator.findTable(".view")[0];
 
@@ -659,24 +778,24 @@ $(document).ready(function() {
                 break;
             // show all matching zone requests
             case (zone != "all" && date == ""):
-                $("#view_status").text("Displaying all requests in zone " + zone + "...");
-                table.setFilter([
+                $("#view_status").text("Filtering for zone " + zone + "...");
+                table.addFilter([
                     {field:"ZON", type:"=", value:zone},
                     // {field:"DATEPICK", type:"=", value:""},
                 ]);
                 break;
             // show all matching date requests
             case (zone == "all" && date != ""):
-                $("#view_status").text("Displaying all requests with scheduled date " + date + "...");
-                table.setFilter([
+                $("#view_status").text("Filtering for scheduled date " + date + "...");
+                table.addFilter([
                     {field:"DATESCHED", type:"=", value:date},
                     // {field:"DATEPICK", type:"=", value:""},
                 ]);
                 break;
             // show all matching zone and date requests
             case (zone != "all" && date != ""):
-                $("#view_status").text("Displaying all requests in zone " + zone + " with scheduled date " + date + "...");
-                table.setFilter([
+                $("#view_status").text("Filtering for zone " + zone + " with scheduled date " + date + "...");
+                table.addFilter([
                     {field:"ZON", type:"=", value:zone},
                     {field:"DATESCHED", type:"=", value:date},
                     // {field:"DATEPICK", type:"=", value:""},
@@ -692,6 +811,42 @@ $(document).ready(function() {
         }
     });
 
+
+    $("#incomplete_toggle").click(function() {
+        $("#incomplete_toggle").toggleClass("active");
+
+        reset_filter();
+    });
+
+
+    function output_to_html(data) {
+
+        // $("#view_status").text("Displaying all requests....");
+        reset_filter();
+
+        // update data
+        var table = Tabulator.findTable(".view")[0];
+        table.replaceData(data);
+
+    }
+
+
+    function view() {
+
+        request = {
+            MAT: localStorage.getItem("mode")
+        }
+
+        $.post("/view", request, function(data, status) {
+            output_to_html(data);
+        });
+
+        // // test code
+        // $.getJSON("testdata_large.json", function(data) {
+        //     output_to_html(data);
+        // });
+    }
+
 });
 
 // //delete item
@@ -701,32 +856,7 @@ $(document).ready(function() {
 // }
 
 // Request Function Definitions
-function output_to_html(data) {
 
-    $("#view_status").text("Displaying all requests....");
-
-    // update data
-    var table = Tabulator.findTable(".view")[0];
-    table.replaceData(data);
-
-}
-
-
-function view() {
-
-    request = {
-        MAT: localStorage.getItem("mode")
-    }
-
-    $.post("/view", request, function(data, status) {
-        output_to_html(data);
-    });
-
-    // // test code
-    // $.getJSON("testdata_large.json", function(data) {
-    //     output_to_html(data);
-    // });
-}
 
 
 // function zoneChange() {
