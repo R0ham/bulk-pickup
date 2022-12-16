@@ -300,10 +300,10 @@
         <div class="export">
 
             <div class="row">
-
                 <div class="col-auto">
                     <div class="form-floating">
                         <select id="zone_export" class="form-select">
+                            <option value="all">All</option>
                             <option value="N-1">North-1</option>
                             <option value="N-2">North-2</option>
                             <option value="N-3">North-3</option>
@@ -318,17 +318,19 @@
                         <label for="zone_export">zone</label>
                     </div>
                 </div>
-
                 <div class="col-auto">
                     <div class="form-floating">
                         <input type="date" id="date_scheduled_export" class="form-control">
                         <label for="date_scheduled_export">date scheduled</label>
                     </div>
                 </div>
-               
             </div>
 
-
+            <div class="row">
+                <div class="col-auto">
+                    <input id="export_PDF" class="btn btn-primary" type="button" value="Download PDF">
+                </div>
+            </div>
 
 
 <!--             <form class="exportPDF">
