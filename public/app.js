@@ -643,28 +643,49 @@ $(document).ready(function() {
     // });
 
 
-    $("#zone_export").change(function() {
+    // $("#zone_export").change(function() {
+    //     var table = Tabulator.findTable(".view")[0];
+
+    //     switch ($(this).val()) {
+    //         case "all":
+    //             //show all zones by clearing filter
+    //             reset_filter();
+    //             break;
+    //         default:
+    //             table.setFilter("ZON", "=", $(this).val());
+    //     }
+    // });
+
+    // $("#date_scheduled_export").change(function() {
+    //     var table = Tabulator.findTable(".view")[0];
+
+    //     switch ($(this).val()) {
+    //         default:
+    //             table.setFilter("DATESCHED", "=", $(this).val());
+    //     }
+    // });
+
+    $("#zone_export", "#date_scheduled_export").change(function() {
         var table = Tabulator.findTable(".view")[0];
 
-        switch ($(this).val()) {
-            case "all":
+        let zone = $("#zone_export").val();
+        let date = $("#date_scheduled_export").val();
+
+        switch ($("#zone_export").val() or $("#date_scheduled_export").val()) {
+            case (zone == "all")
                 //show all zones by clearing filter
                 reset_filter();
                 break;
-            default:
-                table.setFilter("ZON", "=", $(this).val());
+
+
+            // case "all":
+            //     //show all zones by clearing filter
+            //     reset_filter();
+            //     break;
+            // default:
+            //     table.setFilter("ZON", "=", $(this).val());
         }
     });
-
-    $("#date_scheduled_export").change(function() {
-        var table = Tabulator.findTable(".view")[0];
-
-        switch ($(this).val()) {
-            default:
-                table.setFilter("DATESCHED", "=", $(this).val());
-        }
-    });
-
 
     // function filter_zone() {
     //     var table = Tabulator.findTable(".view")[0];
