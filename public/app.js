@@ -113,7 +113,7 @@ $(document).ready(function() {
         $(".search").hide();
         $(".export").hide();
 
-        $("body").css("background-color", "#eee");
+        $("body").css("background-color", "var(--accent-color)");
         // $("body").css("background-color", "var(--active-bg-color)");
         $(".navbar").hide();
         $("#view_status").hide();
