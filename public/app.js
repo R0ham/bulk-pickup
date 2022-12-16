@@ -555,6 +555,7 @@ $(document).ready(function() {
         let query = $.trim($("#search_text").val());
         if (query != "") {
             let request = {
+                MAT: localStorage.getItem("mode"),
                 query: query
             }
             console.log(query);
