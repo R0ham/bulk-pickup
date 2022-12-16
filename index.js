@@ -32,7 +32,54 @@ var config = {
     }
 };
 
-var index;
+// search index
+var trash_index = elasticlunr(function() {
+    this.setRef("ID");
+    
+    this.addField("LNAME");
+    this.addField("HOUSENUM");
+    this.addField("STREET");
+    this.addField("SIDEST");
+    this.addField("PROPOWNER");
+    this.addField("LOCA");
+    this.addField("ZON");
+    this.addField("PHONE");
+    this.addField("DRIVER");
+    this.addField("DEPARTMENT");
+    this.addField("DATECALL");
+    this.addField("DATESCHED");
+    this.addField("DATEPICK");
+    this.addField("EXPECTEDITEMS");
+    this.addField("ACTUALITEMS");
+    this.addField("ADDINFO");
+    this.addField("ORIGIN");
+
+    this.saveDocument(false);
+});
+
+var brush_index = elasticlunr(function() {
+    this.setRef("ID");
+    
+    this.addField("LNAME");
+    this.addField("HOUSENUM");
+    this.addField("STREET");
+    this.addField("SIDEST");
+    this.addField("PROPOWNER");
+    this.addField("LOCA");
+    this.addField("ZON");
+    this.addField("PHONE");
+    this.addField("DRIVER");
+    this.addField("DEPARTMENT");
+    this.addField("DATECALL");
+    this.addField("DATESCHED");
+    this.addField("DATEPICK");
+    this.addField("EXPECTEDITEMS");
+    this.addField("ACTUALITEMS");
+    this.addField("ADDINFO");
+    this.addField("ORIGIN");
+
+    this.saveDocument(false);
+});
 
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname + "/index.html"));    
@@ -164,31 +211,6 @@ app.post("/view", (req, res) => {
             } else {
                 res.json(data.recordsets[0]);
 
-                // search index
-                index = elasticlunr(function() {
-                    this.setRef("ID");
-                    
-                    this.addField("LNAME");
-                    this.addField("HOUSENUM");
-                    this.addField("STREET");
-                    this.addField("SIDEST");
-                    this.addField("PROPOWNER");
-                    this.addField("LOCA");
-                    this.addField("ZON");
-                    this.addField("PHONE");
-                    this.addField("DRIVER");
-                    this.addField("DEPARTMENT");
-                    this.addField("DATECALL");
-                    this.addField("DATESCHED");
-                    this.addField("DATEPICK");
-                    this.addField("EXPECTEDITEMS");
-                    this.addField("ACTUALITEMS");
-                    this.addField("ADDINFO");
-                    this.addField("ORIGIN");
-
-                    this.saveDocument(false);
-                });
-
                 for (let i = 0; i < data.recordsets[0].length; i++) {
                     let doc = {
                         "ID": data.recordsets[0][i].ID,
@@ -211,7 +233,11 @@ app.post("/view", (req, res) => {
                         "ORIGIN": data.recordsets[0][i].ORIGIN
                     }
 
-                    index.addDoc(doc);
+                    if (req.body.MAT == "trash") {
+                        trash_index.addDoc(doc);
+                    } else if (req.body.MAT == "brush") {
+                        brush_index.addDoc(doc);
+                    }
                 }
 
                 sql.close();
@@ -224,43 +250,43 @@ app.post("/view", (req, res) => {
 app.post("/search", (req, res) => {
     console.log("-SEARCH for", req.body.query);
 
-    var search_matches = index.search(req.body.query, {
-        // fields: {
-        //     title: {boost: 2, bool: "AND"},
-        //     body: {boost: 1}
-        // },
-        expand: true
-    });
-
+    if (req.body.MAT == "trash") {
+        var search_matches = trash_index.search(req.body.query, {
+            expand: true
+        });
+    } else if (req.body.MAT == "brush") {
+        var search_matches = brush_index.search(req.body.query, {
+            expand: true
+        });
+    }
 
     res.json(search_matches);
-    
 });
 
 
-app.post("/export", (req, res) => {
-    sql.connect(config, function (err) {
+// app.post("/export", (req, res) => {
+//     sql.connect(config, function (err) {
     
-        if (err) console.log(err);
+//         if (err) console.log(err);
 
-        // create Request object
-        var request = new sql.Request();
+//         // create Request object
+//         var request = new sql.Request();
             
-        // query to the database and get the records
-        request.query(`select * from ${table_name} where MAT LIKE '%${req.body.MAT}%' and (LEN(DATEPICK) = 0 OR DATEPICK IS NULL) and ZON LIKE '%${req.body.ZON}%' order by ID desc`, function (err, data) {
-        // request.query("select * from dbo.test where LNAME like '%test'", function (err, data) {
-            //console.log(res);
+//         // query to the database and get the records
+//         request.query(`select * from ${table_name} where MAT LIKE '%${req.body.MAT}%' and (LEN(DATEPICK) = 0 OR DATEPICK IS NULL) and ZON LIKE '%${req.body.ZON}%' order by ID desc`, function (err, data) {
+//         // request.query("select * from dbo.test where LNAME like '%test'", function (err, data) {
+//             //console.log(res);
 
-            if (err) {
-                //console.log('select * from ' + table_name + " where MAT = " + req.body.MAT + " and DATEPICK is NULL and ZON = " + req.body.ZON + " order by ID desc");
-                console.log(err);
-            } else {
-                res.json(data.recordsets[0]);
-                sql.close();
-            }
-        });
-    });
-});
+//             if (err) {
+//                 //console.log('select * from ' + table_name + " where MAT = " + req.body.MAT + " and DATEPICK is NULL and ZON = " + req.body.ZON + " order by ID desc");
+//                 console.log(err);
+//             } else {
+//                 res.json(data.recordsets[0]);
+//                 sql.close();
+//             }
+//         });
+//     });
+// });
 
 app.listen(port, () => {
     console.log("Now listening on port " + port);

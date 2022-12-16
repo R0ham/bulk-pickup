@@ -66,31 +66,35 @@ $(document).ready(function() {
         $("#additional_details").val(row_data.ADDINFO);
         $("#origin").val(row_data.ORIGIN);
 
-        let expected_arr = JSON.parse(row_data.EXPECTEDITEMS);
-        let actual_arr = JSON.parse(row_data.ACTUALITEMS);
-        
-        if (expected_arr.length == 7) {
-            $("#mattress_expect").val(expected_arr[0]);
-            $("#mattress_actual").val(actual_arr[0]);
+        if (row_data.EXPECTEDITEMS[0] == "[") {
+            let expected_arr = JSON.parse(row_data.EXPECTEDITEMS);
+            let actual_arr = JSON.parse(row_data.ACTUALITEMS);
 
-            $("#tire_expect").val(expected_arr[1]);
-            $("#tire_actual").val(actual_arr[1]);
-
-            $("#rim_expect").val(expected_arr[2]);
-            $("#rim_actual").val(actual_arr[2]);
-
-            $("#smallfurn_expect").val(expected_arr[3]);
-            $("#smallfurn_actual").val(actual_arr[3]);
-
-            $("#largefurn_expect").val(expected_arr[4]);
-            $("#largefurn_actual").val(actual_arr[4]);
-
-            $("#other_expect").val(expected_arr[5]);
-            $("#other_actual").val(actual_arr[5]);
-
-            $("#haul_expect").val(expected_arr[6]);
-            $("#haul_actual").val(actual_arr[6]);
+            if (expected_arr.length == 7) {
+                $("#mattress_expect").val(expected_arr[0]);
+                $("#mattress_actual").val(actual_arr[0]);
+    
+                $("#tire_expect").val(expected_arr[1]);
+                $("#tire_actual").val(actual_arr[1]);
+    
+                $("#rim_expect").val(expected_arr[2]);
+                $("#rim_actual").val(actual_arr[2]);
+    
+                $("#smallfurn_expect").val(expected_arr[3]);
+                $("#smallfurn_actual").val(actual_arr[3]);
+    
+                $("#largefurn_expect").val(expected_arr[4]);
+                $("#largefurn_actual").val(actual_arr[4]);
+    
+                $("#other_expect").val(expected_arr[5]);
+                $("#other_actual").val(actual_arr[5]);
+    
+                $("#haul_expect").val(expected_arr[6]);
+                $("#haul_actual").val(actual_arr[6]);
+            }
         }
+        
+
 
         // console.log(JSON.parse(row_data.EXPECTEDITEMS));
         // console.log(JSON.parse(row_data.ACTUALITEMS));
@@ -129,6 +133,8 @@ $(document).ready(function() {
 
     function reset_filter() {
         $("#search_text").val(""); //clears search bar
+        $("#zone_export").val("all");
+        $("#date_scheduled_export").val("");
 
         if ($(".view").hasClass("tabulator")) {
             var table = Tabulator.findTable(".view")[0];
@@ -149,12 +155,13 @@ $(document).ready(function() {
         $("#dept_street").attr("selected", false);
         reset_filter();
         localStorage.setItem("mode", "trash");
-        if (localStorage.getItem("tab") == "export") {
-            zoneChange();
-        }
-        else {
-            view();
-        }
+        view();
+        // if (localStorage.getItem("tab") == "export") {
+        //     zoneChange();
+        // }
+        // else {
+        //     view();
+        // }
         // console.log(localStorage.getItem("mode"));
     }
 
@@ -169,12 +176,13 @@ $(document).ready(function() {
         $("#dept_street").attr("selected", true);
         reset_filter();
         localStorage.setItem("mode", "brush");
-        if(localStorage.getItem("tab") == "export"){
-            zoneChange();
-        }
-        else{
-            view();
-        }
+        view();
+        // if(localStorage.getItem("tab") == "export"){
+        //     zoneChange();
+        // }
+        // else{
+        //     view();
+        // }
         
         // console.log(localStorage.getItem("mode"));
     }
@@ -229,7 +237,7 @@ $(document).ready(function() {
         // console.log(localStorage.getItem("tab"));
     }
 
-    function activate_export() {
+    function activate_export() {        
         reset_tabs();
         $(".export").show();
         $("#nav_export").css("background-color", "var(--active-bg-color)");
@@ -311,7 +319,7 @@ $(document).ready(function() {
 
 
     //function to convert item list to string for table
-    function stringifyItems(){
+    function stringify_items(){
         
         item_list = document.getElementsByClassName("item");
 
@@ -471,7 +479,7 @@ $(document).ready(function() {
 
 
         if (valid_input == true) {
-            let [expected_items, actual_items] = stringifyItems();
+            let [expected_items, actual_items] = stringify_items();
             
             let request = {
                 MAT: localStorage.getItem("mode").toLowerCase(),
@@ -547,6 +555,7 @@ $(document).ready(function() {
         let query = $.trim($("#search_text").val());
         if (query != "") {
             let request = {
+                MAT: localStorage.getItem("mode"),
                 query: query
             }
             console.log(query);
@@ -579,61 +588,108 @@ $(document).ready(function() {
     
 
 
-    $("#exportPDF").click(function() {
-        //source: aspsnippets.com/Articles/Convert-Export-HTML-Table-to-PDF-file-using-JavaScript.aspx
-        var expTable = document.getElementsByClassName('view')[0];
-        var expRows = document.getElementsByClassName('tabulator-row');
+    // $("#exportPDF").click(function() {
+    //     //source: aspsnippets.com/Articles/Convert-Export-HTML-Table-to-PDF-file-using-JavaScript.aspx
+    //     var expTable = document.getElementsByClassName('view')[0];
+    //     var expRows = document.getElementsByClassName('tabulator-row');
         
         
-        var export_num = $('#export-num').val();
+    //     var export_num = $('#export-num').val();
         
-        var table = Tabulator.findTable(".view")[0];
-        var rows = table.getRows();
-        if(export_num > rows.length){
-            alert("Select a number to export less than the number of available requests.");
-        }
-        else{
-            for(var i = 0; i < export_num; i++){
-                var row_data = rows[i].getData();
-                //var row_data = row.getData();
-                //console.log(row_data);
+    //     var table = Tabulator.findTable(".view")[0];
+    //     var rows = table.getRows();
+    //     if(export_num > rows.length){
+    //         alert("Select a number to export less than the number of available requests.");
+    //     }
+    //     else{
+    //         for(var i = 0; i < export_num; i++){
+    //             var row_data = rows[i].getData();
+    //             //var row_data = row.getData();
+    //             //console.log(row_data);
 
-                $("#id").val(row_data.ID);
+    //             $("#id").val(row_data.ID);
 
-                $("#date_call").val(row_data.DATECALL);
-                $("#date_scheduled").val(row_data.DATESCHED);
-                $("#date_picked").val(row_data.DATEPICK);
-                // $("#zone").val(row_data.ZON);
+    //             $("#date_call").val(row_data.DATECALL);
+    //             $("#date_scheduled").val(row_data.DATESCHED);
+    //             $("#date_picked").val(row_data.DATEPICK);
+    //             // $("#zone").val(row_data.ZON);
 
 
-                $("#lname").val(row_data.LNAME);
-                $("#phone").val(row_data.PHONE);
-                $("#front_rear").val(row_data.LOCA);
-                $("#house").val(row_data.HOUSENUM);
-                $("#street").val(row_data.STREET);
-                $("#side_street").val(row_data.SIDEST);
-                $("#driver").val(row_data.DRIVER);
-                $("#department").val(row_data.DEPARTMENT);
-                // $("#department").val(row_data.EXPECTEDITEMS);
-                // $("#department").val(row_data.ACTUALITEMS);
-                $("#property_owner").val(row_data.PROPOWNER);
-                $("#additional_details").val(row_data.ADDINFO);
-                $("#origin").val(row_data.ORIGIN);
+    //             $("#lname").val(row_data.LNAME);
+    //             $("#phone").val(row_data.PHONE);
+    //             $("#front_rear").val(row_data.LOCA);
+    //             $("#house").val(row_data.HOUSENUM);
+    //             $("#street").val(row_data.STREET);
+    //             $("#side_street").val(row_data.SIDEST);
+    //             $("#driver").val(row_data.DRIVER);
+    //             $("#department").val(row_data.DEPARTMENT);
+    //             // $("#department").val(row_data.EXPECTEDITEMS);
+    //             // $("#department").val(row_data.ACTUALITEMS);
+    //             $("#property_owner").val(row_data.PROPOWNER);
+    //             $("#additional_details").val(row_data.ADDINFO);
+    //             $("#origin").val(row_data.ORIGIN);
             
-                $(".create").show();
-                let exportPDF = document.getElementsByClassName('create')[0];
-                //exportPDF.onclick = (e) => 
-                html2pdf(exportPDF);
-                //i = rows.length;
-                //location.reload();
-            }
-            $(".create").hide();
-        }
-        //location.reload();
+    //             $(".create").show();
+    //             let exportPDF = document.getElementsByClassName('create')[0];
+    //             //exportPDF.onclick = (e) => 
+    //             html2pdf(exportPDF);
+    //             //i = rows.length;
+    //             //location.reload();
+    //         }
+    //         $(".create").hide();
+    //     }
+    //     //location.reload();
         
          
        
     
+    // });
+
+
+    $("#zone_export, #date_scheduled_export").change(function() {
+        var table = Tabulator.findTable(".view")[0];
+
+        let zone = $("#zone_export").val();
+        let date = $("#date_scheduled_export").val();
+
+        switch (true) {
+            // show all requests
+            case (zone == "all" && date == ""):
+                reset_filter();
+                break;
+            // show all matching zone requests
+            case (zone != "all" && date == ""):
+                $("#view_status").text("Displaying all requests in zone " + zone + "...");
+                table.setFilter([
+                    {field:"ZON", type:"=", value:zone},
+                    // {field:"DATEPICK", type:"=", value:""},
+                ]);
+                break;
+            // show all matching date requests
+            case (zone == "all" && date != ""):
+                $("#view_status").text("Displaying all requests with scheduled date " + date + "...");
+                table.setFilter([
+                    {field:"DATESCHED", type:"=", value:date},
+                    // {field:"DATEPICK", type:"=", value:""},
+                ]);
+                break;
+            // show all matching zone and date requests
+            case (zone != "all" && date != ""):
+                $("#view_status").text("Displaying all requests in zone " + zone + " with scheduled date " + date + "...");
+                table.setFilter([
+                    {field:"ZON", type:"=", value:zone},
+                    {field:"DATESCHED", type:"=", value:date},
+                    // {field:"DATEPICK", type:"=", value:""},
+                ]);
+                break;
+            // show all requests
+            // default:
+                // reset_filter();
+                // table.setFilter([
+                //     {field:"DATEPICK", type:"=", value:""},
+                // ]);
+
+        }
     });
 
 });
@@ -672,28 +728,29 @@ function view() {
     // });
 }
 
-function zoneChange() {
-    currentDate = new Date();
-    startDate = new Date(currentDate.getFullYear(), 0, 1);
-    var days = Math.floor((currentDate - startDate) /
-        (24 * 60 * 60 * 1000));
+
+// function zoneChange() {
+//     currentDate = new Date();
+//     startDate = new Date(currentDate.getFullYear(), 0, 1);
+//     var days = Math.floor((currentDate - startDate) /
+//         (24 * 60 * 60 * 1000));
           
-    var weekNumber = Math.ceil(days / 7);
+//     var weekNumber = Math.ceil(days / 7);
     
-    // var day_of_week = 
+//     // var day_of_week = 
   
-    // Display the calculated result       
-    //alert("Week number of " + currentDate +" is :   " + weekNumber);
-    request = {
-        MAT: localStorage.getItem("mode"),
-        ZON: $("#zoneExp").val()
-        //WEEKRANGE:  
-    }
+//     // Display the calculated result       
+//     //alert("Week number of " + currentDate +" is :   " + weekNumber);
+//     request = {
+//         MAT: localStorage.getItem("mode"),
+//         ZON: $("#zoneExp").val()
+//         //WEEKRANGE:  
+//     }
 
-    $.post("/export", request, function(data, status) {
-        // alert("post fired");
-        console.log(data);
+//     $.post("/export", request, function(data, status) {
+//         // alert("post fired");
+//         console.log(data);
 
-        output_to_html(data);
-    }); 
-}
+//         output_to_html(data);
+//     }); 
+// }
