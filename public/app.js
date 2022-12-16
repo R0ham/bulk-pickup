@@ -133,6 +133,8 @@ $(document).ready(function() {
 
     function reset_filter() {
         $("#search_text").val(""); //clears search bar
+        $("#zone_export").val("all");
+        $("#date_scheduled_export").val("");
 
         if ($(".view").hasClass("tabulator")) {
             var table = Tabulator.findTable(".view")[0];
@@ -643,65 +645,41 @@ $(document).ready(function() {
     // });
 
 
-    // $("#zone_export").change(function() {
-    //     var table = Tabulator.findTable(".view")[0];
-
-    //     switch ($(this).val()) {
-    //         case "all":
-    //             //show all zones by clearing filter
-    //             reset_filter();
-    //             break;
-    //         default:
-    //             table.setFilter("ZON", "=", $(this).val());
-    //     }
-    // });
-
-    // $("#date_scheduled_export").change(function() {
-    //     var table = Tabulator.findTable(".view")[0];
-
-    //     switch ($(this).val()) {
-    //         default:
-    //             table.setFilter("DATESCHED", "=", $(this).val());
-    //     }
-    // });
-
-    $("#zone_export", "#date_scheduled_export").change(function() {
+    $("#zone_export, #date_scheduled_export").change(function() {
         var table = Tabulator.findTable(".view")[0];
 
         let zone = $("#zone_export").val();
         let date = $("#date_scheduled_export").val();
 
-        switch ($("#zone_export").val() || $("#date_scheduled_export").val()) {
-            case (zone == "all")
-                //show all zones by clearing filter
+        switch (true) {
+            // show all requests
+            case (zone == "all" && date == ""):
                 reset_filter();
                 break;
-
-
-            // case "all":
-            //     //show all zones by clearing filter
-            //     reset_filter();
-            //     break;
-            // default:
-            //     table.setFilter("ZON", "=", $(this).val());
+            // show all matching zone requests
+            case (zone != "all" && date == ""):
+                $("#view_status").text("Displaying all requests in zone " + zone + "...");
+                table.setFilter([
+                    {field:"ZON", type:"=", value:zone},
+                ]);
+                break;
+            // show all matching date requests
+            case (zone == "all" && date != ""):
+                $("#view_status").text("Displaying all requests with scheduled date " + date + "...");
+                table.setFilter([
+                    {field:"DATESCHED", type:"=", value:date},
+                ]);
+                break;
+            // show all matching zone and date requests
+            case (zone != "all" && date != ""):
+                $("#view_status").text("Displaying all requests in zone " + zone + " with scheduled date " + date + "...");
+                table.setFilter([
+                    {field:"ZON", type:"=", value:zone},
+                    {field:"DATESCHED", type:"=", value:date},
+                ]);
+                break;
         }
     });
-
-    // function filter_zone() {
-    //     var table = Tabulator.findTable(".view")[0];
-    //     table.setFilter("ZON", "=", $("#zone_export").val());
-
-    //     // table.clearFilter();
-    //     // $("#view_status").text("Displaying all requests....");
-    // }
-
-    // function filter_date() {
-    //     // var table = Tabulator.findTable(".view")[0];
-    //     // table.setFilter("ZON", "=", $("#zone_export").val());
-
-    //     // table.clearFilter();
-    //     // $("#view_status").text("Displaying all requests....");
-    // }
 
 });
 
@@ -733,10 +711,10 @@ function view() {
         output_to_html(data);
     });
 
-    // // test code
-    // $.getJSON("testdata_large.json", function(data) {
-    //     output_to_html(data);
-    // });
+    // test code
+    $.getJSON("testdata_large.json", function(data) {
+        output_to_html(data);
+    });
 }
 
 
