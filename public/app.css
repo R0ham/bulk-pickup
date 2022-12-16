@@ -121,8 +121,8 @@ main {
 }
 
 
-input:not(.is-invalid), select:not(.is-invalid), textarea:not(.is-invalid) {
-/*    border-color: #C1C1B8 !important;*/
+input:not(.is-invalid):not(.btn), select:not(.is-invalid):not(.btn), textarea:not(.is-invalid):not(.btn) {
+    border-color: #aaa !important;
 /*    background-color: #fff !important;*/
 }
 
@@ -132,7 +132,7 @@ input:not(.is-invalid), select:not(.is-invalid), textarea:not(.is-invalid) {
 }
 
 .itemized_list .input-group-text {
-/*    border-color: #C1C1B8 !important;*/
+    border-color: #aaa !important;
     width: 200px;
     display: block;
     text-align: right;

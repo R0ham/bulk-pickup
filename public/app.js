@@ -113,6 +113,7 @@ $(document).ready(function() {
         $(".search").hide();
         $(".export").hide();
 
+        $(".is-invalid").removeClass("is-invalid");
         $("body").css("background-color", "var(--accent-color)");
         // $("body").css("background-color", "var(--active-bg-color)");
         $(".navbar").hide();
