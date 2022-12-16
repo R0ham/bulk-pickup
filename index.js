@@ -32,6 +32,7 @@ var config = {
     }
 };
 
+var index;
 
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname + "/index.html"));    
@@ -161,7 +162,7 @@ app.post("/view", (req, res) => {
                 res.json(data.recordsets[0]);
 
                 // search index
-                var index = elasticlunr(function() {
+                index = elasticlunr(function() {
                     this.setRef("ID");
                     
                     this.addField("LNAME");
