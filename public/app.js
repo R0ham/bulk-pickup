@@ -612,7 +612,9 @@ function output_to_html(data) {
 
     $("#view_status").text("Displaying all requests....");
 
-    $(".view").tabulator("setData", data);
+    // update data
+    var table = Tabulator.findTable(".view")[0];
+    table.replaceData(data);
 
 }
 
