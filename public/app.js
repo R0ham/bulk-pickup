@@ -618,14 +618,17 @@ $(document).ready(function() {
                     $("#view_status").text("Found " + matching_rows.length + " result(s) for " + query);
                     table.setFilter("ID", "in", matching_rows);
                 } else {
-                    $("#view_status").text("No results found for " + query + ". Displaying all requests....");
-                    table.clearFilter();
+                    // $("#view_status").text("No results found for " + query + ". Displaying all requests....");
+                    // table.clearFilter();
+                    reset_filter();
+                    $("#view_status").text("No results found for " + query + ". Restoring table....");
                 }
 
             });
         } else if (query == "") {
-            $("#view_status").text("Displaying all requests....");
-            table.clearFilter();
+            // $("#view_status").text("Displaying all requests....");
+            // table.clearFilter();
+            reset_filter();
         }
 
     });
@@ -773,24 +776,24 @@ $(document).ready(function() {
                 break;
             // show all matching zone requests
             case (zone != "all" && date == ""):
-                $("#view_status").text("Displaying all requests in zone " + zone + "...");
-                table.setFilter([
+                $("#view_status").text("Filtering for zone " + zone + "...");
+                table.addFilter([
                     {field:"ZON", type:"=", value:zone},
                     // {field:"DATEPICK", type:"=", value:""},
                 ]);
                 break;
             // show all matching date requests
             case (zone == "all" && date != ""):
-                $("#view_status").text("Displaying all requests with scheduled date " + date + "...");
-                table.setFilter([
+                $("#view_status").text("Filtering for scheduled date " + date + "...");
+                table.addFilter([
                     {field:"DATESCHED", type:"=", value:date},
                     // {field:"DATEPICK", type:"=", value:""},
                 ]);
                 break;
             // show all matching zone and date requests
             case (zone != "all" && date != ""):
-                $("#view_status").text("Displaying all requests in zone " + zone + " with scheduled date " + date + "...");
-                table.setFilter([
+                $("#view_status").text("Filtering for zone " + zone + " with scheduled date " + date + "...");
+                table.addFilter([
                     {field:"ZON", type:"=", value:zone},
                     {field:"DATESCHED", type:"=", value:date},
                     // {field:"DATEPICK", type:"=", value:""},
