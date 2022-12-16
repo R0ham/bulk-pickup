@@ -116,7 +116,7 @@ $(document).ready(function() {
         $("body").css("background-color", "var(--accent-color)");
         // $("body").css("background-color", "var(--active-bg-color)");
         $(".navbar").hide();
-        $("#view_status").hide();
+        $(".view_header").hide();
         $(".view").hide();
         // $("body").append(row.getElement());
 
@@ -426,7 +426,7 @@ $(document).ready(function() {
 
         $("body").css("background-color", "var(--bg-color)");
         $(".navbar").show();
-        $("#view_status").show();
+        $(".view_header").show();
         $(".view").show();
     });
 

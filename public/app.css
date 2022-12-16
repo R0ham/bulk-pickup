@@ -251,8 +251,8 @@ main {
 
 }
 
-input, select, textarea {
-/*    border-color: #aaa !important;*/
+input:not(.is-invalid), select:not(.is-invalid), textarea:not(.is-invalid) {
+/*    border-color: #C1C1B8 !important;*/
 /*    background-color: #fff !important;*/
 }
 
@@ -280,7 +280,7 @@ input, select, textarea {
 }
 
 .itemized_list .input-group-text {
-/*    border-color: #aaa !important;*/
+/*    border-color: #C1C1B8 !important;*/
     width: 200px;
     display: block;
     text-align: right;
@@ -320,8 +320,14 @@ input, select, textarea {
 /*    margin-right: auto;*/
 }
 
-#view_status {
+/*#view_status {
     margin-top: 50px;
+}*/
+
+.view_header {
+    margin-top: 50px;
+    display: flex;
+    justify-content: space-between;
 }
 
 .view {
