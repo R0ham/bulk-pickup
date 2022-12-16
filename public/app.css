@@ -10,6 +10,7 @@
     --brush-active-bg-color: #14ACA2;
     --brush-active-text-color: #ffffff;
 
+    --hover-color: #ddd;
     --accent-color: #eee;
 
     --bg-color: var(--trash-bg-color);
@@ -46,10 +47,15 @@ main {
 }
 
 .btn-primary {
-/*    background-color: var(--active-bg-color);*/
+    background-color: var(--active-bg-color);
+    border-color: var(--active-bg-color);
 }
 
-
+.btn:hover {
+    background-color: var(--bg-color);
+    border-color: var(--active-bg-color);
+    color: var(--active-bg-color);
+}
 
 
 .navbar {
@@ -162,7 +168,9 @@ main {
 }
 
 .nav_buttons li:hover {
-/*    background-color: var(--accent-color) !important;*/
+    background-color: var(--bg-color) !important;
+    color: var(--active-bg-color) !important;
+    cursor: pointer;
 }
 
 .nav_buttons li .icon {
