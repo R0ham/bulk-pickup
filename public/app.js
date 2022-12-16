@@ -638,21 +638,38 @@ $(document).ready(function() {
     
     // });
 
-    function filter_zone() {
+
+    $("#zone_export").change(function() {
         var table = Tabulator.findTable(".view")[0];
-        table.setFilter("ZON", "=", $("#zone_export").val());
 
-        // table.clearFilter();
-        // $("#view_status").text("Displaying all requests....");
-    }
+        switch ($(this).val()) {
+            case "all":
+                //show all zones by clearing filter
+                reset_filter();
+                break;
+            default:
+                table.setFilter("ZON", "=", $(this).val());
+        }
+    });
 
-    function filter_date() {
-        // var table = Tabulator.findTable(".view")[0];
-        // table.setFilter("ZON", "=", $("#zone_export").val());
 
-        // table.clearFilter();
-        // $("#view_status").text("Displaying all requests....");
-    }
+
+
+    // function filter_zone() {
+    //     var table = Tabulator.findTable(".view")[0];
+    //     table.setFilter("ZON", "=", $("#zone_export").val());
+
+    //     // table.clearFilter();
+    //     // $("#view_status").text("Displaying all requests....");
+    // }
+
+    // function filter_date() {
+    //     // var table = Tabulator.findTable(".view")[0];
+    //     // table.setFilter("ZON", "=", $("#zone_export").val());
+
+    //     // table.clearFilter();
+    //     // $("#view_status").text("Displaying all requests....");
+    // }
 
 });
 
