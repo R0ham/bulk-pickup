@@ -7,7 +7,7 @@ $(document).ready(function() {
 
     var table = new Tabulator(".view", {
         // height: 1000, // set height of table (in CSS or here), this enables the Virtual DOM and improves render speed dramatically (can be any valid css height value)
-        data: data,
+        data: null,
         layout: "fitColumns",
         // rowHeight: 50,
         // autoColumns: true,
@@ -98,9 +98,13 @@ $(document).ready(function() {
 
         // EDIT page styling
         $(".exit").show();
+        $(".create").show();
         $("#create_edit").val("edit");
         $("#create_edit").attr("type", "submit");
         $("#delete").show();
+
+        $(".search").hide();
+        $(".export").hide();
 
         $("body").css("background-color", "#eee");
         // $("body").css("background-color", "var(--active-bg-color)");
