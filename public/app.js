@@ -656,6 +656,76 @@ $(document).ready(function() {
     // });
 
 
+    $("#export_PDF").click(function() {
+        //source: aspsnippets.com/Articles/Convert-Export-HTML-Table-to-PDF-file-using-JavaScript.aspx
+        
+        var table = Tabulator.findTable(".view")[0];
+        var rows = table.getRows("active");
+
+        console.log(rows);
+        for (var i = 0; i < rows.length; i++) {
+            // var rdata = rows[i].getData();
+
+            // $("#" + rdata.ID).click();
+            var row_element = rows[i].getElement();
+            console.log(row_element);
+
+            // document.getElement(row_element).click();
+            $(row_element).click();
+
+            let exportPDF = document.getElementsByClassName("create")[0];
+            html2pdf(exportPDF);
+            // $(".create").hide();
+            
+            // console.log(row_data);
+            // rows[i].click();
+        }
+
+
+        // table.download("pdf", "data.pdf");
+
+            // for(var i = 0; i < rows.length; i++){
+            //     var row_data = rows[i].getData();
+            //     //var row_data = row.getData();
+            //     //console.log(row_data);
+
+            //     $("#id").val(row_data.ID);
+
+            //     $("#date_call").val(row_data.DATECALL);
+            //     $("#date_scheduled").val(row_data.DATESCHED);
+            //     $("#date_picked").val(row_data.DATEPICK);
+            //     // $("#zone").val(row_data.ZON);
+
+
+            //     $("#lname").val(row_data.LNAME);
+            //     $("#phone").val(row_data.PHONE);
+            //     $("#front_rear").val(row_data.LOCA);
+            //     $("#house").val(row_data.HOUSENUM);
+            //     $("#street").val(row_data.STREET);
+            //     $("#side_street").val(row_data.SIDEST);
+            //     $("#driver").val(row_data.DRIVER);
+            //     $("#department").val(row_data.DEPARTMENT);
+            //     // $("#department").val(row_data.EXPECTEDITEMS);
+            //     // $("#department").val(row_data.ACTUALITEMS);
+            //     $("#property_owner").val(row_data.PROPOWNER);
+            //     $("#additional_details").val(row_data.ADDINFO);
+            //     $("#origin").val(row_data.ORIGIN);
+            
+            //     $(".create").show();
+            //     let exportPDF = document.getElementsByClassName('create')[0];
+            //     //exportPDF.onclick = (e) => 
+            //     html2pdf(exportPDF);
+            //     //i = rows.length;
+            //     //location.reload();
+            // }
+            // $(".create").hide();
+        //location.reload();
+        
+         
+       
+    
+    });
+
     $("#zone_export, #date_scheduled_export").change(function() {
         var table = Tabulator.findTable(".view")[0];
 
