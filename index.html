@@ -413,7 +413,40 @@
 
         <!-- EXPORT -->
         <div class="export">
-            <form class="exportPDF">
+
+            <div class="row">
+
+                <div class="col-auto">
+                    <div class="form-floating">
+                        <select id="zone_export" class="form-select">
+                            <option value="N-1">North-1</option>
+                            <option value="N-2">North-2</option>
+                            <option value="N-3">North-3</option>
+                            <option value="N-4">North-4</option>
+                            <option value="N-5">North-5</option>
+                            <option value="S-1">South-1</option>
+                            <option value="S-2">South-2</option>
+                            <option value="S-3">South-3</option>
+                            <option value="S-4">South-4</option>
+                            <option value="S-5">South-5</option>
+                        </select>
+                        <label for="zone_export">zone</label>
+                    </div>
+                </div>
+
+                <div class="col-auto">
+                    <div class="form-floating">
+                        <input type="date" id="date_scheduled_export" class="form-control">
+                        <label for="date_scheduled_export">date scheduled</label>
+                    </div>
+                </div>
+               
+            </div>
+
+
+
+
+<!--             <form class="exportPDF">
                 <div class="row">            
                     <div class="col-auto">
                         <div class="form-floating">
@@ -432,8 +465,6 @@
                             </select>
                             <label for="zone">zone</label>
 
-                           <!-- <select id="weekExp" class="form-select" name="zoneExp" onchange="zoneChange()">
-                            </select>-->
                         </div>
                     </div>
                     <div class="col-auto">
@@ -449,7 +480,7 @@
                         <input id="exportPDF" class="btn btn-primary" type="button" value="Export to PDF">
                     </div>
                 </div>
-            </form>
+            </form> -->
             
         </div>
 
