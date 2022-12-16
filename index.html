@@ -46,46 +46,35 @@
                     <input type="radio" class="btn-check" name="options" id="brush" autocomplete="off">
                     <label class="btn btn-outline-secondary" for="brush">Brush</label>
                 </div>
-
                 <div class="nav_title">
                     <h1>Department of Public Works</h1>
                     <h2>Bulk Pickup Request Application</h2>
                 </div>
             </li>
 
-<!--             <li>
-
-            </li> -->
-
             <li class="nav_second_block">
-                <!-- <div class="nav_buttons"> -->
-                    <ul class="nav_buttons">
-                        <li id="nav_create">
-                            <div class="icon">
-                                <i class="fa-regular fa-plus"></i>
-                            </div>
-                            <div>CREATE</div>
-                        </li>
-                        <li id="nav_search">
-                            <div class="icon">
-                                <i class="fa-regular fa-eye"></i>
-                            </div>
-                            <div>SEARCH</div>
-                        </li>
-                    <!-- </ul> -->
-
-                    <!-- <ul class="right_col"> -->
-                        <li id="nav_export">
-                            <div class="icon">
-                                <i class="fa-regular fa-paper-plane"></i>
-                            </div>
-                            <div>EXPORT</div>
-                        </li>
-                    </ul>
-                <!-- </div> -->
+                <ul class="nav_buttons">
+                    <li id="nav_create">
+                        <div class="icon">
+                            <i class="fa-regular fa-plus"></i>
+                        </div>
+                        <div>CREATE</div>
+                    </li>
+                    <li id="nav_search">
+                        <div class="icon">
+                            <i class="fa-regular fa-eye"></i>
+                        </div>
+                        <div>SEARCH</div>
+                    </li>
+                    <li id="nav_export">
+                        <div class="icon">
+                            <i class="fa-regular fa-paper-plane"></i>
+                        </div>
+                        <div>EXPORT</div>
+                    </li>
+                </ul>
             </li>
         </ul>
-
 
         <div class="exit">
             <i class="fa-solid fa-circle-chevron-left fa-2x"></i>
@@ -97,7 +86,6 @@
 
         <!-- CREATE AND EDIT -->
         <form class="create">
-            <!-- <input class="visually-hidden" type="number" id="id" class="form-control" placeholder="id"> -->
             <input class="visually-hidden" disabled readonly type="number" id="id" class="form-control" placeholder="id">
 
             <div class="row">
@@ -133,8 +121,6 @@
 
             <div class="row">
                 <div class="col-auto">
-    <!--                 <label class="visually-hidden" for="lname">Last Name</label>
-                    <input type="text" id="lname" class="form-control" placeholder="last name"> -->
                     <div class="form-floating">
                         <input type="text" id="lname" class="form-control" placeholder="last name" maxlength="50">
                         <label for="lname">last name</label>
@@ -142,15 +128,8 @@
                             Don't include spaces or numbers.
                         </div>
                     </div>
-
                 </div>
                 <div class="col-auto">
-    <!--                 <label class="visually-hidden" for="phone">Phone Number</label>
-                    <input type="tel" id="phone" class="form-control is-invalid" placeholder="phone number">
-                    <div class="invalid-feedback">
-                        Please choose a username.
-                    </div> -->
-
                     <div class="form-floating">
                         <input type="tel" id="phone" class="form-control" placeholder="phone number" maxlength="14">
                         <label for="phone">phone number</label>
@@ -159,7 +138,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="col-auto">
                     <div class="form-floating">
                         <select id="property_owner" class="form-select">
@@ -170,7 +148,6 @@
                         <label for="property_owner">property</label>
                     </div>
                 </div>
-
             </div>
 
             <div class="row">
@@ -184,7 +161,6 @@
                         <label for="front_rear">location</label>
                     </div>
                 </div>
-
                 <div class="col-auto">
                     <div class="form-floating">
                         <input type="text" id="house" class="form-control" placeholder="house number" maxlength="50">
@@ -194,7 +170,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="col-auto">
                     <div class="form-floating">
                         <input type="text" id="street" class="form-control" placeholder="street name" maxlength="50">
@@ -204,18 +179,16 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="col-auto">
                     <div class="form-floating">
                         <input type="text" id="side_street" class="form-control" placeholder="side street" maxlength="50">
                         <label for="side_street">side street</label>            
                     </div>
                 </div>
-
             </div>
+
             <!--ITEMIZED LIST-->
             <div class="row">
-
                 <div class="col-auto itemized_list">
                     <div class="input-group itemized_list_headers">
                         <label class="first_label"></label>
@@ -258,85 +231,9 @@
                         <input type="number" class="form-control item" min="0" max="20" value="0" id="haul_actual">
                     </div>
                 </div>
-
-
-
-
-    <!--             <div class="col-auto itemized_list">
-                    <div class="input-group input-group-sm mb-2 tenant_items">
-                        <button class="btn btn-light close_item" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mattress</button>
-                        <button class="btn btn-outline-secondary" type="button">Expected</button>
-                        <input type='number' class='form-control item' min='0' value='0' id='mattress_expect'>
-                        <button class="btn btn-outline-secondary" type="button">Actual</button>
-                        <input type='number' class='form-control item' min='0' value='0' id='mattress_actual'>
-                    </div>
-                    <div class="input-group input-group-sm mb-2 tenant_items">
-                        <button class="btn btn-light close_item" type="button">&nbsp;Tires w/o rims</button>
-                        <button class="btn btn-outline-secondary" type="button">Expected</button>
-                        <input type='number' class='form-control item' min='0' value='0' id='tire_expect'>
-                        <button class="btn btn-outline-secondary" type="button">Actual</button>
-                        <input type='number' class='form-control item' min='0' value='0' id='tire_actual'>
-                    </div>
-                    <div class="input-group input-group-sm mb-2 tenant_items">
-                        <button class="btn btn-light close_item" type="button">&nbsp;&nbsp;Tires with rim</button>
-                        <button class="btn btn-outline-secondary" type="button">Expected</button>
-                        <input type='number' class='form-control item' min='0' value='0' id='rim_expect'>
-                        <button class="btn btn-outline-secondary" type="button">Actual</button>
-                        <input type='number' class='form-control item' min='0' value='0' id='rim_actual'>
-                    </div>
-                    <div class="input-group input-group-sm mb-2 tenant_items">
-                        <button class="btn btn-light close_item" type="button">Small furniture</button>
-                        <button class="btn btn-outline-secondary" type="button">Expected</button>
-                        <input type='number' class='form-control item' min='0' value='0' id='smallfurn_expect'>
-                        <button class="btn btn-outline-secondary" type="button">Actual</button>
-                        <input type='number' class='form-control item' min='0' value='0' id='smallfurn_actual'>
-                    </div>
-                    <div class="input-group input-group-sm mb-2 tenant_items">
-                        <button class="btn btn-light close_item" type="button">Large furniture</button>
-                        <button class="btn btn-outline-secondary" type="button">Expected</button>
-                        <input type='number' class='form-control item' min='0' value='0' id='largefurn_expect'>
-                        <button class="btn btn-outline-secondary" type="button">Actual</button>
-                        <input type='number' class='form-control item' min='0' value='0' id='largefurn_actual'>
-                    </div>
-                    <div class="input-group input-group-sm mb-2 owner_hauls">
-                        <button class="btn btn-light close_item" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hauls</button>
-                        <button class="btn btn-outline-secondary" type="button">Expected</button>
-                        <input type='number' class='form-control item' min='0' value='0' id='haul_expect'>
-                        <button class="btn btn-outline-secondary" type="button">Actual</button>
-                        <input type='number' class='form-control item' min='0' value='0' id='haul_actual'>
-                    </div>
-                </div> -->
-
             </div>
 
-           
-
             <div class="row">
-
-    <!--             <div class="col-auto">
-                    <div class="form-floating">
-                        <select id="zone" class="form-select">
-                          <option value="N">North</option>
-                          <option value="S">South</option>
-                        </select>
-                        <label for="zone">zone</label>
-                    </div>
-                </div>
-
-                <div class="col-auto">
-                    <div class="form-floating">
-                        <select id="zone_num" class="form-select">
-                          <option value="1">1</option>
-                          <option value="2">2</option>
-                          <option value="3">3</option>
-                          <option value="4">4</option>
-                          <option value="5">5</option>
-                        </select>
-                        <label for="zone_num">#</label>
-                    </div>
-                </div> -->
-
-
                 <div class="col-auto">
                     <div class="form-floating">
                         <select id="zone" class="form-select">
@@ -354,58 +251,46 @@
                         <label for="zone">zone</label>
                     </div>
                 </div>
-
                 <div class="col-auto">
                     <div class="form-floating">
                         <input type="date" id="date_scheduled" class="form-control">
                         <label for="date_scheduled">date scheduled</label>
                     </div>
                 </div>
-
                 <div class="col-auto">
                     <div class="form-floating">
                         <input type="text" id="driver" class="form-control" placeholder="driver" maxlength="50">
                         <label for="driver">driver</label>
                     </div>
                 </div>
-               
             </div>
 
-
             <div class="row">
-
                 <div class="col-auto">
                     <div class="form-floating">
                         <input type="date" id="date_picked" class="form-control">
                         <label for="date_picked">date picked up</label>
                     </div>
                 </div>
-
                 <div class="col-auto">
                     <div class="form-floating">
                         <textarea class="form-control" id="additional_details" placeholder="additional details"></textarea>
                         <label for="additional_details">additional details</label>
                     </div>
                 </div>
-
             </div>
 
             <div class="row">
                 <div class="col-auto">
-                    <!-- <button type="submit" class="btn btn-primary">Sign in</button> -->
                     <input id="create_edit" class="btn btn-primary" type="reset" value="create">
                     <input id="delete" class="btn btn-outline-danger" type="submit" value="delete">
                 </div>
             </div>
-
         </form>
 
         <!-- SEARCH -->
         <div class="search">
             <div class="input-group">
-                <!-- <span class="input-group-text"><span class="fa fa-search"></span></span> -->
-                <!-- <input type="text" id="search" class="form-control" placeholder="Search"> -->
-
                 <input type="text" class="form-control" id="search_text" placeholder="search">
                 <button class="btn btn-primary" type="button" id="search"><span class="fa fa-search"></span></button>
             </div>
@@ -487,32 +372,6 @@
         <!-- VIEW (on all pages) -->
         <h5 id="view_status">Displaying all requests....</h5>
         <div class="view"></div>
-        
-
-
-
-    <!--     <table class="table" id="exportTable">
-            <thead>
-                <tr>
-                    <th>Date Scheduled</th>
-                    <th>Date Picked Up</th>
-                    <th>Department</th>
-                    <th>Zone</th>
-                    <th>Last Name</th>
-                    <th>Phone</th>
-                    <th>Front/Rear/Side</th>
-                    <th>House #</th>
-                    <th>Street Name</th>
-                    <th>Side Street</th>
-                    <th>Driver</th>
-                    <th>Item Description</th>
-                    <th>Property Owner</th>
-                    <th>Additional Information</th>
-                </tr>
-            </thead>
-            <tbody class="output"></tbody>
-        </table> -->
-
         
         <script src="app.js"></script>
     </main>
