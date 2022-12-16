@@ -59,7 +59,7 @@ app.get("/", (req, res) => {
 
 app.post("/create", (req, res) => {
     console.log("CREATE");
-    // console.log(req.body);
+    console.log(req.body);
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
@@ -79,8 +79,9 @@ app.post("/create", (req, res) => {
         request.input('PROPOWNER', sql.VarChar, req.body.PROPOWNER);
         request.input('ADDINFO', sql.VarChar, req.body.ADDINFO);
         request.input('EXPECTEDITEMS', sql.VarChar, req.body.EXPECTEDITEMS);
+        request.input('ACTUALITEMS', sql.VarChar, req.body.ACTUALITEMS);
         request.input('ORIGIN', sql.VarChar, req.body.ORIGIN);
-        request.query(`insert into ${table_name} (MAT, DEPARTMENT, DRIVER, DATESCHED, DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, PROPOWNER, ADDINFO, EXPECTEDITEMS, ORIGIN) values(@MAT, @DEPARTMENT, @DRIVER, @DATESCHED, @DATEPICK, @ZON, @LOCA, @SIDEST, @STREET, @HOUSENUM, @LNAME, @DATECALL, @PHONE, @PROPOWNER, @ADDINFO, @EXPECTEDITEMS, @ORIGIN)`, (err, result) => {
+        request.query(`insert into ${table_name} (MAT, DEPARTMENT, DRIVER, DATESCHED, DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, PROPOWNER, ADDINFO, EXPECTEDITEMS, ACTUALITEMS, ORIGIN) values(@MAT, @DEPARTMENT, @DRIVER, @DATESCHED, @DATEPICK, @ZON, @LOCA, @SIDEST, @STREET, @HOUSENUM, @LNAME, @DATECALL, @PHONE, @PROPOWNER, @ADDINFO, @EXPECTEDITEMS, @ACTUALITEMS, @ORIGIN)`, (err, result) => {
         
             if (err) {
                 console.log(err);
@@ -98,9 +99,13 @@ app.post("/create", (req, res) => {
 
 app.post("/edit", (req, res) => {
     // console.log(req.body.LNAME);
+    console.log("EDIT");
+    console.log(req.body);
+
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
+        
         request.query(`update ${table_name} set
                         MAT = '${req.body.MAT}',
                         DEPARTMENT = '${req.body.DEPARTMENT}',
@@ -117,14 +122,12 @@ app.post("/edit", (req, res) => {
                         PHONE = '${req.body.PHONE}',
                         PROPOWNER = '${req.body.PROPOWNER}',
                         ORIGIN = '${req.body.ORIGIN}',
-                        
+                        EXPECTEDITEMS = '${req.body.EXPECTEDITEMS}',
+                        ACTUALITEMS = '${req.body.ACTUALITEMS}',
                         ADDINFO = '${req.body.ADDINFO}'
 
                         where ID = ${req.body.ID}
                         `, function (err, data) {
-        
-                        // EXPECTEDITEMS = '${req.body.EXPECTEDITEMS}',
-                        // ACTUALITEMS = '${req.body.ACTUALITEMS}',
 
             if (err) {
                 console.log(err);
