@@ -5,12 +5,129 @@ $(document).ready(function() {
     // add an input mask to make filling phone number easier
     $("#phone").inputmask("(999) 999-9999");
 
+    var table = new Tabulator(".view", {
+        // height: 1000, // set height of table (in CSS or here), this enables the Virtual DOM and improves render speed dramatically (can be any valid css height value)
+        data: data,
+        layout: "fitColumns",
+        // rowHeight: 50,
+        // autoColumns: true,
+        pagination: true,
+        paginationSize: 25,
+        paginationSizeSelector: [10, 25, 50, 100],
+        paginationCounter: "rows",
+        // groupBy:"ZON",
+        // groupBy: ["DATEPICK", "ZON"],
+
+        columns: [
+            {title:"Date Received", field:"DATECALL", width:200},
+            {
+                title:"Request Details",
+                columns:[
+                    {title:"Last Name", field:"LNAME", width:200},
+                    {title:"Phone Number", field:"PHONE", width:200},
+                    {title:"House #", field:"HOUSENUM", width:150},
+                    {title:"Street", field:"STREET"}
+                    // {title:"Items", field:"EXPECTEDITEMS", formatter:"textarea"}
+                ],
+            },
+            {
+                title:"Scheduling",
+                columns:[
+                    {title:"Date Scheduled", field:"DATESCHED", width:200},
+                    {title:"Zone", field:"ZON", width:100},
+                    {title:"Driver", field:"DRIVER", width:200},
+                ],
+            },
+            {title:"Date Picked Up", field:"DATEPICK", width:200},
+        ],
+
+    });
+
+    // EDIT
+    table.on("rowClick", function(e, row){
+        var row_data = row.getData();
+        // console.log(row_data);
+
+        $("#id").val(row_data.ID);
+
+        $("#date_call").val(row_data.DATECALL);
+        $("#date_scheduled").val(row_data.DATESCHED);
+        $("#date_picked").val(row_data.DATEPICK);
+        $("#zone").val(row_data.ZON);
+        $("#lname").val(row_data.LNAME);
+        $("#phone").val(row_data.PHONE);
+        $("#front_rear").val(row_data.LOCA);
+        $("#house").val(row_data.HOUSENUM);
+        $("#street").val(row_data.STREET);
+        $("#side_street").val(row_data.SIDEST);
+        $("#driver").val(row_data.DRIVER);
+        $("#department").val(row_data.DEPARTMENT);
+        $("#property_owner").val(row_data.PROPOWNER);
+        $("#additional_details").val(row_data.ADDINFO);
+        $("#origin").val(row_data.ORIGIN);
+
+        let expected_arr = JSON.parse(row_data.EXPECTEDITEMS);
+        let actual_arr = JSON.parse(row_data.ACTUALITEMS);
+        
+        if (expected_arr.length == 7) {
+            $("#mattress_expect").val(expected_arr[0]);
+            $("#mattress_actual").val(actual_arr[0]);
+
+            $("#tire_expect").val(expected_arr[1]);
+            $("#tire_actual").val(actual_arr[1]);
+
+            $("#rim_expect").val(expected_arr[2]);
+            $("#rim_actual").val(actual_arr[2]);
+
+            $("#smallfurn_expect").val(expected_arr[3]);
+            $("#smallfurn_actual").val(actual_arr[3]);
+
+            $("#largefurn_expect").val(expected_arr[4]);
+            $("#largefurn_actual").val(actual_arr[4]);
+
+            $("#other_expect").val(expected_arr[5]);
+            $("#other_actual").val(actual_arr[5]);
+
+            $("#haul_expect").val(expected_arr[6]);
+            $("#haul_actual").val(actual_arr[6]);
+        }
+
+        // console.log(JSON.parse(row_data.EXPECTEDITEMS));
+        // console.log(JSON.parse(row_data.ACTUALITEMS));
+
+
+        // EDIT page styling
+        $(".exit").show();
+        $("#create_edit").val("edit");
+        $("#create_edit").attr("type", "submit");
+        $("#delete").show();
+
+        $("body").css("background-color", "#eee");
+        // $("body").css("background-color", "var(--active-bg-color)");
+        $(".navbar").hide();
+        $("#view_status").hide();
+        $(".view").hide();
+        // $("body").append(row.getElement());
+
+        //add export button if on export tab
+
+
+        // $("body").css("background-color", "var(--active-bg-color)");
+        // $(".tabulator-row").remove();
+        // $(".tabulator-footer").hide();
+        // $(".tabulator-table").append(row.getElement());
+
+
+        // row.getElement().style.backgroundColor = "var(--active-bg-color)";
+        // console.log(row.getElement());
+
+    });
 
     function reset_filter() {
         $("#search_text").val(""); //clears search bar
 
-        var table = Tabulator.findTable(".view")[0];
-        if (table) {
+        if ($(".view").hasClass("tabulator")) {
+            var table = Tabulator.findTable(".view")[0];
             table.clearFilter();
             $("#view_status").text("Displaying all requests....");
         }
@@ -528,123 +645,9 @@ function output_to_html(data) {
 
     $("#view_status").text("Displaying all requests....");
 
-    var table = new Tabulator(".view", {
-        // height: 1000, // set height of table (in CSS or here), this enables the Virtual DOM and improves render speed dramatically (can be any valid css height value)
-        data: data,
-        layout: "fitColumns",
-        // rowHeight: 50,
-        // autoColumns: true,
-        pagination: true,
-        paginationSize: 25,
-        paginationSizeSelector: [10, 25, 50, 100],
-        paginationCounter: "rows",
-        // groupBy:"ZON",
-        // groupBy: ["DATEPICK", "ZON"],
-
-        columns: [
-            {title:"Date Received", field:"DATECALL", width:200},
-            {
-                title:"Request Details",
-                columns:[
-                    {title:"Last Name", field:"LNAME", width:200},
-                    {title:"Phone Number", field:"PHONE", width:200},
-                    {title:"House #", field:"HOUSENUM", width:150},
-                    {title:"Street", field:"STREET"}
-                    // {title:"Items", field:"EXPECTEDITEMS", formatter:"textarea"}
-                ],
-            },
-            {
-                title:"Scheduling",
-                columns:[
-                    {title:"Date Scheduled", field:"DATESCHED", width:200},
-                    {title:"Zone", field:"ZON", width:100},
-                    {title:"Driver", field:"DRIVER", width:200},
-                ],
-            },
-            {title:"Date Picked Up", field:"DATEPICK", width:200},
-        ],
-
-    });
-
-    // EDIT
-    table.on("rowClick", function(e, row){
-        var row_data = row.getData();
-        // console.log(row_data);
-
-        $("#id").val(row_data.ID);
-
-        $("#date_call").val(row_data.DATECALL);
-        $("#date_scheduled").val(row_data.DATESCHED);
-        $("#date_picked").val(row_data.DATEPICK);
-        $("#zone").val(row_data.ZON);
-        $("#lname").val(row_data.LNAME);
-        $("#phone").val(row_data.PHONE);
-        $("#front_rear").val(row_data.LOCA);
-        $("#house").val(row_data.HOUSENUM);
-        $("#street").val(row_data.STREET);
-        $("#side_street").val(row_data.SIDEST);
-        $("#driver").val(row_data.DRIVER);
-        $("#department").val(row_data.DEPARTMENT);
-        $("#property_owner").val(row_data.PROPOWNER);
-        $("#additional_details").val(row_data.ADDINFO);
-        $("#origin").val(row_data.ORIGIN);
-
-        let expected_arr = JSON.parse(row_data.EXPECTEDITEMS);
-        let actual_arr = JSON.parse(row_data.ACTUALITEMS);
-        
-        if (expected_arr.length == 7) {
-            $("#mattress_expect").val(expected_arr[0]);
-            $("#mattress_actual").val(actual_arr[0]);
-
-            $("#tire_expect").val(expected_arr[1]);
-            $("#tire_actual").val(actual_arr[1]);
-
-            $("#rim_expect").val(expected_arr[2]);
-            $("#rim_actual").val(actual_arr[2]);
-
-            $("#smallfurn_expect").val(expected_arr[3]);
-            $("#smallfurn_actual").val(actual_arr[3]);
-
-            $("#largefurn_expect").val(expected_arr[4]);
-            $("#largefurn_actual").val(actual_arr[4]);
-
-            $("#other_expect").val(expected_arr[5]);
-            $("#other_actual").val(actual_arr[5]);
-
-            $("#haul_expect").val(expected_arr[6]);
-            $("#haul_actual").val(actual_arr[6]);
-        }
-
-        // console.log(JSON.parse(row_data.EXPECTEDITEMS));
-        // console.log(JSON.parse(row_data.ACTUALITEMS));
-
-
-        // EDIT page styling
-        $(".exit").show();
-        $("#create_edit").val("edit");
-        $("#create_edit").attr("type", "submit");
-        $("#delete").show();
-
-        $("body").css("background-color", "#eee");
-        // $("body").css("background-color", "var(--active-bg-color)");
-        $(".navbar").hide();
-        $("#view_status").hide();
-        $(".view").hide();
-        // $("body").append(row.getElement());
-
-        //add export button if on export tab
-
-
-        // $("body").css("background-color", "var(--active-bg-color)");
-        // $(".tabulator-row").remove();
-        // $(".tabulator-footer").hide();
-        // $(".tabulator-table").append(row.getElement());
-
-
-        // row.getElement().style.backgroundColor = "var(--active-bg-color)";
-        // console.log(row.getElement());
-
-    });
+    // update data
+    var table = Tabulator.findTable(".view")[0];
+    table.replaceData(data);
 
 }
 

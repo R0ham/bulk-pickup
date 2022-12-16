@@ -27,31 +27,12 @@ var config = {
     // password: process.env.DB_PWD,
     // database: process.env.DB_NAME,
     options: {
+        encrypt: false,
         trustServerCertificate: true
     }
 };
 
-// search index
-var index = elasticlunr(function() {
-    this.setRef("ID");
-    this.addField("LNAME");
-    this.addField("HOUSENUM");
-    this.addField("STREET");
-    this.addField("SIDEST");
-    this.addField("PROPOWNER");
-    this.addField("LOCA");
-    this.addField("ZON");
-    this.addField("PHONE");
-    this.addField("DRIVER");
-    this.addField("DEPARTMENT");
-    this.addField("DATECALL");
-    this.addField("DATESCHED");
-    this.addField("DATEPICK");
-    this.addField("EXPECTEDITEMS");
-    this.addField("ACTUALITEMS");
-    this.addField("ADDINFO");
-    this.addField("ORIGIN");
-});
+var index;
 
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname + "/index.html"));    
@@ -165,6 +146,7 @@ app.post("/delete", (req, res) => {
 });
 
 app.post("/view", (req, res) => {
+    console.log("VIEW ", req.body.MAT);
 
     // connect to your database
     sql.connect(config, function (err) {
@@ -182,8 +164,30 @@ app.post("/view", (req, res) => {
             } else {
                 res.json(data.recordsets[0]);
 
-                // console.log(data.recordsets[0]);
+                // search index
+                index = elasticlunr(function() {
+                    this.setRef("ID");
+                    
+                    this.addField("LNAME");
+                    this.addField("HOUSENUM");
+                    this.addField("STREET");
+                    this.addField("SIDEST");
+                    this.addField("PROPOWNER");
+                    this.addField("LOCA");
+                    this.addField("ZON");
+                    this.addField("PHONE");
+                    this.addField("DRIVER");
+                    this.addField("DEPARTMENT");
+                    this.addField("DATECALL");
+                    this.addField("DATESCHED");
+                    this.addField("DATEPICK");
+                    this.addField("EXPECTEDITEMS");
+                    this.addField("ACTUALITEMS");
+                    this.addField("ADDINFO");
+                    this.addField("ORIGIN");
 
+                    this.saveDocument(false);
+                });
 
                 for (let i = 0; i < data.recordsets[0].length; i++) {
                     let doc = {
@@ -210,9 +214,6 @@ app.post("/view", (req, res) => {
                     index.addDoc(doc);
                 }
 
-                // index.search("Ramsey", {});
-                // console.log(index.search("Ramsey", {}));
-
                 sql.close();
             }
         });
@@ -221,7 +222,7 @@ app.post("/view", (req, res) => {
 });
 
 app.post("/search", (req, res) => {
-    console.log("SEARCH");
+    console.log("-SEARCH for", req.body.query);
 
     var search_matches = index.search(req.body.query, {
         // fields: {
@@ -231,12 +232,8 @@ app.post("/search", (req, res) => {
         expand: true
     });
 
-    // console.log(search_matches);
 
-    // if (search_matches[0]) {
-        // console.log(search_matches);
-        res.json(search_matches);
-    // }
+    res.json(search_matches);
     
 });
 
