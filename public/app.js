@@ -141,8 +141,18 @@ $(document).ready(function() {
 
         if ($(".view").hasClass("tabulator")) {
             var table = Tabulator.findTable(".view")[0];
-            table.clearFilter();
-            $("#view_status").text("Displaying all requests....");
+
+            if ($("#incomplete_toggle").hasClass("active")) {
+                table.setFilter("DATEPICK", "=", "");
+                $("#view_status").text("Displaying all incomplete requests....");
+            } else {
+                table.clearFilter();
+                $("#view_status").text("Displaying all requests....");
+            }
+
+        // $("#incomplete_toggle").toggleClass("active");
+
+
         }
     }
 
@@ -799,12 +809,15 @@ $(document).ready(function() {
 
     $("#incomplete_toggle").click(function() {
         $("#incomplete_toggle").toggleClass("active");
+
+        reset_filter();
     });
 
 
     function output_to_html(data) {
 
-        $("#view_status").text("Displaying all requests....");
+        // $("#view_status").text("Displaying all requests....");
+        reset_filter();
 
         // update data
         var table = Tabulator.findTable(".view")[0];
