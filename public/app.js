@@ -311,7 +311,7 @@ $(document).ready(function() {
 
 
     //function to convert item list to string for table
-    function stringifyItems(){
+    function stringify_items(){
         
         item_list = document.getElementsByClassName("item");
 
@@ -471,7 +471,7 @@ $(document).ready(function() {
 
 
         if (valid_input == true) {
-            let [expected_items, actual_items] = stringifyItems();
+            let [expected_items, actual_items] = stringify_items();
             
             let request = {
                 MAT: localStorage.getItem("mode").toLowerCase(),
@@ -636,6 +636,22 @@ $(document).ready(function() {
     
     // });
 
+    function filter_zone() {
+        var table = Tabulator.findTable(".view")[0];
+        table.setFilter("ZON", "=", $("#zone_export").val());
+
+        // table.clearFilter();
+        // $("#view_status").text("Displaying all requests....");
+    }
+
+    function filter_date() {
+        // var table = Tabulator.findTable(".view")[0];
+        // table.setFilter("ZON", "=", $("#zone_export").val());
+
+        // table.clearFilter();
+        // $("#view_status").text("Displaying all requests....");
+    }
+
 });
 
 // //delete item
@@ -671,6 +687,7 @@ function view() {
     //     output_to_html(data);
     // });
 }
+
 
 // function zoneChange() {
 //     currentDate = new Date();

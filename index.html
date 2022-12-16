@@ -297,12 +297,12 @@
         </div>
 
         <!-- EXPORT -->
-        <div class="export">
+        <form class="export">
 
             <div class="row">
                 <div class="col-auto">
                     <div class="form-floating">
-                        <select id="zone_export" class="form-select">
+                        <select id="zone_export" class="form-select" onchange="filter_zone()">
                             <option value="all">All</option>
                             <option value="N-1">North-1</option>
                             <option value="N-2">North-2</option>
@@ -320,7 +320,7 @@
                 </div>
                 <div class="col-auto">
                     <div class="form-floating">
-                        <input type="date" id="date_scheduled_export" class="form-control">
+                        <input type="date" id="date_scheduled_export" class="form-control" onchange="filter_date()">
                         <label for="date_scheduled_export">date scheduled</label>
                     </div>
                 </div>
@@ -369,7 +369,7 @@
                 </div>
             </form> -->
             
-        </div>
+        </form>
 
         <!-- VIEW (on all pages) -->
         <h5 id="view_status">Displaying all requests....</h5>
