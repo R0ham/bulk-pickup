@@ -33,7 +33,31 @@ var config = {
 };
 
 // search index
-var trash_index, brush_index = elasticlunr(function() {
+var trash_index = elasticlunr(function() {
+    this.setRef("ID");
+    
+    this.addField("LNAME");
+    this.addField("HOUSENUM");
+    this.addField("STREET");
+    this.addField("SIDEST");
+    this.addField("PROPOWNER");
+    this.addField("LOCA");
+    this.addField("ZON");
+    this.addField("PHONE");
+    this.addField("DRIVER");
+    this.addField("DEPARTMENT");
+    this.addField("DATECALL");
+    this.addField("DATESCHED");
+    this.addField("DATEPICK");
+    this.addField("EXPECTEDITEMS");
+    this.addField("ACTUALITEMS");
+    this.addField("ADDINFO");
+    this.addField("ORIGIN");
+
+    this.saveDocument(false);
+});
+
+var brush_index = elasticlunr(function() {
     this.setRef("ID");
     
     this.addField("LNAME");
