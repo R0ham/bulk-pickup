@@ -154,9 +154,18 @@ input:not(.is-invalid):not(.btn), select:not(.is-invalid):not(.btn), textarea:no
     text-align: right;
 }
 
-#front_rear {
+/*#phone {
+    width: 150px;
+}*/
+
+#front_rear, #house {
+    width: 100px;
+}
+
+#street, #side_street {
     width: 150px;
 }
+
 
 #zone {
     width: 150px;
@@ -167,7 +176,7 @@ input:not(.is-invalid):not(.btn), select:not(.is-invalid):not(.btn), textarea:no
 }
 
 .search {
-    width: 30%;
+    width: 25%;
 }
 
 .view_header {
