@@ -5,18 +5,14 @@ $(document).ready(function() {
     // add an input mask to make filling phone number easier
     $("#phone").inputmask("(999) 999-9999");
 
+    // create 
     var table = new Tabulator(".view", {
-        // height: 1000, // set height of table (in CSS or here), this enables the Virtual DOM and improves render speed dramatically (can be any valid css height value)
         data: null,
         layout: "fitColumns",
-        // rowHeight: 50,
-        // autoColumns: true,
         pagination: true,
         paginationSize: 25,
         paginationSizeSelector: [10, 25, 50, 100],
         paginationCounter: "rows",
-        // groupBy:"ZON",
-        // groupBy: ["DATEPICK", "ZON"],
 
         columns: [
             {title:"Date Received", field:"DATECALL", width:200},
@@ -27,7 +23,6 @@ $(document).ready(function() {
                     {title:"Phone Number", field:"PHONE", width:200},
                     {title:"House #", field:"HOUSENUM", width:150},
                     {title:"Street", field:"STREET"}
-                    // {title:"Items", field:"EXPECTEDITEMS", formatter:"textarea"}
                 ],
             },
             {
@@ -46,7 +41,6 @@ $(document).ready(function() {
     // EDIT
     table.on("rowClick", function(e, row){
         var row_data = row.getData();
-        // console.log(row_data);
 
         $("#id").val(row_data.ID);
 
@@ -96,13 +90,6 @@ $(document).ready(function() {
             }
         }
 
-        
-
-
-        // console.log(JSON.parse(row_data.EXPECTEDITEMS));
-        // console.log(JSON.parse(row_data.ACTUALITEMS));
-
-
         // EDIT page styling
         $(".exit").show();
         $(".create").show();
@@ -115,23 +102,9 @@ $(document).ready(function() {
 
         $(".is-invalid").removeClass("is-invalid");
         $("body").css("background-color", "var(--accent-color)");
-        // $("body").css("background-color", "var(--active-bg-color)");
         $(".navbar").hide();
         $(".view_header").hide();
         $(".view").hide();
-        // $("body").append(row.getElement());
-
-        //add export button if on export tab
-
-
-        // $("body").css("background-color", "var(--active-bg-color)");
-        // $(".tabulator-row").remove();
-        // $(".tabulator-footer").hide();
-        // $(".tabulator-table").append(row.getElement());
-
-
-        // row.getElement().style.backgroundColor = "var(--active-bg-color)";
-        // console.log(row.getElement());
 
     });
 
@@ -151,15 +124,10 @@ $(document).ready(function() {
                 table.clearFilter();
                 $("#view_status").text("Displaying all requests....");
             }
-
-        // $("#incomplete_toggle").toggleClass("active");
-
-
         }
     }
 
-    // Navbar Toggle //
-
+    // mode toggle between trash and brush
     function activate_trash() {
         $(":root").css("--bg-color", "var(--trash-bg-color)");
         $(":root").css("--text-color", "var(--trash-text-color)");
@@ -171,17 +139,9 @@ $(document).ready(function() {
         reset_filter();
         localStorage.setItem("mode", "trash");
         view();
-        // if (localStorage.getItem("tab") == "export") {
-        //     zoneChange();
-        // }
-        // else {
-        //     view();
-        // }
-        // console.log(localStorage.getItem("mode"));
     }
 
     function activate_brush() {
-        // $("#brush").addClass("active");
         $(":root").css("--bg-color", "var(--brush-bg-color)");
         $(":root").css("--text-color", "var(--brush-text-color)");
         $(":root").css("--active-bg-color", "var(--brush-active-bg-color)");
@@ -192,14 +152,6 @@ $(document).ready(function() {
         reset_filter();
         localStorage.setItem("mode", "brush");
         view();
-        // if(localStorage.getItem("tab") == "export"){
-        //     zoneChange();
-        // }
-        // else{
-        //     view();
-        // }
-        
-        // console.log(localStorage.getItem("mode"));
     }
 
     $("#trash").click(function() {
@@ -218,7 +170,7 @@ $(document).ready(function() {
         activate_trash();
     }
 
-    // Navbar Tabs //
+    // change navbar tab - between create, search, export
     function reset_tabs() {
         $(".create").hide();
         $("#create_edit").val("create");
@@ -230,7 +182,6 @@ $(document).ready(function() {
         $(".nav_buttons li").css("color", "var(--text-color)");
         $(".exit").hide();
         $("#delete").hide();
-        // reset_filter();
     }
 
     function activate_create() {
@@ -238,10 +189,7 @@ $(document).ready(function() {
         $(".create").show();
         $("#nav_create").css("background-color", "var(--active-bg-color)");
         $("#nav_create").css("color", "var(--active-text-color)");
-        // $(".output > tr").show();
         localStorage.setItem("tab", "create");
-        // view();
-        // console.log(localStorage.getItem("tab"));
     }
 
     function activate_search() {
@@ -250,8 +198,6 @@ $(document).ready(function() {
         $("#nav_search").css("background-color", "var(--active-bg-color)");
         $("#nav_search").css("color", "var(--active-text-color)");
         localStorage.setItem("tab", "search");
-        // view();
-        // console.log(localStorage.getItem("tab"));
     }
 
     function activate_export() {        
@@ -259,13 +205,8 @@ $(document).ready(function() {
         $(".export").show();
         $("#nav_export").css("background-color", "var(--active-bg-color)");
         $("#nav_export").css("color", "var(--active-text-color)");
-        // $(".output > tr").show();
         localStorage.setItem("tab", "export");
-        // zoneChange();
-        // console.log(localStorage.getItem("tab"));
     }
-
-    // activate_create();
 
     $("#nav_create").click(function(){
         activate_create();
@@ -276,8 +217,6 @@ $(document).ready(function() {
     $("#nav_export").click(function(){
         activate_export();
     });
-    // console.log(localStorage.getItem("tab"));
-
 
     let current_tab = localStorage.getItem("tab");
     if (current_tab == "create") {
@@ -290,52 +229,9 @@ $(document).ready(function() {
         activate_create();
     }
 
-    // Add items
-    /*
-    var item_num = 0;
-    $("#add_item").click(function() {
-        if ($("#item_desc").val() != "") {
-            let output_string =
-                "<li id='item" + item_num + "'>" +
-                    "<div class='input-group'>" +
-                        "<button class='btn close_item' type='button'><span class='input-group-text'>Mattress/Box Spring</span></button>" +
-                        "<input type='text' class='form-control item' value='" + $("#item_desc").val() + "'>" +
-                        "<input type='number' class='form-control item' min='1' value='1' id='id_expected'>" +
-                        "<label for='id_expected' class='form-label'>Actual</label>" +
-                        "<input type='number' class='form-control item' min='1' value='Expected' id='id_actual'>" +
-                    "</div>" +
-                "</li>"
-            ;
+    // -------------------------------------------------
 
-            $("#item_list").append(output_string);
-            $("#item_desc").val("");
-            item_num++;
-        }
-        
-    });
-    $("#item_desc").keypress(function(e) {
-        if (e.which == 13) { // on enter key, trigger a click event
-            $("#add_item").click();
-        }
-    });
-    */
-    
-
-    // $(".close_item").click(function() {
-        // $(this).css("background-color", "red");
-        // alert("hi");
-
-    // });
-
-
-    // $(".output > tr").remove();
-
-
-
-    // Requests //
-
-
-    //function to convert item list to string for table
+    // function to convert item list to string for table
     function stringify_items(){
         
         item_list = document.getElementsByClassName("item");
@@ -351,66 +247,11 @@ $(document).ready(function() {
         expected = "[" + mattress_expact[0] + ", " + tire_expact[0] + ", " + tirerim_expact[0] + ", " + smallfurn_expact[0] + ", " + largefurn_expact[0] + ", " + other_expact[0] + ", " + haul_expact[0] + "]";
         actual = "[" + mattress_expact[1] + ", " + tire_expact[1] + ", " + tirerim_expact[1] + ", " + smallfurn_expact[1] + ", " + largefurn_expact[1] + ", " + other_expact[1] + ", " + haul_expact[1] + "]";
 
-        // if ($("#property_owner").val() == "owner") {
-        //     items = [haul_expact[0], haul_expact[1]]
-        // } else if ($("#property_owner").val() == "tenant") {
-        //     items = [[mattress_expact[0], mattress_expact[1]], 
-        //     [tire_expact[0], tire_expact[1]],
-        //     [tirerim_expact[0], tirerim_expact[1]],
-        //     [smallfurn_expact[0], smallfurn_expact[1]],
-        //     [largefurn_expact[0], largefurn_expact[1]]]
-        // } else if ($("#property_owner").val() == "") {
-        //     items = [
-        //         [mattress_expact[0], mattress_expact[1]], 
-        //         [tire_expact[0], tire_expact[1]],
-        //         [tirerim_expact[0], tirerim_expact[1]],
-        //         [smallfurn_expact[0], smallfurn_expact[1]],
-        //         [largefurn_expact[0], largefurn_expact[1]],
-        //         [haul_expact[0], haul_expact[1]]
-        //     ]
-        // }
-        
-        /*
-        let items = "";
-        if(item_list.length > 0){
-            items += item_list[0].value + " " + item_list[1].value;
-        }
-
-        for(var i = 3; i < item_list.length; i+=2){
-            items += "; " + item_list[i-1].value + " " + item_list[i].value;
-        }
-
-        // if(items == ""){
-        //     items = "None";
-        // }
-*/
-        // console.log(items);
         return [expected, actual];
     }
-    
-    // $("#property_owner").change(function() {
-    //     switch ($(this).val()) {
-    //         case 'owner':
-    //             //disable everything except hauls
-    //             $(".tenant_items").hide()
-    //             $(".owner_hauls").show()
-    //             break;
-    //         case 'tenant':
-    //             //disable hauls
-    //             $(".tenant_items").show()
-    //             $(".owner_hauls").hide()
-    //             break;
-    //         case '':
-    //             //enable all
-    //             $(".tenant_items").show()
-    //             $(".owner_hauls").show()
-    //             break;
-    //     }
-            
-    // })
 
+    // function for exiting EDIT page
     $(".exit").click(function() {
-        // location.reload();
 
         $(".exit").hide();
         $(".create")[0].reset();
@@ -432,25 +273,20 @@ $(document).ready(function() {
         $(".view").show();
     });
 
+    // CREATE and EDIT
     $("#create_edit").click(function(event) {
-        // $(".tenant_items").show();
-        // $(".owner_hauls").show();
-
         $(".is-invalid").removeClass("is-invalid");
 
-        //INPUT VALIDATION
+        // INPUT VALIDATION //
         valid_input = true;
-
         let curr_year = new Date().getFullYear();
 
         //datecall
         var call_year = $("#date_call").val().split("-");
         if ($("#date_call").val() == "") {
-            // alert("Please fill in 'Date Received'");
             $("#date_call").addClass("is-invalid");
             valid_input = false;
         } else if (parseInt(call_year[0]) != curr_year) {
-            // alert("Invalid 'Date Received'");
             $("#date_call").addClass("is-invalid");
             valid_input = false;
         }
@@ -467,50 +303,34 @@ $(document).ready(function() {
 
         //name
         let name = $.trim($("#lname").val());
-        // if (name == "") {
-        //     // alert("Please fill in 'Name' or enter 'None'");
-        //     $("#lname").addClass("is-invalid");
-        //     valid_input = false;
-        // }
-        // else {
-            for (var i = 0; i < name.length; i++) {
-                if (name[i].toUpperCase() == name[i].toLowerCase() && name[i].codePointAt(0) < 127 && name[i] != "-" && name[i] != "'") {
-                    // alert(name[i]);
-                    $("#lname").addClass("is-invalid");
-                    valid_input = false;
-                    // alert("Invalid 'Name'");
-                    // i = name.length;
-                }
+        for (var i = 0; i < name.length; i++) {
+            if (name[i].toUpperCase() == name[i].toLowerCase() && name[i].codePointAt(0) < 127 && name[i] != "-" && name[i] != "'") {
+                $("#lname").addClass("is-invalid");
+                valid_input = false;
             }
-        // }
-
+        }
         
         //phone
         var phone = $("#phone").val();
         console.log(phone);
         for (var i = 0; i < phone.length; i++) {
             if (phone[i] == "_") {
-                // alert("Invalid 'Phone Number' (do not include '-')");
                 $("#phone").addClass("is-invalid");
                 valid_input = false;
-                // i = phone.length;
             }
         }
 
         //house
         var house = $.trim($("#house").val());
         if (house.length == 0) {
-            // alert("Please enter a valid 'House Number'");
             $("#house").addClass("is-invalid");
             valid_input = false;
         }
         else {
             for (var i = 0; i < house.length; i++) {
                 if(isNaN(house[i])){
-                    // alert("Invalid 'House Number' must be numberical");
                     $("#house").addClass("is-invalid");
                     valid_input = false;
-                    // i = house.length;
                 }
             }
         }
