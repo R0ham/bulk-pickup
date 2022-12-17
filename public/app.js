@@ -2,10 +2,10 @@
 
 $(document).ready(function() {
 
-    // add an input mask to make filling phone number easier
+    // add an input mask to make filling phone number easier to CREATE form
     $("#phone").inputmask("(999) 999-9999");
 
-    // create 
+    // construct a blank table object using Tabulator package for eventual VIEW
     var table = new Tabulator(".view", {
         data: null,
         layout: "fitColumns",
@@ -38,7 +38,7 @@ $(document).ready(function() {
 
     });
 
-    // EDIT
+    // when a row is clicked, fill form with data, this becomes the EDIT page
     table.on("rowClick", function(e, row){
         var row_data = row.getData();
 
@@ -108,6 +108,9 @@ $(document).ready(function() {
 
     });
 
+    // NAVBAR //
+
+    // reset any table filters
     function reset_filter() {
         $("#search_text").val(""); //clears search bar
         $("#zone_export").val("all");
@@ -273,7 +276,7 @@ $(document).ready(function() {
         $(".view").show();
     });
 
-    // CREATE and EDIT
+    // CREATE and EDIT //
     $("#create_edit").click(function(event) {
         $(".is-invalid").removeClass("is-invalid");
 
@@ -338,12 +341,13 @@ $(document).ready(function() {
         //street
         var str = $.trim($("#street").val());
         if(str.length == 0){
-            // alert("Please enter a valid 'Street Name'");
             $("#street").addClass("is-invalid");
             valid_input = false;
         }
 
 
+        // if input validation passes, construct data object
+        // form data is cleaned up when possible: types and cases are cased and inputs are trimmed of extra spaces
         if (valid_input == true) {
             let [expected_items, actual_items] = stringify_items();
             
@@ -369,54 +373,53 @@ $(document).ready(function() {
                 ORIGIN: $("#origin").val()
             }
 
+            // if CREATE request
             if ($("#create_edit").val() == "create") {
                 
                 $.post("/create", request, function(data, status) {
-                    // console.log("create request fired");
                     if(data["error"]){
                         alert("Request not created.");
                     }
                     view();
                 });
     
-                // $("#item_list > li").remove();
+            // if EDIT request
             } else if ($("#create_edit").val() == "edit") {
                 $.post("/edit", request, function(data, status) {
                     if(data["error"]){
                         alert("Request not edited.");
                     }
-                    // console.log("create request fired");
                 });
             }
 
+        // if input validation fails, prevent form submit
         } else {
             event.preventDefault();
         }
 
     });
 
+    // DELETE //
     $("#delete").click(function() {
         let request = {
             ID: parseInt($("#id").val())
         }
-        // console.log(request);
         $.post("/delete", request, function(data, status) {
-            // console.log("create request fired");
+        
         });
-        // location.reload();
 
     });
 
-
+    // SEARCH //
+    // pressing enter key from search box will trigger search
     $("#search_text").keypress(function(e) {
-        if (e.which == 13) { // on enter key, trigger a click event
+        if (e.which == 13) {
             $("#search").click();
         }
     });
 
-    // let past_query = "";
+    // upon search button click, send query to backend, receive response and find matching results from the table
     $("#search").click(function() {
-
         var table = Tabulator.findTable(".view")[0];
         let query = $.trim($("#search_text").val());
         if (query != "") {
@@ -424,38 +427,67 @@ $(document).ready(function() {
                 MAT: localStorage.getItem("mode"),
                 query: query
             }
-            console.log(query);
-            // past_query = query;
     
             $.post("/search", request, function(data, status) {
-                // console.log(data);
-
                 var matching_rows = [];
                 for (let i = 0; i < data.length; i++) {
                     matching_rows.push(parseInt(data[i].ref));
                 }
-                console.log(matching_rows);
 
                 if (matching_rows.length) {
                     $("#view_status").text("Found " + matching_rows.length + " result(s) for " + query);
                     table.setFilter("ID", "in", matching_rows);
                 } else {
-                    // $("#view_status").text("No results found for " + query + ". Displaying all requests....");
-                    // table.clearFilter();
                     reset_filter();
                     $("#view_status").text("No results found for " + query + ". Restoring table....");
                 }
-
             });
         } else if (query == "") {
-            // $("#view_status").text("Displaying all requests....");
-            // table.clearFilter();
             reset_filter();
         }
 
     });
     
+    // EXPORT //
+    // filter table based on selected zone, date on EXPORT page
+    $("#zone_export, #date_scheduled_export").change(function() {
+        var table = Tabulator.findTable(".view")[0];
 
+        let zone = $("#zone_export").val();
+        let date = $("#date_scheduled_export").val();
+
+        switch (true) {
+            // show all requests
+            case (zone == "all" && date == ""):
+                reset_filter();
+                break;
+
+            // show all matching zone requests
+            case (zone != "all" && date == ""):
+                $("#view_status").text("Filtering for zone " + zone + "...");
+                table.addFilter([
+                    {field:"ZON", type:"=", value:zone},
+                ]);
+                break;
+
+            // show all matching date requests
+            case (zone == "all" && date != ""):
+                $("#view_status").text("Filtering for scheduled date " + date + "...");
+                table.addFilter([
+                    {field:"DATESCHED", type:"=", value:date},
+                ]);
+                break;
+
+            // show all matching zone and date requests
+            case (zone != "all" && date != ""):
+                $("#view_status").text("Filtering for zone " + zone + " with scheduled date " + date + "...");
+                table.addFilter([
+                    {field:"ZON", type:"=", value:zone},
+                    {field:"DATESCHED", type:"=", value:date},
+                ]);
+                break;
+        }
+    });
 
     // $("#exportPDF").click(function() {
     //     //source: aspsnippets.com/Articles/Convert-Export-HTML-Table-to-PDF-file-using-JavaScript.aspx
@@ -514,7 +546,7 @@ $(document).ready(function() {
     
     // });
 
-
+    // on click, export results to a PDF
     $("#export_PDF").click(function() {
         //source: aspsnippets.com/Articles/Convert-Export-HTML-Table-to-PDF-file-using-JavaScript.aspx
         
@@ -538,121 +570,29 @@ $(document).ready(function() {
 
             // console.log(row_data);
             // rows[i].click();
-        }
-
-
-        // table.download("pdf", "data.pdf");
-
-            // for(var i = 0; i < rows.length; i++){
-            //     var row_data = rows[i].getData();
-            //     //var row_data = row.getData();
-            //     //console.log(row_data);
-
-            //     $("#id").val(row_data.ID);
-
-            //     $("#date_call").val(row_data.DATECALL);
-            //     $("#date_scheduled").val(row_data.DATESCHED);
-            //     $("#date_picked").val(row_data.DATEPICK);
-            //     // $("#zone").val(row_data.ZON);
-
-
-            //     $("#lname").val(row_data.LNAME);
-            //     $("#phone").val(row_data.PHONE);
-            //     $("#front_rear").val(row_data.LOCA);
-            //     $("#house").val(row_data.HOUSENUM);
-            //     $("#street").val(row_data.STREET);
-            //     $("#side_street").val(row_data.SIDEST);
-            //     $("#driver").val(row_data.DRIVER);
-            //     $("#department").val(row_data.DEPARTMENT);
-            //     // $("#department").val(row_data.EXPECTEDITEMS);
-            //     // $("#department").val(row_data.ACTUALITEMS);
-            //     $("#property_owner").val(row_data.PROPOWNER);
-            //     $("#additional_details").val(row_data.ADDINFO);
-            //     $("#origin").val(row_data.ORIGIN);
-            
-            //     $(".create").show();
-            //     let exportPDF = document.getElementsByClassName('create')[0];
-            //     //exportPDF.onclick = (e) => 
-            //     html2pdf(exportPDF);
-            //     //i = rows.length;
-            //     //location.reload();
-            // }
-            // $(".create").hide();
-        //location.reload();
-        
-         
-       
-    
+        }    
     });
 
-    $("#zone_export, #date_scheduled_export").change(function() {
-        var table = Tabulator.findTable(".view")[0];
-
-        let zone = $("#zone_export").val();
-        let date = $("#date_scheduled_export").val();
-
-        switch (true) {
-            // show all requests
-            case (zone == "all" && date == ""):
-                reset_filter();
-                break;
-            // show all matching zone requests
-            case (zone != "all" && date == ""):
-                $("#view_status").text("Filtering for zone " + zone + "...");
-                table.addFilter([
-                    {field:"ZON", type:"=", value:zone},
-                    // {field:"DATEPICK", type:"=", value:""},
-                ]);
-                break;
-            // show all matching date requests
-            case (zone == "all" && date != ""):
-                $("#view_status").text("Filtering for scheduled date " + date + "...");
-                table.addFilter([
-                    {field:"DATESCHED", type:"=", value:date},
-                    // {field:"DATEPICK", type:"=", value:""},
-                ]);
-                break;
-            // show all matching zone and date requests
-            case (zone != "all" && date != ""):
-                $("#view_status").text("Filtering for zone " + zone + " with scheduled date " + date + "...");
-                table.addFilter([
-                    {field:"ZON", type:"=", value:zone},
-                    {field:"DATESCHED", type:"=", value:date},
-                    // {field:"DATEPICK", type:"=", value:""},
-                ]);
-                break;
-            // show all requests
-            // default:
-                // reset_filter();
-                // table.setFilter([
-                //     {field:"DATEPICK", type:"=", value:""},
-                // ]);
-
-        }
-    });
-
-
+    // VIEW //
+    // on click of "incomplete_toggle" button, add a class "active" to the button
     $("#incomplete_toggle").click(function() {
         $("#incomplete_toggle").toggleClass("active");
 
         reset_filter();
     });
 
-
+    // helper function for VIEW
     function output_to_html(data) {
-
-        // $("#view_status").text("Displaying all requests....");
         reset_filter();
 
-        // update data
+        // update VIEW table with data
         var table = Tabulator.findTable(".view")[0];
         table.replaceData(data);
 
     }
 
-
+    // send trash or brush to backend, receive data object, and update VIEW
     function view() {
-
         request = {
             MAT: localStorage.getItem("mode")
         }
@@ -661,46 +601,10 @@ $(document).ready(function() {
             output_to_html(data);
         });
 
-        // // test code
+        // // fill with static test data
         // $.getJSON("testdata_large.json", function(data) {
         //     output_to_html(data);
         // });
     }
 
 });
-
-// //delete item
-// function del_item(num){
-//     document.getElementById("item"+num).remove();
-//     // alert("Item Removed");
-// }
-
-// Request Function Definitions
-
-
-
-// function zoneChange() {
-//     currentDate = new Date();
-//     startDate = new Date(currentDate.getFullYear(), 0, 1);
-//     var days = Math.floor((currentDate - startDate) /
-//         (24 * 60 * 60 * 1000));
-          
-//     var weekNumber = Math.ceil(days / 7);
-    
-//     // var day_of_week = 
-  
-//     // Display the calculated result       
-//     //alert("Week number of " + currentDate +" is :   " + weekNumber);
-//     request = {
-//         MAT: localStorage.getItem("mode"),
-//         ZON: $("#zoneExp").val()
-//         //WEEKRANGE:  
-//     }
-
-//     $.post("/export", request, function(data, status) {
-//         // alert("post fired");
-//         console.log(data);
-
-//         output_to_html(data);
-//     }); 
-// }
