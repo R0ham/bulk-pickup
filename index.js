@@ -1,5 +1,6 @@
 //- SERVER-SIDE JAVASCRIPT -//
 
+// required backend packages
 const http = require("http");
 const sql = require("mssql");
 const path = require("path");
@@ -7,6 +8,7 @@ const bodyParser = require("body-parser");
 const express = require("express");
 const elasticlunr = require("elasticlunr");
 
+// instantiate the app
 const app = express();
 const port = 3000;
 
@@ -14,6 +16,7 @@ app.use(express.static("public"));
 
 app.use(bodyParser.urlencoded({ extended: false }));
 
+// define SQL table name
 const table_name = "dbo.test";
 
 var config = {
@@ -32,7 +35,7 @@ var config = {
     }
 };
 
-// search index
+// using ElasticLunr package, construct search indices for trash and brush (to speed search results)
 var trash_index = elasticlunr(function() {
     this.setRef("ID");
     
@@ -81,15 +84,18 @@ var brush_index = elasticlunr(function() {
     this.saveDocument(false);
 });
 
+// on load, show "index.html"
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname + "/index.html"));    
 });
 
+// CREATE request
 app.post("/create", (req, res) => {
     console.log("CREATE");
-    console.log(req.body);
 
+    // connect to database
     sql.connect(config, function (err) {
+        // check for SQL injection
         var request = new sql.Request();
         request.input('MAT', sql.VarChar, req.body.MAT);
         request.input('DEPARTMENT', sql.VarChar, req.body.DEPARTMENT);
@@ -109,27 +115,28 @@ app.post("/create", (req, res) => {
         request.input('EXPECTEDITEMS', sql.VarChar, req.body.EXPECTEDITEMS);
         request.input('ACTUALITEMS', sql.VarChar, req.body.ACTUALITEMS);
         request.input('ORIGIN', sql.VarChar, req.body.ORIGIN);
+
+        // query database
         request.query(`insert into ${table_name} (MAT, DEPARTMENT, DRIVER, DATESCHED, DATEPICK, ZON, LOCA, SIDEST, STREET, HOUSENUM, LNAME, DATECALL, PHONE, PROPOWNER, ADDINFO, EXPECTEDITEMS, ACTUALITEMS, ORIGIN) values(@MAT, @DEPARTMENT, @DRIVER, @DATESCHED, @DATEPICK, @ZON, @LOCA, @SIDEST, @STREET, @HOUSENUM, @LNAME, @DATECALL, @PHONE, @PROPOWNER, @ADDINFO, @EXPECTEDITEMS, @ACTUALITEMS, @ORIGIN)`, (err, result) => {
         
             if (err) {
                 console.log(err);
             } else {
+                // send OK status to frontend
                 res.end();
+                // close database connection
                 sql.close;
             }
 
         });
 
-
     });
     
 });
 
+// EDIT request
 app.post("/edit", (req, res) => {
-    // console.log(req.body.LNAME);
     console.log("EDIT");
-    console.log(req.body);
-
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
@@ -160,19 +167,19 @@ app.post("/edit", (req, res) => {
             if (err) {
                 console.log(err);
             } else {
+                // send OK status to frontend
                 res.end();
                 sql.close;
             }
 
         });
 
-
     });
     
 });
 
+// DELETE request
 app.post("/delete", (req, res) => {
-    // console.log(req.body.LNAME);
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
@@ -181,36 +188,36 @@ app.post("/delete", (req, res) => {
             if (err) {
                 console.log(err);
             } else {
+                // send OK status to frontend
                 res.end();
                 sql.close;
             }
 
         });
 
-
     });
     
 });
 
+// VIEW request
 app.post("/view", (req, res) => {
     console.log("VIEW ", req.body.MAT);
 
-    // connect to your database
     sql.connect(config, function (err) {
     
         if (err) console.log(err);
 
-        // create Request object
         var request = new sql.Request();
-            
-        // query to the database and get the records
         request.query(`select * from ${table_name} where MAT = '${req.body.MAT}' order by ID desc`, function (err, data) {
             
             if (err) {
                 console.log(err);
             } else {
+
+                // send JSON to frontend
                 res.json(data.recordsets[0]);
 
+                // fill search index
                 for (let i = 0; i < data.recordsets[0].length; i++) {
                     let doc = {
                         "ID": data.recordsets[0][i].ID,
@@ -247,9 +254,11 @@ app.post("/view", (req, res) => {
 
 });
 
+// SEARCH request
 app.post("/search", (req, res) => {
     console.log("-SEARCH for", req.body.query);
 
+    // perform a search using ElasticLunr
     if (req.body.MAT == "trash") {
         var search_matches = trash_index.search(req.body.query, {
             expand: true
@@ -260,6 +269,7 @@ app.post("/search", (req, res) => {
         });
     }
 
+    // send JSON to frontend
     res.json(search_matches);
 });
 
@@ -288,6 +298,7 @@ app.post("/search", (req, res) => {
 //     });
 // });
 
+// on server start, output message to console
 app.listen(port, () => {
     console.log("Now listening on port " + port);
 });
