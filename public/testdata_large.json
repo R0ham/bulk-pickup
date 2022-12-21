@@ -140,9 +140,9 @@
     {
         "ID": 81374,
         "COST": null,
-        "ZON": "N-1",
+        "ZON": "N-4",
         "LOCA": "front",
-        "EXPECTEDITEMS": "Mattress: Expected(0) Actual(0)\nTire no rim: Expected(0) Actual(7)\nTire with rim: Expected(1) Actual(2)\nSmall furniture: Expected(3) Actual(1)\nLarge furniture: Expected(5) Actual(4)\n",
+        "EXPECTEDITEMS": "[1,2,3,4,5,6,7]",
         "MAT": "trash",
         "STREET": "6th street",
         "HOUSENUM": "5",
@@ -158,7 +158,7 @@
         "PROPOWNER": "tenant",
         "ADDINFO": "",
         "ORIGIN": "voicemail",
-        "ACTUALITEMS": null
+        "ACTUALITEMS": "[2, 3, 5, 7, 9, 10, 12]"
     },
     {
         "ID": 81373,

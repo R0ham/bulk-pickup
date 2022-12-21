@@ -546,31 +546,60 @@ $(document).ready(function() {
     
     // });
 
+    var options = {
+        margin: 0.5,
+        filename: "myfile.pdf",
+        image: { type: "jpeg", quality: 1 },
+        html2canvas: { scale: 1.5 },
+        pagebreak: { before: ".page_break" },
+        jsPDF: { unit: "in", format: "letter", putOnlyUsedFonts: true, orientation: "portrait" },
+
+        // image:        { type: 'jpeg', quality: 0.8 },
+        // html2canvas:  { dpi: 96, letterRendering: true },
+        // jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+    };
+
     // on click, export results to a PDF
     $("#export_PDF").click(function() {
-        //source: aspsnippets.com/Articles/Convert-Export-HTML-Table-to-PDF-file-using-JavaScript.aspx
         
+        var all_elements = document.createElement("div");
+        var page_break = document.createElement("div");
+        page_break.classList.add("page_break");
+
         var table = Tabulator.findTable(".view")[0];
         var rows = table.getRows("active");
 
-        console.log(rows);
+        // console.log(rows);
         for (var i = 0; i < rows.length; i++) {
             // var rdata = rows[i].getData();
 
             // $("#" + rdata.ID).click();
             var row_element = rows[i].getElement();
-            console.log(row_element);
+            // console.log(row_element);
 
             // document.getElement(row_element).click();
             $(row_element).click();
+            $("#create_edit").hide();
+            $("#delete").hide();
+            // $(".create input").attr("readonly", true).removeClass("form-control").addClass("form-control-plaintext");
 
-            let exportPDF = document.getElementsByClassName("create")[0];
-            html2pdf(exportPDF);
+            let element = document.getElementsByClassName("create")[0];
+            // element.removeChild(element.lastElementChild);
+            // element.removeChild(element.lastChild);
+            all_elements.appendChild(element.cloneNode(true));
+            all_elements.appendChild(page_break.cloneNode(true));
+            // console.log(page_break);
+
+            $(".exit").click();
+
             // $(".create").hide();
 
             // console.log(row_data);
             // rows[i].click();
         }    
+
+        html2pdf().from(all_elements).set(options).save();
+
     });
 
     // VIEW //
@@ -601,10 +630,10 @@ $(document).ready(function() {
             output_to_html(data);
         });
 
-        // // fill with static test data
-        // $.getJSON("testdata_large.json", function(data) {
-        //     output_to_html(data);
-        // });
+        // fill with static test data
+        $.getJSON("testdata_large.json", function(data) {
+            output_to_html(data);
+        });
     }
 
 });
