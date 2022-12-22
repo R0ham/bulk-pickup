@@ -32,7 +32,7 @@ the application is called 'index.js'. To run the application using Powershell or
 same folder location run the
 'node index' command.
 
-Node will run continuously until: the Powershell/command prompt window running the node command is closed,
+- Node will run continuously until: the Powershell/command prompt window running the node command is closed,
 the host machine is shut down, or a critical error (e.g. SQL database is not accessible via the mssql module)
 occurs. Node can be restarted using the 'Running the application' steps for Node.
 
