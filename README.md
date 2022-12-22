@@ -15,7 +15,7 @@ Things Needed to Run Application
 
 Running Node for the application
 ---------------------------------
-Installing Node modules
+##Installing Node modules
 The application uses Node 18.12.1 LTS as middleware and can be installed from the nodejs.org website. 
 The required Node modules are used to form connections to the SQL database used to store submitted form data.
 NPM is used to install the required modules. Node modules can be installed by navigating to the application's 
@@ -27,8 +27,7 @@ application's root folder for the mssql module to work. To access to env file, t
 No additional steps are required if the npm i command is used following the installing node modules instructions.
 
 
-
-Running the application
+##Running the application
 IIS is needed to host and run the application outside of the localhost. The file containing the NodeJS code for 
 the application is called 'index.js'. To run the application using Powershell or the command prompt, in the 
 same folder location run the
