@@ -3,18 +3,26 @@ Application intended for use by the City of Troy Department of Public Works (DPW
 
 The application is only available on the internal City of Troy government network on allowed devices.
 
-Production URL: https://dpw.troyny.gov
+production URL: https://dpw.troyny.gov
 
 
 ## Technical Documentation
 
 ### Understanding this repository
 ----------------------------------
-'main'
+*main* is the staging branch for all development work.
+*stable* is the production branch used by the remote server
+
+1. When working on a new feature create a branch off of *main*.
+2. When finished developing the feature, submit a pull request.
+3. Once the pull request is approved, merge the new feature into *main*.
+4. Test and ensure the application is working correctly.
+5. Merge updated *main* into *stable* when ready to push to production. (Full steps outlined below).
 
 
-### Remote server
+### Remote webserver
 ----------------------------------
+
 | Software Requirements                       |
 |---------------------------------------------|
 |Node 18.12.1 LTS                             |
@@ -24,6 +32,12 @@ Production URL: https://dpw.troyny.gov
 |SQL Server 2019                              |
 |SQL Server Management Studio                 |
 |IIS                                          |
+
+
+###### Gaining Access
+name: troydpwservice
+
+Please consult Troy BIS (Bureau of Information Systems) department for further login information.
 
 ###### Configuring SQL logins
 *For SQL server admins, additional logins can be configured by right-clicking on the Security folder in the Object Pane*
@@ -58,7 +72,7 @@ occurs. Node can be restarted using the 'Running the application' steps for Node
 To access the SQL database, users will need to login to SQL Server Management Studio. Both can be installed
 from https://www.microsoft.com/en-us/sql-server/sql-server-downloads (SQL Server on premise). For login, the
 server type is 'database engine'. If the server name is not known, it should be acquired by contacting the 
-DPW IT department. The authentication type is 'Mixed authentication'. Login info is provided by the DPW IT
+Troy BIS department. The authentication type is 'Mixed authentication'. Login info is provided by the Troy BIS
 department. Once connected to the server, in the object explorer pane, click the databases folder to access 
 the bulkDPW database. This database contains all necessary information for the backend.
 
