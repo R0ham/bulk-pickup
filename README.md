@@ -1,8 +1,20 @@
-# Department of Public Works | Bulk Pick-up
+# Department of Public Works | Bulk Pickup Application
 Application intended for use by the City of Troy Department of Public Works (DPW) to manage and fulfill bulk pickup trash/brush requests. Built by a team of RPI students during Fall 2022 as part of a course.
+
+The application is only available on the internal City of Troy government network on allowed devices.
+
+Production URL: https://dpw.troyny.gov
+
 
 ## Technical Documentation
 
+### Understanding this repository
+----------------------------------
+'main'
+
+
+### Remote server
+----------------------------------
 | Software Requirements                       |
 |---------------------------------------------|
 |Node 18.12.1 LTS                             |
@@ -13,7 +25,11 @@ Application intended for use by the City of Troy Department of Public Works (DPW
 |SQL Server Management Studio                 |
 |IIS                                          |
 
-### Running Node for the application
+###### Configuring SQL logins
+*For SQL server admins, additional logins can be configured by right-clicking on the Security folder in the Object Pane*
+
+
+### Setting up a local environment
 ---------------------------------
 ###### Installing Node modules
 - The application uses Node 18.12.1 LTS as middleware and can be installed from the https://www.nodejs.org website. 
@@ -37,8 +53,7 @@ the host machine is shut down, or a critical error (e.g. SQL database is not acc
 occurs. Node can be restarted using the 'Running the application' steps for Node.*
 
 
-### Accessing SQL Database
-----------------------------------
+###### Accessing the SQL Database
 - The application uses SQL Server as the backend for all submitted form data.
 To access the SQL database, users will need to login to SQL Server Management Studio. Both can be installed
 from https://www.microsoft.com/en-us/sql-server/sql-server-downloads (SQL Server on premise). For login, the
@@ -47,4 +62,6 @@ DPW IT department. The authentication type is 'Mixed authentication'. Login info
 department. Once connected to the server, in the object explorer pane, click the databases folder to access 
 the bulkDPW database. This database contains all necessary information for the backend.
 
-*For SQL server admins, additional logins can be configured by right-clicking on the Security folder in the Object Pane*
+
+
+
