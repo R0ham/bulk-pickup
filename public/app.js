@@ -113,8 +113,6 @@ $(document).ready(function() {
     // reset any table filters
     function reset_filter() {
         $("#search_text").val(""); //clears search bar
-        $("#zone_export").val("all");
-        $("#date_scheduled_export").val("");
 
         if ($(".view").hasClass("tabulator")) {
             var table = Tabulator.findTable(".view")[0];
@@ -464,27 +462,30 @@ $(document).ready(function() {
 
             // show all matching zone requests
             case (zone != "all" && date == ""):
-                $("#view_status").text("Filtering for zone " + zone + "...");
+                reset_filter();
                 table.addFilter([
                     {field:"ZON", type:"=", value:zone},
                 ]);
+                $("#view_status").text("Filtering for zone " + zone + "...");
                 break;
 
             // show all matching date requests
             case (zone == "all" && date != ""):
-                $("#view_status").text("Filtering for scheduled date " + date + "...");
+                reset_filter();
                 table.addFilter([
                     {field:"DATESCHED", type:"=", value:date},
                 ]);
+                $("#view_status").text("Filtering for scheduled date " + date + "...");
                 break;
 
             // show all matching zone and date requests
             case (zone != "all" && date != ""):
-                $("#view_status").text("Filtering for zone " + zone + " with scheduled date " + date + "...");
+                reset_filter();
                 table.addFilter([
                     {field:"ZON", type:"=", value:zone},
                     {field:"DATESCHED", type:"=", value:date},
                 ]);
+                $("#view_status").text("Filtering for zone " + zone + " with scheduled date " + date + "...");
                 break;
         }
     });
@@ -560,7 +561,29 @@ $(document).ready(function() {
     $("#incomplete_toggle").click(function() {
         $("#incomplete_toggle").toggleClass("active");
 
-        reset_filter();
+        if ($(".view").hasClass("tabulator")) {
+            var table = Tabulator.findTable(".view")[0];
+
+            var no_other_filters_active = true;
+            for (var i = 0; i < table.getFilters().length; i++) {
+                if (table.getFilters()[i].field != "DATEPICK") {
+                    no_other_filters_active = false;
+                }
+            }
+
+            // console.log(table.getFilters());
+            // console.log(no_other_filters_active);
+            if (no_other_filters_active) {
+                reset_filter();
+            } else {
+                if ($("#incomplete_toggle").hasClass("active")) {
+                    table.addFilter("DATEPICK", "=", "");
+                } else {
+                    table.removeFilter("DATEPICK", "=", "");
+                }
+            }
+
+        }
     });
 
     // helper function for VIEW
