@@ -1,6 +1,7 @@
 //- SERVER-SIDE JAVASCRIPT -//
 
 // required backend packages
+require('dotenv').config();
 const http = require("http");
 const sql = require("mssql");
 const path = require("path");
@@ -20,10 +21,10 @@ app.use(bodyParser.urlencoded({ extended: false }));
 const table_name = "dbo.test";
 
 var config = {
-    user: "hussar",
-    password: "89Banana!bag",
-    server: "172.16.5.23",
-    database: "bulkDPW",
+    user: process.env.DB_USER,
+    password: process.env.DB_PWD,
+    database: process.env.DB_NAME,
+    server: process.env.DB_SERVER,
     requestTimeout: 3000,
     connectionTimeout: 10000,
     // user: process.env.DB_USER,
