@@ -192,6 +192,7 @@ $(document).ready(function() {
     function activate_create() {
         reset_tabs();
         $(".create").show();
+        $("#create_edit").show();
         $("#nav_create").css("background-color", "var(--active-bg-color)");
         $("#nav_create").css("color", "var(--active-text-color)");
         localStorage.setItem("tab", "create");
@@ -595,10 +596,10 @@ $(document).ready(function() {
             output_to_html(data);
         });
 
-        // fill with static test data
-        $.getJSON("testdata_large.json", function(data) {
-            output_to_html(data);
-        });
+        // // fill with static test data
+        // $.getJSON("testdata_large.json", function(data) {
+        //     output_to_html(data);
+        // });
     }
 
 });
