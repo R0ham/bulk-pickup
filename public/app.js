@@ -510,10 +510,16 @@ $(document).ready(function() {
         page_break.classList.add("page_break");
 
         var table = Tabulator.findTable(".view")[0];
+        var page_size = table.getPageSize();
         var rows = table.getRows("active");
 
         // console.log(rows);
         for (var i = 0; i < rows.length; i++) {
+
+            if (i >= page_size) {
+                break;
+            }
+
             // var rdata = rows[i].getData();
 
             // $("#" + rdata.ID).click();
