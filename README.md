@@ -1,7 +1,6 @@
 # Department of Public Works | Bulk Pick-up
 
-
-Things Needed to Run Application
+# Technical Documentation
 
 | Software Requirements                     |
 |-------------------------------------------|
@@ -23,7 +22,7 @@ folder in a Powershell or command prompt window and running the 'npm i' command.
 used in the application.
 
 ****An .env file that contains a valid database username, database password, and server name must be configured in the 
-application's root folder for the mssql module to work. To access to env file, the Node dotenv module is required.
+application's root folder for the mssql module to work. To access to the env file, the Node dotenv module is required.
 No additional steps are required if the npm i command is used following the installing node modules instructions.***
 
 
