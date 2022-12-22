@@ -34,7 +34,7 @@ same folder location run the
 
 *Node will run continuously until: the Powershell/command prompt window running the node command is closed,
 the host machine is shut down, or a critical error (e.g. SQL database is not accessible via the mssql module)
-occurs. Node can be restarted using the 'Running the application' steps for Node.
+occurs. Node can be restarted using the 'Running the application' steps for Node.*
 
 
 Accessing SQL Database
