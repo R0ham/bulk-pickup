@@ -1,7 +1,7 @@
 {
-  "name": "wwwroot",
-  "version": "1.0.0",
-  "description": "",
+  "name": "DPW Bulk Pickup Application",
+  "version": "4.0.0",
+  "description": "Application intended for use by the City of Troy Department of Public Works (DPW) to manage and fulfill bulk pickup trash/brush requests. Built by a team of RPI students during Fall 2022 as part of a course.",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
