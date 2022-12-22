@@ -46,3 +46,5 @@ server type is 'database engine'. If the server name is not known, it should be 
 DPW IT department. The authentication type is 'Mixed authentication'. Login info is provided by the DPW IT
 department. Once connected to the server, in the object explorer pane, click the databases folder to access 
 the bulkDPW database. This database contains all necessary information for the backend.
+
+For SQL server admins, additional logins can be configured by right-clicking on the Security folder in the Object Pane
