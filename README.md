@@ -1,17 +1,15 @@
-# Department of Public Works | Bulk Pickup Application
+# Bulk Pickup Application - Technical Documentation
 Application intended for use by the City of Troy Department of Public Works (DPW) to manage and fulfill bulk pickup trash/brush requests. Built by a team of RPI students during Fall 2022 as part of a course.
 
 The application is only available on the internal City of Troy government network on allowed devices.
 
 production URL: https://dpw.troyny.gov
 
-
-## Technical Documentation
-
-### Understanding this repository
 ----------------------------------
-*main* is the staging branch for all development work.
-*stable* is the production branch used by the remote server
+#### Understanding this repository
+----------------------------------
+- **main** is the staging branch for all development work
+- **stable** is the production branch used by the remote server
 
 1. When working on a new feature create a branch off of *main*.
 2. When finished developing the feature, submit a pull request.
@@ -19,8 +17,8 @@ production URL: https://dpw.troyny.gov
 4. Test and ensure the application is working correctly.
 5. Merge updated *main* into *stable* when ready to push to production. (Full steps outlined below).
 
-
-### Remote webserver
+----------------------------------
+#### Remote webserver
 ----------------------------------
 
 | Software Requirements                       |
@@ -42,8 +40,8 @@ Please consult Troy BIS (Bureau of Information Systems) department for further l
 ###### Configuring SQL logins
 *For SQL server admins, additional logins can be configured by right-clicking on the Security folder in the Object Pane*
 
-
-### Setting up a local environment
+----------------------------------
+#### Setting up a local environment
 ---------------------------------
 ###### Installing Node modules
 - The application uses Node 18.12.1 LTS as middleware and can be installed from the https://www.nodejs.org website. 
