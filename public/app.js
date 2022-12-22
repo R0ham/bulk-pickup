@@ -489,22 +489,24 @@ $(document).ready(function() {
         }
     });
 
-    var options = {
-        margin: 0.5,
-        filename: "myfile.pdf",
-        image: { type: "jpeg", quality: 1 },
-        html2canvas: { scale: 1.5 },
-        pagebreak: { before: ".page_break" },
-        jsPDF: { unit: "in", format: "letter", putOnlyUsedFonts: true, orientation: "portrait" },
-
-        // image:        { type: 'jpeg', quality: 0.8 },
-        // html2canvas:  { dpi: 96, letterRendering: true },
-        // jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
-    };
-
     // on click, export results to a PDF
     $("#export_PDF").click(function() {
         
+        let current_mode = localStorage.getItem("mode");
+        let zone = $("#zone_export").val();
+        let date = $("#date_scheduled_export").val();
+        var options = {
+            margin: 0.5,
+            filename: zone + "_" + current_mode + "_" + date + ".pdf",
+            image: { type: "jpeg", quality: 0.7 },
+            html2canvas: { scale: 1.5 },
+            pagebreak: { before: ".page_break" },
+            jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
+            // image:        { type: 'jpeg', quality: 0.8 },
+            // html2canvas:  { dpi: 96, letterRendering: true },
+            // jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+        };
+
         var all_elements = document.createElement("div");
         var page_break = document.createElement("div");
         page_break.classList.add("page_break");
@@ -547,7 +549,9 @@ $(document).ready(function() {
             // rows[i].click();
         }    
 
-        html2pdf().from(all_elements).set(options).save();
+        if (rows.length > 0) {
+            html2pdf().from(all_elements).set(options).save();
+        }
 
     });
 
