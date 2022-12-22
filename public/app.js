@@ -138,6 +138,8 @@ $(document).ready(function() {
         $("#dept_sanit").attr("selected", true);
         $("#dept_street").attr("selected", false);
         reset_filter();
+        $("#zone_export").val("all");
+        $("#date_scheduled_export").val("");
         localStorage.setItem("mode", "trash");
         view();
     }
@@ -151,6 +153,8 @@ $(document).ready(function() {
         $("#dept_sanit").attr("selected", false);
         $("#dept_street").attr("selected", true);
         reset_filter();
+        $("#zone_export").val("all");
+        $("#date_scheduled_export").val("");
         localStorage.setItem("mode", "brush");
         view();
     }
@@ -491,7 +495,7 @@ $(document).ready(function() {
     });
 
     // on click, export results to a PDF
-    $("#export_PDF").click(function() {
+    $("#download_PDF").click(function() {
         
         let current_mode = localStorage.getItem("mode");
         let zone = $("#zone_export").val();
@@ -503,7 +507,6 @@ $(document).ready(function() {
             html2canvas: { scale: 1.5 },
             pagebreak: { before: ".page_break" },
             jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
-            // image:        { type: 'jpeg', quality: 0.8 },
             // html2canvas:  { dpi: 96, letterRendering: true },
             // jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
         };
@@ -516,39 +519,24 @@ $(document).ready(function() {
         var page_size = table.getPageSize();
         var rows = table.getRows("active");
 
-        // console.log(rows);
         for (var i = 0; i < rows.length; i++) {
 
             if (i >= page_size) {
                 break;
             }
 
-            // var rdata = rows[i].getData();
-
-            // $("#" + rdata.ID).click();
             var row_element = rows[i].getElement();
-            // console.log(row_element);
 
-            // document.getElement(row_element).click();
             $(row_element).click();
             $("#create_edit").hide();
             $("#delete").hide();
-            // $(".create input").attr("readonly", true).removeClass("form-control").addClass("form-control-plaintext");
 
             let element = document.getElementsByClassName("create")[0];
-            // element.removeChild(element.lastElementChild);
-            // element.removeChild(element.lastChild);
             all_elements.appendChild(element.cloneNode(true));
             all_elements.appendChild(page_break.cloneNode(true));
-            // console.log(page_break);
 
             $(".exit").click();
-
-            // $(".create").hide();
-
-            // console.log(row_data);
-            // rows[i].click();
-        }    
+        }
 
         if (rows.length > 0) {
             html2pdf().from(all_elements).set(options).save();
@@ -557,13 +545,14 @@ $(document).ready(function() {
     });
 
     // VIEW //
-    // on click of "incomplete_toggle" button, add a class "active" to the button
+    // when "incomplete_toggle" button is clicked, add a class "active" to the button
     $("#incomplete_toggle").click(function() {
         $("#incomplete_toggle").toggleClass("active");
 
         if ($(".view").hasClass("tabulator")) {
             var table = Tabulator.findTable(".view")[0];
 
+            // find if other filters (besides incomplete) are active
             var no_other_filters_active = true;
             for (var i = 0; i < table.getFilters().length; i++) {
                 if (table.getFilters()[i].field != "DATEPICK") {
@@ -571,8 +560,8 @@ $(document).ready(function() {
                 }
             }
 
-            // console.log(table.getFilters());
-            // console.log(no_other_filters_active);
+            // if no other filters are active, reset all filters
+            // otherwise, toggle the incomplete filter
             if (no_other_filters_active) {
                 reset_filter();
             } else {
