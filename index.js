@@ -274,31 +274,6 @@ app.post("/search", (req, res) => {
     res.json(search_matches);
 });
 
-
-// app.post("/export", (req, res) => {
-//     sql.connect(config, function (err) {
-    
-//         if (err) console.log(err);
-
-//         // create Request object
-//         var request = new sql.Request();
-            
-//         // query to the database and get the records
-//         request.query(`select * from ${table_name} where MAT LIKE '%${req.body.MAT}%' and (LEN(DATEPICK) = 0 OR DATEPICK IS NULL) and ZON LIKE '%${req.body.ZON}%' order by ID desc`, function (err, data) {
-//         // request.query("select * from dbo.test where LNAME like '%test'", function (err, data) {
-//             //console.log(res);
-
-//             if (err) {
-//                 //console.log('select * from ' + table_name + " where MAT = " + req.body.MAT + " and DATEPICK is NULL and ZON = " + req.body.ZON + " order by ID desc");
-//                 console.log(err);
-//             } else {
-//                 res.json(data.recordsets[0]);
-//                 sql.close();
-//             }
-//         });
-//     });
-// });
-
 // on server start, output message to console
 app.listen(port, () => {
     console.log("Now listening on port " + port);

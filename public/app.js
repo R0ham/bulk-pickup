@@ -113,8 +113,6 @@ $(document).ready(function() {
     // reset any table filters
     function reset_filter() {
         $("#search_text").val(""); //clears search bar
-        $("#zone_export").val("all");
-        $("#date_scheduled_export").val("");
 
         if ($(".view").hasClass("tabulator")) {
             var table = Tabulator.findTable(".view")[0];
@@ -140,6 +138,8 @@ $(document).ready(function() {
         $("#dept_sanit").attr("selected", true);
         $("#dept_street").attr("selected", false);
         reset_filter();
+        $("#zone_export").val("all");
+        $("#date_scheduled_export").val("");
         localStorage.setItem("mode", "trash");
         view();
     }
@@ -153,6 +153,8 @@ $(document).ready(function() {
         $("#dept_sanit").attr("selected", false);
         $("#dept_street").attr("selected", true);
         reset_filter();
+        $("#zone_export").val("all");
+        $("#date_scheduled_export").val("");
         localStorage.setItem("mode", "brush");
         view();
     }
@@ -190,6 +192,7 @@ $(document).ready(function() {
     function activate_create() {
         reset_tabs();
         $(".create").show();
+        $("#create_edit").show();
         $("#nav_create").css("background-color", "var(--active-bg-color)");
         $("#nav_create").css("color", "var(--active-text-color)");
         localStorage.setItem("tab", "create");
@@ -464,121 +467,113 @@ $(document).ready(function() {
 
             // show all matching zone requests
             case (zone != "all" && date == ""):
-                $("#view_status").text("Filtering for zone " + zone + "...");
+                reset_filter();
                 table.addFilter([
                     {field:"ZON", type:"=", value:zone},
                 ]);
+                $("#view_status").text("Filtering for zone " + zone + "...");
                 break;
 
             // show all matching date requests
             case (zone == "all" && date != ""):
-                $("#view_status").text("Filtering for scheduled date " + date + "...");
+                reset_filter();
                 table.addFilter([
                     {field:"DATESCHED", type:"=", value:date},
                 ]);
+                $("#view_status").text("Filtering for scheduled date " + date + "...");
                 break;
 
             // show all matching zone and date requests
             case (zone != "all" && date != ""):
-                $("#view_status").text("Filtering for zone " + zone + " with scheduled date " + date + "...");
+                reset_filter();
                 table.addFilter([
                     {field:"ZON", type:"=", value:zone},
                     {field:"DATESCHED", type:"=", value:date},
                 ]);
+                $("#view_status").text("Filtering for zone " + zone + " with scheduled date " + date + "...");
                 break;
         }
     });
 
-    // $("#exportPDF").click(function() {
-    //     //source: aspsnippets.com/Articles/Convert-Export-HTML-Table-to-PDF-file-using-JavaScript.aspx
-    //     var expTable = document.getElementsByClassName('view')[0];
-    //     var expRows = document.getElementsByClassName('tabulator-row');
-        
-        
-    //     var export_num = $('#export-num').val();
-        
-    //     var table = Tabulator.findTable(".view")[0];
-    //     var rows = table.getRows();
-    //     if(export_num > rows.length){
-    //         alert("Select a number to export less than the number of available requests.");
-    //     }
-    //     else{
-    //         for(var i = 0; i < export_num; i++){
-    //             var row_data = rows[i].getData();
-    //             //var row_data = row.getData();
-    //             //console.log(row_data);
-
-    //             $("#id").val(row_data.ID);
-
-    //             $("#date_call").val(row_data.DATECALL);
-    //             $("#date_scheduled").val(row_data.DATESCHED);
-    //             $("#date_picked").val(row_data.DATEPICK);
-    //             // $("#zone").val(row_data.ZON);
-
-
-    //             $("#lname").val(row_data.LNAME);
-    //             $("#phone").val(row_data.PHONE);
-    //             $("#front_rear").val(row_data.LOCA);
-    //             $("#house").val(row_data.HOUSENUM);
-    //             $("#street").val(row_data.STREET);
-    //             $("#side_street").val(row_data.SIDEST);
-    //             $("#driver").val(row_data.DRIVER);
-    //             $("#department").val(row_data.DEPARTMENT);
-    //             // $("#department").val(row_data.EXPECTEDITEMS);
-    //             // $("#department").val(row_data.ACTUALITEMS);
-    //             $("#property_owner").val(row_data.PROPOWNER);
-    //             $("#additional_details").val(row_data.ADDINFO);
-    //             $("#origin").val(row_data.ORIGIN);
-            
-    //             $(".create").show();
-    //             let exportPDF = document.getElementsByClassName('create')[0];
-    //             //exportPDF.onclick = (e) => 
-    //             html2pdf(exportPDF);
-    //             //i = rows.length;
-    //             //location.reload();
-    //         }
-    //         $(".create").hide();
-    //     }
-    //     //location.reload();
-        
-         
-       
-    
-    // });
-
     // on click, export results to a PDF
-    $("#export_PDF").click(function() {
-        //source: aspsnippets.com/Articles/Convert-Export-HTML-Table-to-PDF-file-using-JavaScript.aspx
+    $("#download_PDF").click(function() {
         
+        let current_mode = localStorage.getItem("mode");
+        let zone = $("#zone_export").val();
+        let date = $("#date_scheduled_export").val();
+        var options = {
+            margin: 0.5,
+            filename: zone + "_" + current_mode + "_" + date + ".pdf",
+            image: { type: "jpeg", quality: 0.7 },
+            html2canvas: { scale: 1.5 },
+            pagebreak: { before: ".page_break" },
+            jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
+            // html2canvas:  { dpi: 96, letterRendering: true },
+            // jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+        };
+
+        var all_elements = document.createElement("div");
+        var page_break = document.createElement("div");
+        page_break.classList.add("page_break");
+
         var table = Tabulator.findTable(".view")[0];
+        var page_size = table.getPageSize();
         var rows = table.getRows("active");
 
-        console.log(rows);
         for (var i = 0; i < rows.length; i++) {
-            // var rdata = rows[i].getData();
 
-            // $("#" + rdata.ID).click();
+            if (i >= page_size) {
+                break;
+            }
+
             var row_element = rows[i].getElement();
-            console.log(row_element);
 
-            // document.getElement(row_element).click();
             $(row_element).click();
+            $("#create_edit").hide();
+            $("#delete").hide();
 
-            let exportPDF = document.getElementsByClassName("create")[0];
-            html2pdf(exportPDF);
-            // $(".create").hide();
+            let element = document.getElementsByClassName("create")[0];
+            all_elements.appendChild(element.cloneNode(true));
+            all_elements.appendChild(page_break.cloneNode(true));
 
-            // console.log(row_data);
-            // rows[i].click();
-        }    
+            $(".exit").click();
+        }
+
+        if (rows.length > 0) {
+            html2pdf().from(all_elements).set(options).save();
+        }
+
     });
 
     // VIEW //
-    // on click of "incomplete_toggle" button, add a class "active" to the button
+    // when "incomplete_toggle" button is clicked, add a class "active" to the button
     $("#incomplete_toggle").click(function() {
         $("#incomplete_toggle").toggleClass("active");
 
-        reset_filter();
+        if ($(".view").hasClass("tabulator")) {
+            var table = Tabulator.findTable(".view")[0];
+
+            // find if other filters (besides incomplete) are active
+            var no_other_filters_active = true;
+            for (var i = 0; i < table.getFilters().length; i++) {
+                if (table.getFilters()[i].field != "DATEPICK") {
+                    no_other_filters_active = false;
+                }
+            }
+
+            // if no other filters are active, reset all filters
+            // otherwise, toggle the incomplete filter
+            if (no_other_filters_active) {
+                reset_filter();
+            } else {
+                if ($("#incomplete_toggle").hasClass("active")) {
+                    table.addFilter("DATEPICK", "=", "");
+                } else {
+                    table.removeFilter("DATEPICK", "=", "");
+                }
+            }
+
+        }
     });
 
     // helper function for VIEW

@@ -5,7 +5,7 @@
     --trash-active-text-color: #000;
 
     --brush-bg-color: #E2F6EC;
-    --brush-text-color: #132a13;
+    --brush-text-color: #000;
     --brush-active-bg-color: #14ACA2;
     --brush-active-text-color: #ffffff;
 
@@ -43,9 +43,14 @@ main {
 }
 
 .toggle .btn:hover, .btn:hover {
-    background-color: var(--bg-color);
+/*    background-color: var(--bg-color);
     border-color: var(--active-bg-color);
-    color: var(--active-bg-color);
+    color: var(--active-bg-color);*/
+
+    background-color: var(--active-bg-color);
+    border-color: var(--active-bg-color);
+    color: var(--active-text-color);
+
 }
 
 .navbar {
