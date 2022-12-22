@@ -22,9 +22,9 @@ NPM is used to install the required modules. Node modules can be installed by na
 folder in a Powershell or command prompt window and running the 'npm i' command. This will install all modules 
 used in the application.
 
-*An .env file that contains a valid database username, database password, and server name must be configured in the 
+****An .env file that contains a valid database username, database password, and server name must be configured in the 
 application's root folder for the mssql module to work. To access to env file, the Node dotenv module is required.
-No additional steps are required if the npm i command is used following the installing node modules instructions.
+No additional steps are required if the npm i command is used following the installing node modules instructions.***
 
 
 ###### Running the application
