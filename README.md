@@ -2,15 +2,15 @@
 
 # Technical Documentation
 
-| Software Requirements                     |
-|-------------------------------------------|
-| Node 18.12.1 LTS                          |
-|Node MSSQL module (npm install mssql)      |
-|Node ExpressJS module (npm install express)|
-|Node Dotenv module (npm install dotenv)    |
-|SQL Server 2019                            |
-|SQL Server Management Studio               |
-|IIS                                        |
+| Software Requirements                       |
+|---------------------------------------------|
+|Node 18.12.1 LTS                             |
+|Node MSSQL module (*npm install mssql*)      |
+|Node ExpressJS module (*npm install express*)|
+|Node Dotenv module (*npm install dotenv*)    |
+|SQL Server 2019                              |
+|SQL Server Management Studio                 |
+|IIS                                          |
 
 Running Node for the application
 ---------------------------------
@@ -39,7 +39,7 @@ occurs. Node can be restarted using the 'Running the application' steps for Node
 
 Accessing SQL Database
 ----------------------------------
-- The application uses SQL Server as the backend for all submitted form data. To install 
+- The application uses SQL Server as the backend for all submitted form data.
 To access the SQL database, users will need to login to SQL Server Management Studio. Both can be installed
 from https://www.microsoft.com/en-us/sql-server/sql-server-downloads (SQL Server on premise). For login, the
 server type is 'database engine'. If the server name is not known, it should be acquired by contacting the 
