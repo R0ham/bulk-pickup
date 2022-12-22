@@ -3,15 +3,15 @@
 
 Things Needed to Run Application
 
-| Software Requirements|
--------------------
-| Node 18.12.1 LTS|
-|Node MSSQL module (npm install mssql)|
+| Software Requirements                     |
+|-------------------------------------------|
+| Node 18.12.1 LTS                          |
+|Node MSSQL module (npm install mssql)      |
 |Node ExpressJS module (npm install express)|
-|Node Dotenv module (npm install dotenv)|
-|SQL Server 2019|
-|SQL Server Management Studio|
-|IIS|
+|Node Dotenv module (npm install dotenv)    |
+|SQL Server 2019                            |
+|SQL Server Management Studio               |
+|IIS                                        |
 
 Running Node for the application
 ---------------------------------
