@@ -1,3 +1,4 @@
+/* CSS variables used to define global color schemes */
 :root {
     --trash-bg-color: #f2efea;
     --trash-text-color: #000;
@@ -9,15 +10,17 @@
     --brush-active-bg-color: #14ACA2;
     --brush-active-text-color: #ffffff;
 
+    /* used by EDIT page */
     --accent-color: #eee;
 
+    /* these variables update based on the current selected mode  */
     --bg-color: var(--trash-bg-color);
     --text-color: var(--trash-text-color);
     --active-bg-color: var(--trash-active-bg-color);
     --active-text-color: var(--trash-active-text-color);
 }
 
-
+/* font from Google Fonts  */
 * {
     font-family: 'Figtree', sans-serif;
 }
@@ -37,20 +40,10 @@ main {
     margin-bottom: 15px;
 }
 
-.btn-primary {
-/*    background-color: var(--active-bg-color);*/
-/*    border-color: var(--active-bg-color);*/
-}
-
 .toggle .btn:hover, .btn:hover {
-/*    background-color: var(--bg-color);
-    border-color: var(--active-bg-color);
-    color: var(--active-bg-color);*/
-
     background-color: var(--active-bg-color);
     border-color: var(--active-bg-color);
     color: var(--active-text-color);
-
 }
 
 .navbar {
@@ -128,7 +121,6 @@ main {
 
 input:not(.is-invalid):not(.btn), select:not(.is-invalid):not(.btn), textarea:not(.is-invalid):not(.btn) {
     border-color: #aaa !important;
-/*    background-color: #fff !important;*/
 }
 
 #item_list {
@@ -159,10 +151,6 @@ input:not(.is-invalid):not(.btn), select:not(.is-invalid):not(.btn), textarea:no
     text-align: right;
 }
 
-/*#phone {
-    width: 150px;
-}*/
-
 #front_rear, #house {
     width: 100px;
 }
@@ -170,7 +158,6 @@ input:not(.is-invalid):not(.btn), select:not(.is-invalid):not(.btn), textarea:no
 #street, #side_street {
     width: 150px;
 }
-
 
 #zone {
     width: 150px;
