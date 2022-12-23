@@ -16,10 +16,11 @@ production URL: https://dpw.troyny.gov
 |IIS                                          |
 
 ----------------------------------
-#### Understanding this repository
+### Understanding this repository
 ----------------------------------
-- **main** is the staging branch for all development work
-- **stable** is the production branch used by the remote server
+**main** is the staging branch for all development work
+
+**stable** is the production branch used by the remote server
 
 1. When working on a new feature create a branch off of *main*.
 2. When finished developing the feature, submit a pull request.
@@ -28,11 +29,11 @@ production URL: https://dpw.troyny.gov
 5. Merge updated *main* into *stable* when ready to push to production. (Full steps outlined below).
 
 ----------------------------------
-#### Local Environment
+### Local Environment
 ---------------------------------
 
-##### First time set-up
----------------------------------
+#### First time set-up
+--
 
 ###### Clone the GitHub repository, download GitBash or GitHub Desktop, etc.
 Extensive online guides are available. Look up how to setup a local environment for a GitHub repository for more info.
@@ -42,8 +43,8 @@ The application uses Node 18.12.1 LTS as middleware and can be installed from th
 
 ****An .env file that contains a valid database username, database password, and server name must be configured in the application's root folder for the mssql module to work. To access to the env file, the Node dotenv module is required. No additional steps are required if the `npm install` command is used following the installing node modules instructions.***
 
-##### Regular use
----------------------------------
+#### Regular use
+--
 
 ###### Running the application
 The file containing the NodeJS server-side code for the application is called 'index.js'. To run the application using Powershell or the command prompt, in the same folder location run the `node index.js` command. In a browser window, navigating to `localhost:3000` will open the application.
@@ -58,7 +59,7 @@ To restart, quit the running process by using the command `^C`. Then start the a
 The application uses SQL Server as the backend for all submitted form data. To access the SQL database, users will need to login to SQL Server Management Studio. Both can be installed from https://www.microsoft.com/en-us/sql-server/sql-server-downloads (SQL Server on premise). For login, the server type is 'database engine'. If the server name is not known, it should be acquired by contacting the Troy BIS department. The authentication type is 'Mixed authentication'. Login info is provided by the Troy BIS department. Once connected to the server, in the object explorer pane, click the databases folder to access the bulkDPW database. This database contains all necessary information for the backend.
 
 ----------------------------------
-#### Remote webserver
+### Remote webserver
 ----------------------------------
 
 ###### Gaining Access
@@ -72,6 +73,6 @@ Please consult Troy BIS (Bureau of Information Systems) department for further l
 ###### Releasing to production
 1. Fetch and pull any commits on the **stable** branch.
 2. Restart the node server (interrupt and start the running process in Powershell / command prompt).
-3. 
+3. (optional) Restart the IIS server.
 
 
