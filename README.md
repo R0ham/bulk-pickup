@@ -84,6 +84,9 @@ The SQL database and actual hosting of the production site is provided through t
 ----------------------------------
 ### Description of the application
 ----------------------------------
+A single-page application, 
+
+
 
 ###### VIEW
 

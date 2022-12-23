@@ -18,7 +18,7 @@ app.use(express.static("public"));
 app.use(bodyParser.urlencoded({ extended: false }));
 
 // define SQL table name
-const table_name = "dbo.test";
+const table_name = "dbo.DPWBase";
 
 var config = {
     user: process.env.DB_USER,
