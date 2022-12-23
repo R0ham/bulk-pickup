@@ -595,11 +595,7 @@ $(document).ready(function() {
         $.post("/view", request, function(data, status) {
             output_to_html(data);
         });
-
-        // // fill with static test data
-        // $.getJSON("testdata_large.json", function(data) {
-        //     output_to_html(data);
-        // });
+        
     }
 
 });
