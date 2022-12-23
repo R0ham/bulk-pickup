@@ -13,7 +13,7 @@ production URL: https://dpw.troyny.gov
 |Node Dotenv module (*npm install dotenv*)    |
 |SQL Server 2019                              |
 |SQL Server Management Studio                 |
-|IIS                                          |
+|Internet Information Services (IIS)          |
 
 ----------------------------------
 ### Understanding this repository
@@ -41,7 +41,10 @@ Extensive online guides are available. Look up how to setup a local environment 
 ###### Installing Node modules
 The application uses Node 18.12.1 LTS as middleware and can be installed from the https://www.nodejs.org website. The required Node modules are used to form connections to the SQL database used to store submitted form data. NPM is used to install the required modules. Node modules can be installed by navigating to the application's folder in a Powershell or command prompt window and running the `npm install` command. This will install all modules used in the application.
 
-****An .env file that contains a valid database username, database password, and server name must be configured in the application's root folder for the mssql module to work. To access to the env file, the Node dotenv module is required. No additional steps are required if the `npm install` command is used following the installing node modules instructions.***
+###### Create an .env file
+An `.env` file that contains a valid database username, database password, and server name must be configured in the application's root folder for the mssql module to work. To access to the env file, the Node dotenv module is required. No additional steps are required if the `npm install` command is used following the installing node modules instructions.
+
+An `.env.example` is provided as a template.
 
 #### Regular use
 --
@@ -67,6 +70,9 @@ name: troydpwservice
 
 Please consult Troy BIS (Bureau of Information Systems) department for further login information.
 
+###### Description
+The SQL database and actual hosting of the production site is provided through the remote webserver. How does this work? Essentially the NodeJS server is mapped to IIS which is configured to host the application on the production URL.
+
 ###### Configuring SQL logins
 *For SQL server admins, additional logins can be configured by right-clicking on the Security folder in the Object Pane*
 
@@ -74,5 +80,41 @@ Please consult Troy BIS (Bureau of Information Systems) department for further l
 1. Fetch and pull any commits on the **stable** branch.
 2. Restart the node server (interrupt and start the running process in Powershell / command prompt).
 3. (optional) Restart the IIS server.
+
+----------------------------------
+### Description of the application
+----------------------------------
+
+###### VIEW
+
+
+
+###### CREATE
+
+
+
+###### EDIT
+
+
+
+###### DELETE
+
+
+
+###### SEARCH
+
+
+
+###### EXPORT
+
+
+
+
+----------------------------------
+### Future recommendations
+----------------------------------
+
+
+
 
 
