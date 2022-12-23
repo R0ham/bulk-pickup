@@ -84,40 +84,66 @@ The SQL database and actual hosting of the production site is provided through t
 ----------------------------------
 ### Description of the application
 ----------------------------------
-A single-page application, 
+This is a single-page application that uses Javascript (JS), jQuery, Cascading Style Sheets (CSS), HTML, and several additional front-end / back-end packages.
 
+Description of the major files:
+- `index.html` is the homepage of the application
+- `index.js` is the server-side JS (i.e., backend or NodeJS)
+- `public/app.js` is the client-side JS (i.e., frontend JS)
+- `public/app.css` is the client-side styling (i.e., frontend CSS)
 
+Comments in the code provide more in-depth detail, but the major functions are described below. The functions build on each other in a modular way to minimize rework required when changes need to be made.
+
+###### NAVBAR / MODE SWITCHES
+Using the tabs at the top of the page, a user can switch to a different 'page' or a different 'mode'. Specific elements are hidden or shown based on a user's selection.
+
+Pages include create, search, and export. Modes include trash and brush.
+
+A user's selection is saved (so when a reload happens, the user sees the same page/mode as before) using cookies / local session storage.
 
 ###### VIEW
+Using the Tabulator package, and a JSON data object received from the backend, a consistent table view is displayed on all pages of the site. This table allows for filtering, sorting (by clicking on header columns), pagination, etc. Table events are also used to implement other features of the site.
 
+An incomplete/complete toggle is also present. When clicked, a filter to the table is applied and the table's status message is updated.
 
+For more info go to: https://tabulator.info/
 
 ###### CREATE
+Using the form, a user can create a new request. Input validation is present in some fields to ensure better data quality. In some cases, fields will allow null values but will error out when incomplete values are given.
 
+Input masking for the phone number is also present through a package called Inputmask (https://github.com/RobinHerbots/Inputmask). This allows for easier entry (digits are automatically capped and reorganized in '(123) 456-7890' format).
 
+Inputted data is sent to the backend where it is checked for SQL injection attacks, and summarily passed to the SQL database as an 'insert'. Once this is complete, a VIEW request is triggered and data reloads into the table on the frontend.
 
 ###### EDIT
+When a table row is clicked, a Tabulator click event is triggered. This event displays the EDIT page, which draws from the CREATE form. The same fields, format, input validation, etc. are maintained. The only difference is that existing data is populated into the form.
 
-
+When the edit button is clicked a request similar to CREATE is fired to the backend. Upon completion, a VIEW request is fired.
 
 ###### DELETE
-
-
+A button for DELETE is present on the EDIT page. When the delete button is clicked, a DELETE request is fired which deletes the entry from the SQL database. Upon completion, a VIEW request is fired.
 
 ###### SEARCH
-
-
+When a query is entered and submitted on the SEARCH page, the query is passed to the backend. Using a backend package called ElasticLunr (http://elasticlunr.com/), the query is compared against a pre-built search index. Any matches are passed back to the frontend as a JSON object. This object is parsed, and matching rows of the table are displayed. The status message of the table also updates.
 
 ###### EXPORT
+On the EXPORT page, when a zone or a date scheduled are changed, the table filters to show relevant results. These filters stack with each other and with the incomplete/complete toggle. This means adjusting any one of the three filters will yield more relevant results. The status message of the table also updates correspondingly.
 
+Any data in the current table can be converted to a PDF when the EXPORT button is clicked. When clicked, a PDF with a page per request is downloaded. Note: EXPORT can only print what is currently visible - in other words, it will print at a maximum the current 'page size' of the table. This can be adjusted at the bottom row of the table.
 
-
+This feature is enabled by the package html2pdf.js (https://ekoopmans.github.io/html2pdf.js/).
 
 ----------------------------------
 ### Future recommendations
 ----------------------------------
 
+edit should only trigger when a change has been made to the existing data
 
+view can be made more performant, 
+
+export from a request EDIT?
+
+database includes past data, 
 
 
 
