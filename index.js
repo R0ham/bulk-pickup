@@ -27,9 +27,6 @@ var config = {
     server: process.env.DB_SERVER,
     requestTimeout: 3000,
     connectionTimeout: 10000,
-    // user: process.env.DB_USER,
-    // password: process.env.DB_PWD,
-    // database: process.env.DB_NAME,
     options: {
         encrypt: false,
         trustServerCertificate: true
