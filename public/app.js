@@ -508,8 +508,6 @@ $(document).ready(function() {
             html2canvas: { scale: 1.5 },
             pagebreak: { before: ".page_break" },
             jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
-            // html2canvas:  { dpi: 96, letterRendering: true },
-            // jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
         };
 
         var all_elements = document.createElement("div");
@@ -522,6 +520,7 @@ $(document).ready(function() {
 
         for (var i = 0; i < rows.length; i++) {
 
+            // only will print up to the current page size of the table
             if (i >= page_size) {
                 break;
             }
@@ -539,6 +538,7 @@ $(document).ready(function() {
             $(".exit").click();
         }
 
+        // will not print if table is empty
         if (rows.length > 0) {
             html2pdf().from(all_elements).set(options).save();
         }

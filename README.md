@@ -1,9 +1,18 @@
 # Bulk Pickup Application - Technical Documentation
-Application intended for use by the City of Troy Department of Public Works (DPW) to manage and fulfill bulk pickup trash/brush requests. Built by a team of RPI students during Fall 2022 as part of a course.
 
-The application is only available on the internal City of Troy government network on allowed devices.
+This application was built for the City of Troy Department of Public Works (DPW) in the Fall of 2022 by a group of RPI students taking a course. The intended purpose of this program was to enable DPW staff to better manage and fulfill bulk pickup requests for large trash/brush items. An additional goal was to maintain visibility with other connected stakeholders like the City Hall billing office and Litter Patrol Officers (LPOs).
 
-production URL: https://dpw.troyny.gov
+The proposed workflow is as follows: a request is sent to DPW by a Troy citizen, the request is received by a DPW dispatcher who enters the request details into the application. Based on zone and DPW staff capacity, the application is used to assign a DPW driver and is used to schedule the pickup date. The dispatcher can export the request details and print out all required forms for a given day. These forms can be given to DPW drivers and LPOs - the drivers can handwrite on these paper forms to fill out missing fields like the actual quantity of items received. Once the pickup has concluded, the driver can deliver the completed form back to the dispatcher who then can update the requests listed in the application with new details like pickup date, items, etc.
+
+Eventually, the hope is that the billing office and others can also directly use the application to collaborate on one single-source-of-truth where knowledge handoffs can be minimized.
+
+----------------------------------
+### Overview
+----------------------------------
+
+Note that this application is only available on the internal City of Troy government network on certain allowed devices.
+
+Production URL: https://dpw.troyny.gov
 
 | Software Requirements                       |
 |---------------------------------------------|
@@ -102,21 +111,21 @@ Pages include create, search, and export. Modes include trash and brush.
 A user's selection is saved (so when a reload happens, the user sees the same page/mode as before) using cookies / local session storage.
 
 ###### VIEW
-Using the Tabulator package, and a JSON data object received from the backend, a consistent table view is displayed on all pages of the site. This table allows for filtering, sorting (by clicking on header columns), pagination, etc. Table events are also used to implement other features of the site.
+Using the Tabulator (https://tabulator.info/) package, and a JSON data object received from the backend, a consistent table view is displayed on all pages of the site. This table allows for filtering, sorting (by clicking on header columns), pagination, etc. Table events are also used to implement other features of the site.
 
 An incomplete/complete toggle is also present. When clicked, a filter to the table is applied and the table's status message is updated.
-
-For more info go to: https://tabulator.info/
 
 ###### CREATE
 Using the form, a user can create a new request. Input validation is present in some fields to ensure better data quality. In some cases, fields will allow null values but will error out when incomplete values are given.
 
 Input masking for the phone number is also present through a package called Inputmask (https://github.com/RobinHerbots/Inputmask). This allows for easier entry (digits are automatically capped and reorganized in '(123) 456-7890' format).
 
+Itemized category list allows one to input a quantity of items that are expected. Once the request has been completed, the actual quantity of items can be input.
+
 Inputted data is sent to the backend where it is checked for SQL injection attacks, and summarily passed to the SQL database as an 'insert'. Once this is complete, a VIEW request is triggered and data reloads into the table on the frontend.
 
 ###### EDIT
-When a table row is clicked, a Tabulator click event is triggered. This event displays the EDIT page, which draws from the CREATE form. The same fields, format, input validation, etc. are maintained. The only difference is that existing data is populated into the form.
+When a table row is clicked (from any page importantly), a Tabulator click event is triggered. This event displays the EDIT page, which draws from the CREATE form. The same fields, format, input validation, etc. are maintained. The only difference is that existing data is populated into the form.
 
 When the edit button is clicked a request similar to CREATE is fired to the backend. Upon completion, a VIEW request is fired.
 
@@ -131,19 +140,29 @@ On the EXPORT page, when a zone or a date scheduled are changed, the table filte
 
 Any data in the current table can be converted to a PDF when the EXPORT button is clicked. When clicked, a PDF with a page per request is downloaded. Note: EXPORT can only print what is currently visible - in other words, it will print at a maximum the current 'page size' of the table. This can be adjusted at the bottom row of the table.
 
+The given functionality can be powerful. For example, after a SEARCH is performed, the results of the table can be downloaded by using EXPORT.
+
 This feature is enabled by the package html2pdf.js (https://ekoopmans.github.io/html2pdf.js/).
 
 ----------------------------------
-### Future recommendations
+### Ideas for future development
 ----------------------------------
 
-edit should only trigger when a change has been made to the existing data
+special mention:
+- current SQL table has some historical data - data from Donna's former workstation could be brought over to complete the past data that is available
 
-view can be made more performant, 
-
-export from a request EDIT?
-
-database includes past data, 
-
-
+all:
+- adding a link to the CREATE / EDIT forms that links to the zone map
+- having the zone autofill based on the chosen address
+- displaying the address on a map
+- adding cost to the itemized category list
+- having the cost update based on number of items
+- adding individual items instead of adding them into categories
+- additional confirmation could be required before DELETE submits (i.e., are you sure you want to delete?)
+- EDIT could only trigger once a field has been changed
+- VIEW can be made more performant, is there a way to update the table with new requests rather than replacing all the data?
+- EXPORT could be triggerable from a request's EDIT page
+- automating the NodeJS start (so that if the remote server ever reboots, the application could start automatically)
+- SQL injection detection could be added to all other pertinent functions like EDIT
+- increased classifications for violations
 

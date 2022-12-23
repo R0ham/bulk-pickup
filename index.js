@@ -181,6 +181,7 @@ app.post("/edit", (req, res) => {
 
 // DELETE request
 app.post("/delete", (req, res) => {
+    console.log("DELETE");
 
     sql.connect(config, function (err) {
         var request = new sql.Request();
@@ -202,7 +203,7 @@ app.post("/delete", (req, res) => {
 
 // VIEW request
 app.post("/view", (req, res) => {
-    console.log("VIEW ", req.body.MAT);
+    console.log("VIEW", req.body.MAT);
 
     sql.connect(config, function (err) {
     
@@ -257,7 +258,7 @@ app.post("/view", (req, res) => {
 
 // SEARCH request
 app.post("/search", (req, res) => {
-    console.log("-SEARCH for", req.body.query);
+    console.log("SEARCH for", req.body.query);
 
     // perform a search using ElasticLunr
     if (req.body.MAT == "trash") {
